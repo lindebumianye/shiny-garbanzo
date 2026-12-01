@@ -1,0 +1,4 @@
+// 青茅山 · 联机版安卓壳：只用 Android SDK 原生 WebView，零第三方依赖
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
+}

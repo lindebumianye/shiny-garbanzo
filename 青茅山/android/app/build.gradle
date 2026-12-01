@@ -1,0 +1,66 @@
+plugins {
+    id 'com.android.application'
+}
+
+// —— 内置默认服务器地址（App 内可改；优先级：环境变量 > -P > gradle.properties）——
+def serverUrl = (System.getenv('QM_SERVER_URL') ?: project.findProperty('QM_SERVER_URL')
+        ?: 'wss://qingmao.example.com').toString().trim()
+def appVersion = (project.findProperty('QM_APP_VERSION') ?: '1.0.0').toString().trim()
+def appVersionCode = (project.findProperty('QM_APP_VERSION_CODE') ?: '1').toString().trim().toInteger()
+// 阶段2z：服务器地址可在 App 内随时改成 ws://，明文开关必须常开。
+// 若按编译期 scheme 判定，用户改成局域网 ws:// 时会被 Android 静默拦截且很难排查。
+def cleartext = 'true'
+
+// —— release 签名：CI 里配置 secrets 后才会生效，不配就只出 debug APK ——
+def ksFile = System.getenv('QM_KEYSTORE_FILE')
+def hasKeystore = ksFile && file(ksFile).exists()
+
+android {
+    namespace 'com.tencent.qingmao'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.tencent.qingmao'
+        minSdk 24
+        targetSdk 35
+        versionCode appVersionCode
+        versionName appVersion
+        manifestPlaceholders = [qmCleartext: cleartext]
+        buildConfigField 'String', 'QM_SERVER_URL', "\"${serverUrl}\""
+        buildConfigField 'String', 'QM_APP_VERSION', "\"${appVersion}\""
+    }
+
+    // AGP 8 默认不生成 BuildConfig，必须显式打开
+    buildFeatures {
+        buildConfig = true
+    }
+
+    signingConfigs {
+        if (hasKeystore) {
+            release {
+                storeFile file(ksFile)
+                storePassword (System.getenv('QM_KEYSTORE_PASSWORD') ?: '')
+                keyAlias (System.getenv('QM_KEY_ALIAS') ?: 'qm')
+                keyPassword (System.getenv('QM_KEY_PASSWORD') ?: '')
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            // debug 自带 Android 默认 debug.keystore 签名，产出的 APK 可直接安装
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasKeystore) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// 零 implementation 依赖：WebView / Activity 全部来自 Android SDK 本身。

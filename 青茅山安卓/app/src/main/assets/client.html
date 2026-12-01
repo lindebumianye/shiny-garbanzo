@@ -1,0 +1,3584 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蛊仙传</title>
+<!-- 阶段1c：客户端与本地共用同一份引擎口径；版本戳防浏览器缓存旧代码 -->
+<script src="engine.js"></script>
+<style>
+:root{--bg:#0e1114;--ink:#d6d2c6;--dim:#86837c;--line:#2a3034;--gold:#b99a5b;--red:#a85b4c;--green:#7fa08c;--blue:#7f95b0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.7 "WenQuanYi Micro Hei","PingFang SC","Microsoft YaHei",serif;padding:14px 18px 100px}
+h1{font-size:18px;color:var(--gold);letter-spacing:4px;margin:0 0 2px;font-weight:500}
+.sub{color:var(--dim);font-size:11px;letter-spacing:1px;margin-bottom:12px}
+.card{background:#181c1f;border:1px solid var(--line);border-radius:9px;padding:12px;margin-bottom:11px}
+.card h2{font-size:12px;color:var(--gold);letter-spacing:2px;margin:0 0 9px;font-weight:500;border-bottom:1px solid var(--line);padding-bottom:6px}
+.btn,.mini{background:#1b2023;border:1px solid var(--line);color:var(--dim);font:12px inherit;padding:7px 10px;border-radius:7px;cursor:pointer;font-family:inherit}
+.btn{display:block;width:100%;padding:11px;background:#242a26;border-color:var(--gold);color:var(--gold);letter-spacing:2px;touch-action:none;user-select:none}
+.btn:active,.btn.on{background:#33402f;color:#e8d9a8}
+.mini{margin:2px 4px 2px 0}.mini:hover{border-color:var(--gold);color:var(--gold)}.mini.on{border-color:var(--gold);color:var(--gold);background:#2a2a22}.mini:disabled{opacity:.4}
+input,select{background:#101316;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:6px 8px;font:12px inherit;outline:none}
+input:focus{border-color:var(--gold)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;min-width:60px;background:#22272b;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px;font:12px inherit;cursor:pointer}
+.seg button.on{border-color:var(--gold);color:var(--gold)}
+.kv{font-size:11px;line-height:2;color:var(--dim)}.kv b{color:var(--ink);font-weight:500}.kv em{color:var(--gold);font-style:normal}
+.bar{height:7px;background:#252b2e;border-radius:4px;overflow:hidden;margin:4px 0}.bar i{display:block;height:100%;background:var(--green)}.bar.hp i{background:var(--red)}.bar.exp i{background:var(--blue)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:10px;color:var(--dim)}
+#login{max-width:440px;margin:40px auto}
+#kai,#world{display:none}
+.g3{display:grid;grid-template-columns:230px 1fr 270px;gap:11px;align-items:start}
+#mapGrid{display:grid;grid-template-columns:repeat(15,1fr);gap:2px;background:#101316;border:1px solid var(--line);border-radius:8px;padding:6px}
+.tile{aspect-ratio:1.35/1;background:#161b1d;border:1px solid #262d30;border-radius:5px;color:var(--dim);font-size:9px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;cursor:pointer;user-select:none;padding:2px}
+.tile:hover{border-color:var(--gold)}.tile.blank{background:#101316;border-color:#181d20;color:#1e2426;cursor:default}
+.tile.road{background:#22262a;border-color:#3a4145;color:#b9c2c6}.tile.func{background:#242822;border-color:#5a5136;color:var(--gold)}
+.tile.danger{background:#4a2320;border-color:#8a3f37;color:#e4b3a8}.tile.deep{background:#2c1013;border-color:#6b2028;color:#e0a0a8}
+/* 阶段2a：方位图地点。危险=红 / 禁地=深红 / 资源·设施=青蓝；色阶先行，遇怪判定下一轮接 */
+.tile.place{background:#18282b;border-color:#3a6b70;color:#a8d8dc}
+.tile.river{background:#102b3d;border-color:#2b6a94;color:#8fc8ec;cursor:default;pointer-events:none}
+.tile.bridge{background:#4a3c1d;border-color:#b58a2a;color:#ffd98a}
+.tile.wade{background:#173044;border-color:#4a8fb4;color:#a8d8ec;cursor:default;pointer-events:none}
+.tile.wall{background:#1b1d1f;border-color:#33383c;color:#52585c;cursor:default;pointer-events:none}
+.tile.grass{background:#1b241d;border-color:#33402f;color:#93a88d}
+.tile.rock{background:#222326;border-color:#3d4147;color:#6b7078;cursor:default;pointer-events:none}
+.tile.me{outline:2px solid var(--gold);outline-offset:-2px;background:#33382a;color:#e8d9a8}.tile.path{box-shadow:inset 0 0 0 2px rgba(185,154,91,.35)}
+/* 阶段2p：委托事件点 / 悬赏榜任务卡 */
+.tile.task-event{background:#3a3218;border-color:var(--gold);color:#f0d68a;font-weight:700;
+  box-shadow:inset 0 0 14px rgba(185,154,91,.45),0 0 10px rgba(185,154,91,.35)}
+.bcard{border:1px solid var(--line);border-radius:7px;background:#101316;padding:9px 11px;margin-bottom:7px}
+.bcard .n{color:var(--gold);font-size:12px;letter-spacing:1px}
+.bcard .d{color:var(--dim);font-size:10px;line-height:1.75;margin-top:3px}
+.bcard .p{margin-top:7px;text-align:right}
+/* 阶段2n：进入门槛面板 */
+#tbGate{margin-top:5px;padding:5px 7px;border-left:2px solid var(--gold);background:#191d20;
+  font-size:11px;line-height:1.55;color:var(--dim);max-width:420px;text-align:left}
+#tbGate b{color:var(--gold)}#tbGate .ok{color:#8fb99b}#tbGate .no{color:#d98c82}
+#tbGate .gh{color:#9aa6ad}#tbGate button{margin-top:4px}
+#tilebar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#161b1e;border-top:1px solid var(--gold);padding:7px 16px;display:grid;grid-template-columns:190px 1fr 120px;gap:12px;align-items:center}
+.tbrow{display:flex;gap:5px;align-items:center;flex-wrap:wrap;min-height:26px}.lb{font-size:10px;color:var(--dim)}
+.qiao{width:96px;height:96px;border-radius:50%;border:2px solid var(--gold);position:relative;overflow:hidden;background:#0d1214;margin:5px auto}
+.qiao-sea{position:absolute;left:0;bottom:0;width:100%;background:linear-gradient(180deg,#5aa877,#2a6143)}
+.qiao-wave{position:absolute;top:-7px;left:-25%;width:150%;height:14px;background:radial-gradient(ellipse 22px 8px at 22px 7px,#86d3a2 60%,transparent 62%) repeat-x;background-size:44px 14px;animation:w 2.4s linear infinite}
+@keyframes w{from{transform:translateX(0)}to{transform:translateX(-44px)}}
+.qiao-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--gold);letter-spacing:4px;font-size:13px;z-index:2}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.res{background:#101316;border:1px solid var(--line);border-radius:8px;padding:10px;cursor:pointer}.res:hover{border-color:var(--gold)}
+.res.empty{color:var(--dim);cursor:default;display:flex;align-items:center;justify-content:center;min-height:76px}
+.res .g{font-size:16px;color:var(--gold);letter-spacing:3px}.res .s{font-size:11px}
+#log{background:#0d1012;border:1px solid var(--line);border-radius:8px;padding:8px;height:230px;overflow:auto;font:10px/1.7 ui-monospace,Consolas,monospace;color:#9fb4a8;white-space:pre-wrap}
+#track{position:relative;height:76px;background:#101316;border:1px solid var(--line);border-radius:8px;margin-top:8px}
+#track::before{content:'';position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,var(--line),#4a5450 85%,var(--gold))}
+.lane{position:absolute;left:0;right:0;height:26px}.lane .who{position:absolute;left:6px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--dim)}
+.token{position:absolute;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:5px;background:#2c3430;border:1px solid var(--green);color:var(--green);font-size:9px;display:flex;align-items:center;justify-content:center}
+.modal{position:fixed;inset:0;background:rgba(6,8,10,.88);z-index:40;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.mbox{background:#181c1f;border:1px solid var(--gold);border-radius:11px;width:min(720px,96vw);max-height:86vh;display:flex;flex-direction:column;overflow:hidden}
+.mbox h3{margin:0;padding:11px 14px;font-size:13px;color:var(--gold);letter-spacing:2px;font-weight:500;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.mbody{padding:12px 14px;overflow:auto;flex:1}
+.irow{display:grid;grid-template-columns:100px 1fr 70px;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:7px;background:#101316;margin-bottom:6px;cursor:pointer}
+.irow:hover{border-color:var(--gold)}.irow .n{color:var(--ink);font-size:11px}.irow .d{color:var(--dim);font-size:10px}.irow .p{color:var(--gold);font-size:11px;text-align:right}
+#codexGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.gcard{border:1px solid var(--line);border-radius:7px;background:#101316;padding:7px;font-size:10px;line-height:1.6;min-height:76px;cursor:pointer}
+.gcard:hover{border-color:var(--gold)}.gcard.got{background:#1c241d;border-color:var(--green)}
+.gcard b{color:var(--gold);font-weight:500;font-size:11px}.gcard .z{color:var(--blue);margin-left:5px}.gcard .lp{color:var(--green);margin-left:5px}.gcard .d{color:var(--dim);font-size:9px;max-height:48px;overflow:hidden}
+/* 第十五轮：筛选横排排列；机制图鉴不显示筛选 */
+.filters{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
+.filters .grp{display:flex;gap:4px 8px;flex-wrap:wrap;align-items:center;max-width:100%;max-height:82px;overflow-y:auto}
+.filters label{display:inline-flex;align-items:center;gap:3px;font-size:10px;color:var(--dim);white-space:nowrap;cursor:pointer}
+.filters input{vertical-align:middle}
+#toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#22272b;border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:7px 14px;font-size:12px;display:none;z-index:60}
+#toast.warn{border-color:var(--red);color:#e4b3a8}
+.note{color:var(--dim);font-size:10px;line-height:1.8;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.tabs button{background:#1b1f1e;border:1px solid #3a423d;color:#c9d2c8;padding:4px 12px;border-radius:4px;cursor:pointer;font-size:12px}
+.tabs button.on{background:#3c4a3e;border-color:#7f9a78;color:#eef5e8}
+.mcard{border:1px solid #39423b;border-radius:5px;padding:7px 8px;background:#171b19;min-height:86px}
+.mcard b{color:#e8dcc0;font-size:12px}
+.mcard .cat{float:right;font-size:9px;color:#9fb7a0;border:1px solid #46594a;border-radius:3px;padding:0 4px}
+.mcard .fairy{color:#e0a0a8}
+.mcard .hit{font-size:9px;color:#8b958c}
+.mcard .d{font-size:10px;color:#aeb8ad;line-height:1.45;margin-top:5px}
+.mech h4{margin:10px 0 4px;color:#e8dcc0;font-size:12px}
+.mech table{width:100%;border-collapse:collapse;font-size:10px}
+.mech th,.mech td{border-bottom:1px solid #2d352f;padding:4px 6px;text-align:left;vertical-align:top;color:#aeb8ad}
+.mech .warn{color:#e0a0a8;font-size:10px}
+.mech .ok{color:#8fb99b}.mech .no{color:#e0a0a8}
+.mech .cx-sec{color:var(--gold);font-size:11px;letter-spacing:2px;border-bottom:1px dashed var(--line);
+  margin:11px 0 6px;padding-bottom:4px}
+
+/* 第十一轮：战斗界面覆盖当前界面 / 开窍纵向推进 */
+#fightCard{position:fixed;inset:0;z-index:90;overflow:auto;background:rgba(8,11,14,.975);
+  border:0;border-radius:0;margin:0;padding:22px max(18px,calc((100vw - 940px)/2))}
+#fightCard h2{position:sticky;top:0;background:rgba(8,11,14,.975);padding:8px 0;z-index:2}
+.tile.blank{pointer-events:none;cursor:default}
+/* 第十五轮：暗河 / 月兰花海保留 + 视线之外变暗 + 光点与视线同步前移 */
+#kaiScroll{height:220px;border:1px solid var(--line);border-radius:9px;margin-bottom:10px;overflow:hidden;
+  position:relative;background:#080b10;--kai-dot-y:46px}
+#kaiScroll .kai-bg{position:absolute;inset:0;pointer-events:none}
+#kaiSky{background:radial-gradient(ellipse 70% 55% at 50% 22%,#1b2430 0%,#0d1219 55%,#070a0e 100%)}
+#kaiCave{background:radial-gradient(ellipse 30% 18% at 18% 8%,rgba(150,170,190,.10),transparent 70%),radial-gradient(ellipse 26% 16% at 82% 6%,rgba(150,170,190,.08),transparent 70%)}
+#kaiFar{background:radial-gradient(ellipse 120% 42% at 50% 62%,rgba(70,90,80,.55) 0%,rgba(30,44,40,.25) 60%,transparent 100%)}
+#kaiFlowers{background-image:
+    radial-gradient(circle at 10% 72%,rgba(214,226,240,.75) 0 1.5px,transparent 2px),
+    radial-gradient(circle at 43% 76%,rgba(230,238,250,.7) 0 2px,transparent 2.5px),
+    radial-gradient(circle at 78% 74%,rgba(220,232,248,.7) 0 2px,transparent 2.5px);
+  background-size:100% 64px;background-repeat:repeat-y;opacity:.8}
+#kaiScroll.moving #kaiFlowers{animation:kaiFlowersUp .7s linear infinite}
+@keyframes kaiFlowersUp{from{background-position:0 0}to{background-position:0 64px}}
+#kaiWater{top:64%;background:repeating-linear-gradient(180deg,rgba(120,150,170,.11) 0 2px,transparent 2px 9px),linear-gradient(180deg,#0c141b 0%,#0a1016 100%)}
+#kaiNear{background:radial-gradient(ellipse 18% 30% at 4% 96%,rgba(20,34,28,.95),transparent 70%),radial-gradient(ellipse 20% 34% at 96% 98%,rgba(20,34,28,.95),transparent 70%)}
+#kaiScroll .kai-flow{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(circle at 18% 70%,rgba(200,220,255,.55) 0 1px,transparent 2px),
+    radial-gradient(circle at 64% 40%,rgba(190,215,255,.4) 0 1px,transparent 2px),
+    radial-gradient(circle at 82% 85%,rgba(210,225,255,.45) 0 1px,transparent 2px);
+  background-size:100% 64px;background-repeat:repeat-y}
+#kaiScroll.moving .kai-flow{animation:kaiFlow .7s linear infinite}
+@keyframes kaiFlow{from{background-position:0 0}to{background-position:0 64px}}
+#kaiDarkC{position:absolute;inset:0;pointer-events:none;z-index:1;background:rgba(4,7,10,.88);
+  -webkit-mask-image:radial-gradient(ellipse var(--kai-vision-w,240px) var(--kai-vision,120px) at 50% calc(100% - 46px - var(--kai-advance,0px)),transparent 0%,transparent 42%,#000 76%);
+  mask-image:radial-gradient(ellipse var(--kai-vision-w,240px) var(--kai-vision,120px) at 50% calc(100% - 46px - var(--kai-advance,0px)),transparent 0%,transparent 42%,#000 76%)}
+#kaiVisionC{position:absolute;left:50%;bottom:calc(46px + var(--kai-advance,0px));
+  width:var(--kai-vision-w,240px);height:var(--kai-vision,120px);
+  transform:translateX(-50%);pointer-events:none;z-index:2;
+  background:radial-gradient(ellipse at 50% 100%,rgba(190,215,255,.30) 0%,rgba(190,215,255,.13) 46%,transparent 78%);
+  clip-path:polygon(50% 100%,0 0,100% 0);border-radius:50% 50% 0 0}
+#kaiScroll.moving #kaiVisionC{animation:kaiVisionPulse .8s ease-in-out infinite alternate}
+@keyframes kaiVisionPulse{from{opacity:.72}to{opacity:1}}
+#kaiDotC{position:absolute;left:50%;bottom:calc(42px + var(--kai-advance,0px));
+  width:var(--kai-dot,14px);height:var(--kai-dot,14px);
+  transform:translateX(-50%);border-radius:50%;z-index:3;pointer-events:none;
+  background:radial-gradient(circle at 38% 38%,#fff,#d3e3ff 45%,#6f9ad8 100%);
+  box-shadow:0 0 12px 4px rgba(160,200,255,.55),0 0 34px 12px rgba(120,170,255,.22)}
+#kaiScroll.moving #kaiDotC{animation:kaiDotPulse .5s ease-in-out infinite alternate}
+@keyframes kaiDotPulse{from{box-shadow:0 0 10px 3px rgba(160,200,255,.5),0 0 28px 10px rgba(120,170,255,.18)}
+  to{box-shadow:0 0 18px 7px rgba(190,220,255,.75),0 0 46px 18px rgba(120,170,255,.32)}}
+#kaiVignette{box-shadow:inset 0 0 90px 30px rgba(0,0,0,.75);z-index:4;position:absolute;inset:0;pointer-events:none}
+#kaiLabel,#kaiState{position:absolute;top:9px;font-size:10px;letter-spacing:1px;background:rgba(8,11,16,.6);border-radius:5px;padding:3px 8px;z-index:5}
+#kaiLabel{left:10px;color:#9aa7a0;border:1px solid rgba(120,140,130,.25)}
+#kaiState{right:10px;color:var(--gold);border:1px solid rgba(185,154,91,.35)}
+  /* 阶段1c：细微光点从各处飞向代表玩家的大光点 */
+  .kai-motes{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+  .kai-mote{position:absolute;left:50%;top:calc(100% - var(--kai-dot-y,46px));
+    width:var(--msz,2px);height:var(--msz,2px);border-radius:50%;
+    background:radial-gradient(circle at 40% 40%,#fff,#cfe0ff 55%,rgba(150,190,255,0) 100%);
+    box-shadow:0 0 4px 1px rgba(170,205,255,.5);
+    opacity:0;transform:translate(var(--mdx,0px),var(--mdy,0px)) scale(.45);
+    animation:kaiMoteFly var(--mdur,2.6s) linear var(--mdelay,0s) infinite}
+  @keyframes kaiMoteFly{
+    0%{transform:translate(var(--mdx,0px),var(--mdy,0px)) scale(.45);opacity:0}
+    14%{opacity:.9}
+    82%{opacity:.75}
+    100%{transform:translate(0,0) scale(1.25);opacity:0}
+  }
+  #scene.moving .kai-mote,#kaiScroll.moving .kai-mote{animation-duration:var(--mfast,1.3s)}
+
+
+
+/* 第十二轮：面对面交易 · 左右双面板 */
+.trade2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.tpanel{border:1px solid var(--line);border-radius:8px;background:#14181b;padding:10px;position:relative;min-height:210px}
+.tpanel .hd{font-size:12px;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px}
+.tpanel .bagbtn{position:absolute;right:8px;top:6px}
+.tgoods{min-height:96px;font-size:11px;line-height:1.9;color:var(--ink)}
+.tgoods .row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed #262d30;padding:2px 0}
+.tgoods .row button{margin-left:6px}
+.tlock{margin-top:10px;width:100%}
+.tlock.on{background:#33402f;border-color:#7f9a78;color:#e8d9a8}
+.tbag{margin-top:8px;border-top:1px solid var(--line);padding-top:8px;font-size:10px;max-height:130px;overflow:auto}
+.tbag .it{cursor:pointer;padding:3px 5px;border-radius:4px}
+.tbag .it:hover{background:#242a26;color:var(--gold)}
+.tnote{font-size:10px;color:var(--dim);margin-top:8px}
+
+
+/* 第十三轮：空窍按钮 / 放大面板 / 横排加号槽格 */
+.qiao-btn{border:0;background:transparent;width:100%;font:inherit;cursor:pointer}
+.qiao-btn:hover{color:#e8d9a8;text-shadow:0 1px 8px var(--gold)}
+.qiao-big{width:170px;height:170px;margin:4px auto 8px}
+.qiao-big .qiao-text{font-size:18px;letter-spacing:6px}
+.slot-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.slot{aspect-ratio:1;border:1px dashed var(--line);border-radius:8px;background:#101316;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:10px;color:var(--dim);text-align:center;padding:3px}
+.slot.plus{border-color:var(--gold);color:var(--gold);font-size:22px;cursor:pointer;line-height:1}
+.slot.plus:hover{background:#242a22}
+.slot.filled{border-style:solid;border-color:var(--green);color:var(--ink)}
+.slot.filled .mini{padding:2px 5px;font-size:9px}
+
+</style>
+</style>
+
+<style>
+/* 阶段2c：右上角小地图 + 放大全图（迷雾 / 拖拽 / 缩放 / 标记） */
+#miniWrap{position:fixed;top:14px;right:18px;z-index:30;width:202px;background:#14181b;
+  border:1px solid var(--gold);border-radius:8px;padding:5px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.55)}
+#miniWrap:hover{border-color:#e8c46a}
+#miniMap{display:block;width:192px;height:144px;image-rendering:pixelated;border-radius:4px}
+#miniLabel{font-size:10px;color:var(--dim);text-align:center;margin-top:4px;letter-spacing:1px}
+#bigMap{position:fixed;inset:0;z-index:55;background:rgba(6,8,10,.965);display:none;flex-direction:column;padding:12px 16px}
+#bigMap.on{display:flex}
+.bmHead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:2px 2px 10px;color:var(--gold);font-size:12px}
+.bmHead .bmHint{color:var(--dim);font-size:10px;margin-right:auto}
+#bmCanvas{flex:1;width:100%;min-height:0;background:#0b0e11;border:1px solid var(--line);border-radius:6px;cursor:grab;touch-action:none}
+#bmCanvas:active{cursor:grabbing}
+.bmFoot{display:flex;gap:8px;align-items:center;padding-top:8px;flex-wrap:wrap}
+.bmFoot input{width:280px}
+#bmInfo{margin-left:auto}
+</style>
+
+<style>
+/* ===== 阶段2f：小地图收起 / 图鉴详情 / 战斗面板（行动轨道版） ===== */
+#miniHead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 4px}
+#miniHead .mm-title{font-size:10px;color:var(--gold);letter-spacing:1px}
+#miniFold{font-size:10px;padding:2px 7px;margin:0;border-radius:5px;line-height:1.5}
+#miniWrap.collapsed{width:auto;min-width:78px;padding:4px 6px;cursor:pointer;opacity:.86}
+#miniWrap.collapsed:hover{opacity:1}
+#miniWrap.collapsed #miniHead{margin:0}
+#miniWrap.collapsed .mm-title,#miniWrap.collapsed #miniMap,#miniWrap.collapsed #miniLabel{display:none}
+
+/* 独立弹层（关掉详情后图鉴 / 战斗面板仍在） */
+.ov-mask{position:fixed;inset:0;z-index:90;background:rgba(4,7,9,.78);display:flex;
+  align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(2px)}
+.ov-mask[hidden]{display:none}
+.ov-box{width:min(520px,94vw);max-height:84vh;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#1b2224,#101517);border:1px solid var(--gold);
+  border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.72);overflow:hidden}
+.ov-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 14px;border-bottom:1px solid var(--line);color:var(--gold);font-size:14px;letter-spacing:2px}
+.ov-body{padding:12px 16px 16px;overflow:auto;font-size:12px;line-height:1.8}
+.cx-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.cx-tag{border:1px solid var(--line);border-radius:5px;padding:1px 8px;font-size:10px;color:var(--dim)}
+.cx-tag.g{color:var(--gold);border-color:var(--gold)}
+.cx-tag.r{color:#e4b3a8;border-color:var(--red)}
+.cx-sec{margin:11px 0 6px;color:var(--gold);font-size:11px;letter-spacing:2px;
+  border-bottom:1px dashed var(--line);padding-bottom:4px}
+.cx-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:11px;color:var(--dim)}
+.cx-grid div{display:flex;justify-content:space-between;gap:8px}
+.cx-grid b{color:var(--ink);font-weight:500}
+.cx-text{white-space:pre-wrap;background:#0c1113;border:1px solid var(--line);border-radius:7px;
+  padding:8px 10px;color:var(--ink);font-size:11px;line-height:1.85}
+.cx-eff{display:flex;flex-wrap:wrap;gap:5px}
+.cx-eff span{border:1px solid #3a4a40;border-radius:5px;padding:2px 7px;font-size:10px;
+  color:#a8c9b2;background:#141c18;line-height:1.6}
+.cx-eff span.ph{color:var(--dim);border-color:var(--line);background:transparent}
+.cx-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.cx-list span{border:1px solid var(--line);border-radius:5px;padding:2px 7px;font-size:10px;color:var(--dim)}
+
+/* 战斗面板 */
+/* 阶段2o：战斗面板浮于地图上层（fixed 覆盖层），不再排在地图卡片下方 */
+#fightCard{position:fixed;inset:0;z-index:58;display:none;
+  flex-direction:column;align-items:center;gap:0;
+  overflow-y:auto;overscroll-behavior:contain;
+  margin:0;border:0;border-radius:0;padding:18px 16px 30px;
+  background:linear-gradient(180deg,#0d1214 0%,#080b0d 100%);
+  box-shadow:inset 0 0 90px rgba(0,0,0,.6)}
+#fightCard > *{width:min(920px,100%);flex:0 0 auto;box-sizing:border-box}
+#fightCard > h2{background:#181c1f;border:1px solid var(--line);border-bottom:0;
+  border-radius:10px 10px 0 0;padding:12px 16px;margin:0}
+#fightCard > .kv,#fightCard > #actPanel{background:#14181b;
+  border-left:1px solid var(--line);border-right:1px solid var(--line);
+  padding-left:14px;padding-right:14px}
+#fightCard > #koOverlay{position:absolute;inset:0;width:100%;height:100%;z-index:12}
+#fightCard.bt-on #track{display:none}
+#koOverlay{z-index:12}
+#fightCard.bt-on #actPanel{background:linear-gradient(180deg,#161e1e,#0d1213);
+  border:1px solid var(--gold);border-radius:10px;padding:10px;margin-top:9px}
+#actPanel:empty{display:none}
+.bt-stage{position:relative;border:1px solid var(--line);border-radius:10px;background:#0c1012;
+  margin:9px 0;overflow:hidden}
+.bt-hide{display:none !important}
+.bt-turnbar{display:flex;gap:10px;align-items:stretch;padding:8px 10px;
+  background:linear-gradient(180deg,#1b2325,#0f1416);border-bottom:1px solid var(--line)}
+.bt-round{flex:0 0 auto;min-width:60px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;border:1px solid var(--line);border-radius:8px;background:#151c1e;padding:4px 6px}
+.bt-round .n{font-size:18px;color:var(--gold);font-weight:700;line-height:1.1;
+  text-shadow:0 0 12px rgba(185,154,91,.5)}
+.bt-round .c{font-size:9px;color:var(--dim);letter-spacing:2px}
+.bt-timeline{position:relative;flex:1;min-width:0;height:82px}
+.bt-line{position:absolute;left:0;right:0;top:34px;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,#242d2e,#43504e 58%,var(--gold));overflow:hidden}
+.bt-line::before{content:'';position:absolute;right:-1px;top:50%;width:9px;height:9px;
+  transform:translateY(-50%) rotate(45deg);background:var(--gold);
+  box-shadow:0 0 12px var(--gold);border-radius:2px}
+.bt-line::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(185,154,91,.5),transparent);
+  background-size:36% 100%;background-repeat:no-repeat;animation:btFlow 4s linear infinite}
+@keyframes btFlow{from{background-position:-36% 0}to{background-position:136% 0}}
+.bt-track{position:relative;height:100%}
+.bt-unit{position:absolute;top:4px;width:54px;display:flex;flex-direction:column;
+  align-items:center;transition:left .35s cubic-bezier(.25,.8,.4,1)}
+.bt-face{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;
+  background:radial-gradient(circle at 34% 28%,#2b383a,#0c1113);border:2px solid var(--line);
+  position:relative;z-index:1;user-select:none}
+.bt-unit.enemy .bt-face{border-color:var(--red);color:#e4b3a8}
+.bt-unit.ally .bt-face{border-color:var(--gold);color:var(--gold)}
+.bt-unit.current .bt-face{transform:scale(1.12);animation:btPulse 1.4s ease-in-out infinite}
+@keyframes btPulse{0%,100%{box-shadow:0 0 0 3px rgba(185,154,91,.2),0 0 14px rgba(185,154,91,.45)}
+  50%{box-shadow:0 0 0 3px rgba(185,154,91,.4),0 0 24px rgba(185,154,91,.75)}}
+.bt-arrow{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:11px;
+  color:var(--gold);text-shadow:0 0 10px var(--gold);animation:btBob .9s ease-in-out infinite;z-index:3}
+@keyframes btBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-3px)}}
+.bt-name{margin-top:3px;font-size:10px;color:var(--dim);max-width:54px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;text-align:center}
+.bt-unit.current .bt-name{color:var(--gold);font-weight:700}
+.bt-spd{font-size:8px;color:var(--dim);white-space:nowrap}
+.bt-mid{display:flex;min-height:0}
+.bt-field{flex:1;min-width:0;padding:14px 12px;display:flex;flex-direction:column;gap:18px}
+.bt-zone{position:relative;border:1px solid var(--line);border-radius:12px;padding:17px 10px 12px}
+.bt-zone.enemy{background:radial-gradient(500px 120px at 50% 0,rgba(168,91,76,.13),transparent 72%)}
+.bt-zone.ally{background:radial-gradient(500px 120px at 50% 0,rgba(185,154,91,.10),transparent 72%)}
+.bt-zlabel{position:absolute;top:-9px;left:12px;background:#0f1416;border:1px solid var(--line);
+  border-radius:5px;padding:0 8px;font-size:10px;letter-spacing:3px;color:var(--dim)}
+.bt-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.bt-card{position:relative;width:172px;padding:9px;border-radius:10px;cursor:pointer;
+  background:linear-gradient(180deg,#1a2224,#101618);border:1px solid var(--line);
+  transition:transform .16s,border-color .16s,box-shadow .16s,opacity .3s}
+.bt-card:hover{transform:translateY(-3px);border-color:#46544c}
+.bt-card.enemy{border-color:rgba(168,91,76,.5)}
+.bt-card.ally{border-color:rgba(185,154,91,.45)}
+.bt-card.current{box-shadow:0 0 0 1px var(--gold),0 0 22px rgba(185,154,91,.25);border-color:var(--gold)}
+.bt-card.dead{opacity:.32;filter:grayscale(1);pointer-events:none}
+.bt-tgt{display:none;position:absolute;top:-17px;left:50%;transform:translateX(-50%);
+  font-size:15px;color:var(--gold);animation:btBob .9s ease-in-out infinite}
+.bt-card.current .bt-tgt{display:block}
+.bt-flag{position:absolute;top:-9px;right:8px;padding:1px 7px;font-size:10px;color:#1a1200;
+  background:linear-gradient(180deg,#e8c46a,#b99a5b);border-radius:6px}
+.bt-portrait{height:66px;border-radius:8px;display:grid;place-items:center;font-size:32px;
+  background:radial-gradient(circle at 50% 34%,#2a3a3c,#0b1012 76%);border:1px solid var(--line)}
+.bt-card.enemy .bt-portrait{background:radial-gradient(circle at 50% 34%,#3a2321,#110c0c 76%)}
+.bt-ct{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:7px}
+.bt-ct span{font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt-ct em{font-size:9px;color:var(--dim);font-style:normal;flex:0 0 auto}
+.bt-bar{position:relative;height:13px;margin-top:5px;border-radius:7px;background:#080d0f;
+  border:1px solid #1b2426;overflow:hidden}
+.bt-bar i{display:block;height:100%;transition:width .35s}
+.bt-bar.hp i{background:linear-gradient(90deg,#7c2b28,#a85b4c 60%,#d88a78)}
+.bt-bar.zy i{background:linear-gradient(90deg,#283f5e,#3d6596 60%,#7f95b0)}
+.bt-bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:700;color:var(--ink);text-shadow:0 1px 3px #000;pointer-events:none}
+.bt-sts{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;min-height:19px}
+.bt-st{position:relative;display:inline-flex;align-items:center;gap:2px;min-width:19px;height:19px;
+  justify-content:center;border:1px solid rgba(169,123,240,.5);border-radius:5px;
+  background:rgba(169,123,240,.14);color:#c9a9f5;font-size:10px;cursor:help}
+.bt-st i{font-style:normal;font-size:8px;color:var(--ink)}
+.bt-st.none{border-color:var(--line);background:transparent;color:var(--dim);font-size:9px;padding:0 5px}
+.bt-traits{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.bt-trait{font-size:9px;color:#9fb4a8;border:1px solid #34413a;border-radius:4px;padding:1px 5px}
+.bt-log{flex:0 0 212px;border-left:1px solid var(--line);background:#090d0f;display:flex;flex-direction:column}
+.bt-loghead{padding:9px 12px;font-size:10px;letter-spacing:2px;color:var(--dim);
+  border-bottom:1px solid var(--line);background:#101619}
+.bt-loglist{flex:1;max-height:210px;overflow:auto;margin:0;padding:8px 10px 12px;list-style:none;
+  font-size:10px;line-height:1.65;scrollbar-width:thin}
+.bt-loglist li{padding:2px 5px;border-left:2px solid transparent;color:var(--dim);border-radius:4px}
+.bt-loglist li.ally{color:#a8c9b2;border-left-color:rgba(127,160,140,.6)}
+.bt-loglist li.enemy{color:#e4b3a8;border-left-color:rgba(168,91,76,.6)}
+.bt-loglist li.win{color:var(--gold);border-left-color:var(--gold);font-weight:700}
+.bt-ko{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+  flex-direction:column;gap:4px;background:rgba(6,9,11,.9);color:var(--gold);letter-spacing:3px;z-index:11}
+.bt-ko.on{display:flex}
+.bt-ko small{color:var(--dim);letter-spacing:1px;font-size:10px}
+.bt-float{position:fixed;z-index:900;transform:translate(-50%,-50%);font-size:19px;font-weight:800;
+  pointer-events:none;text-shadow:0 2px 8px #000,0 0 14px #000;animation:btFloatUp 1.05s ease-out forwards}
+.bt-float.dmg{color:#ff8a8e}.bt-float.heal{color:#8fd6a4}.bt-float.buff{color:#e8c46a}
+@keyframes btFloatUp{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+  18%{opacity:1;transform:translate(-50%,-75%) scale(1.15)}
+  100%{opacity:0;transform:translate(-50%,-165%) scale(1)}}
+/* 阶段2o：技能卡改为单次单选 1 个施放项（蛊虫 / 未来杀招），与普攻 / 调息互斥 */
+.gsk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:7px;margin:6px 0}
+.gsk{text-align:left;display:flex;flex-direction:column;gap:2px;padding:7px 9px;border-radius:9px;
+  background:linear-gradient(180deg,#1a2224,#111719);border:1px solid var(--line);color:var(--ink);
+  cursor:pointer;font:12px inherit;transition:all .15s}
+.gsk:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px)}
+.gsk:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.7)}
+.gsk.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:#262519}
+.gsk .t{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.gsk .t b{color:var(--gold);font-size:12px;font-weight:600}
+.gsk .t em{font-style:normal;font-size:9px;color:var(--dim);white-space:nowrap}
+.gsk .d{font-size:10px;line-height:1.45;color:var(--dim);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bt-seq{font-size:10px;color:var(--green);min-height:16px;margin:4px 0}
+.bt-locked{font-size:10px;color:var(--red)}
+@media(max-width:960px){
+  .bt-mid{flex-direction:column}
+  .bt-log{flex:0 0 120px;border-left:none;border-top:1px solid var(--line)}
+  .bt-card{width:calc(50% - 6px);max-width:190px}
+  .cx-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .bt-unit,.bt-bar i{transition:none}
+  .bt-line::after,.bt-unit.current .bt-face,.bt-arrow,.bt-tgt{animation:none}
+}
+</style>
+
+<style id="qm3aCss">
+/* ===== 阶段3a：战斗布局 / 本命角标 / 炼化条 / 摆摊层级 ===== */
+#stOverlay{z-index:95 !important}
+#fightCard.on{display:grid !important;grid-template-columns:minmax(210px,26%) 1fr;
+  grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px;align-content:start}
+#fightCard.on>h2{grid-column:1/-1;grid-row:1}
+#fightCard.on>#fightStat{grid-column:1/-1;grid-row:2}
+#qm3aLeft{grid-column:1;grid-row:3;display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0}
+#btStage{grid-column:2;grid-row:3;min-width:0;min-height:0}
+#fightCard.on>#fightCardTail{grid-column:1/-1;grid-row:4;display:flex;gap:8px;justify-content:center}
+#fightCard.on>#track{display:none}
+#qm3aLeft #actPanel{margin:0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#0f1417;overflow:auto}
+#qm3aLeft .bt-log{flex:1 1 auto;min-height:90px;border-left:0;border-top:1px solid var(--line);border-radius:8px}
+#qm3aLeft .bt-loglist{max-height:none}
+.qm3a-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+.qm3a-tabs button{background:#1b2023;border:1px solid var(--line);color:var(--dim);font:11px inherit;
+  padding:7px 4px;border-radius:7px;cursor:pointer;letter-spacing:1px}
+.qm3a-tabs button.on{border-color:var(--gold);color:var(--gold);background:#2a2a22}
+.qm3a-tabs button.danger{border-color:#7a3a34;color:#e4b3a8}
+.slot{position:relative}
+.bm-badge{position:absolute;top:1px;right:2px;font-size:9px;line-height:1.2;color:var(--gold);
+  border:1px dashed var(--gold);border-radius:3px;padding:0 3px;background:rgba(185,154,91,.08);z-index:1}
+#refineBar{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:70;
+  width:min(420px,86vw);background:#141a1e;border:1px solid var(--gold);border-radius:10px;
+  padding:11px 14px;box-shadow:0 12px 38px rgba(0,0,0,.7);color:var(--ink);font-size:11px}
+#refineBar .rb-t{color:var(--gold);font-size:12px;letter-spacing:2px;margin-bottom:6px}
+#refineBar .rb-track{height:12px;background:#0b1013;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#refineBar .rb-track i{display:block;height:100%;background:linear-gradient(90deg,#8a6f3a,#e8c46a);transition:width .3s}
+#refineBar .rb-foot{margin-top:6px;color:var(--dim);font-size:10px;line-height:1.5}
+#mapGrid{grid-template-columns:repeat(var(--qm-view-n,15),1fr)}
+</style>
+
+<style id="qm3bCss">
+/* ===== 阶段3b：蛊仙传 · 横屏手机布局 ===== */
+/* 1) 品牌：页面标题由 HTML 文案替换，这里只处理派生样式 */
+#world .g3>.card:first-child{overflow:hidden}
+/* 2) 战斗面板：左半战斗画面 / 右半上交互、右下日志 */
+#fightCard.on>#btStage{grid-column:1 !important;grid-row:3 !important;min-height:0}
+#fightCard.on>#qm3aLeft{grid-column:auto !important;grid-row:auto !important}
+#fightCard.on>#qm3bRight{grid-column:2 !important;grid-row:3 !important;
+  display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0}
+#qm3bRight>#qm3aLeft{flex:1 1 56%;min-height:0;overflow:auto}
+#qm3bRight>#qm3bLog{flex:1 1 44%;min-height:90px;display:flex;flex-direction:column;
+  border:1px solid var(--line);border-radius:8px;background:#090d0f;overflow:hidden}
+#qm3bLog .bt-log{flex:1;min-height:0;border:0;border-radius:0}
+#qm3bLog .bt-loglist{max-height:none}
+#btStage .bt-mid{min-height:0;height:100%}
+#btStage .bt-field{overflow:auto}
+/* 3) 地图改为长方形格子：11×11 格数不变，格子宽扁 → 整块地图横向铺满 20:9 */
+#mapGrid .tile{aspect-ratio:1.42/1;min-height:0;font-size:9px}
+#mapGrid{width:100%}
+/* 4) 小地图 22×22（人物视口的两倍），只看得清周围 */
+#miniMap{width:176px;height:176px}
+#miniWrap{width:190px}
+/* 5) 聊天面板：右侧下移拉长到蓝框位置，避开右上角小地图 */
+#chatCard{display:flex;flex-direction:column;min-height:0}
+#chatTabs{display:flex;gap:6px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}
+#chatTabs button{flex:1;font-size:11px;padding:4px 6px;border-radius:6px;border:1px solid var(--line);
+  background:#171b19;color:var(--dim);cursor:pointer}
+#chatTabs button.on{border-color:var(--gold);color:var(--gold);background:#2a2a22}
+#chatWorld{display:flex;flex-direction:column;flex:1;min-height:0}
+#chatList{flex:1;min-height:80px;overflow:auto;font-size:11px;line-height:1.6;padding:2px 4px}
+.cm-row{display:flex;gap:6px;align-items:baseline;margin:3px 0;word-break:break-word}
+.cm-row .cm-name{flex:0 0 auto;font-size:10px;color:#cfd6d0}
+.cm-row .cm-msg{flex:1;min-width:0}
+.cm-row.mine{justify-content:flex-end}
+.cm-row.mine .cm-msg{text-align:right;color:#e8c46a}
+.cm-row.mine .cm-name{color:#e8c46a}
+.cm-row.friend .cm-name,.cm-row.friend .cm-msg{color:#7cb2e8}
+.cm-row.stranger .cm-name,.cm-row.stranger .cm-msg{color:#d8ded9}
+.cm-row.sys{color:var(--dim);font-size:10px}
+#chatSend{display:flex;gap:5px;margin-top:6px}
+#chatInput{flex:1;min-width:0;font-size:11px}
+#chatSys{overflow:auto;font-size:11px}
+/* 6) 好友面板：左列表 / 右私聊（参考示例的两栏结构） */
+.fr2{display:grid;grid-template-columns:38% 1fr;gap:8px;min-height:240px}
+.fr2-l{border-right:1px solid var(--line);padding-right:8px;max-height:300px;overflow:auto}
+.fr2-r{display:flex;flex-direction:column;min-width:0}
+.fr2-msg{flex:1;min-height:110px;max-height:200px;overflow:auto;font-size:11px;line-height:1.7}
+.fr2-msg div{margin:2px 0;word-break:break-word}
+.fr2-me{color:#e8c46a;text-align:right}
+.fr2-him{color:#7cb2e8}
+.fr2-i{display:flex;gap:5px;margin-top:6px}
+.fr2-i input{flex:1;min-width:0;font-size:11px}
+.fr2-item{padding:4px 6px;border:1px solid var(--line);border-radius:6px;margin-bottom:4px;cursor:pointer;font-size:11px}
+.fr2-item.on{border-color:var(--gold);color:var(--gold)}
+.fr2-req{border-color:#7a6a3a;background:#221f16}
+.fr2-req button{font-size:10px;margin-right:4px}
+/* 7) 放大地图：可用传送蛊按钮行 */
+#bmTeleGu{display:flex;gap:5px;flex-wrap:wrap;width:100%;order:9}
+#bmTeleGu button{font-size:10px;padding:2px 8px;border-radius:5px;border:1px solid var(--gold);
+  background:#2a2a22;color:var(--gold);cursor:pointer}
+#bmTeleGu .none{color:var(--dim);border:0;background:none;cursor:default}
+/* 8) 横屏手机：时间条移到顶部红框位、玩家面板上移并压缩 */
+@media (orientation:landscape) and (max-height:620px){
+  body{padding-top:2px}
+  h1{font-size:14px;margin:0 0 2px}
+  #status{font-size:10px;margin-bottom:2px}
+  #world>.card:first-child{position:fixed;top:2px;left:150px;right:8px;z-index:22;
+    padding:2px 8px;margin:0;min-height:26px;display:flex;align-items:center;gap:8px;
+    background:rgba(20,24,22,.94);border:1px solid var(--line)}
+  #world>.card:first-child #clock{order:3;margin-left:auto;font-size:12px}
+  #world>.card:first-child .tag{font-size:9px}
+  #world>.card:first-child #worldStat{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #world>.card:first-child #fast{display:none}
+  #world .g3{margin-top:-2px;grid-template-columns:minmax(150px,19%) 1fr minmax(170px,20%);gap:6px}
+  #world .g3>.card{padding:5px 6px}
+  #world .g3>.card:first-child h2{font-size:11px;margin:0 0 3px}
+  #panel{font-size:10px;line-height:1.3}
+  #panel .kv,#panel div{line-height:1.3}
+  .qiao{transform:scale(.68);transform-origin:center top;margin-bottom:-26px}
+  #qiaoCap{font-size:9px}
+  #world .g3>.card:first-child .mini{font-size:9px;padding:2px 5px;margin:1px}
+  #chatCard{position:fixed;right:6px;top:27%;bottom:6px;width:20%;z-index:20;
+    padding:6px;background:#14181b;border:1px solid var(--line);border-radius:8px}
+  #miniWrap{top:30px;right:6px;z-index:30}
+  #mapGrid .tile{aspect-ratio:1.9/1;font-size:8px}
+  #fightCard.on{grid-template-columns:1fr 1fr}
+  #tilebar{bottom:0;padding:3px 6px;font-size:10px}
+}
+</style>
+
+<style id="st2xCss">
+/* 阶段2x：摆摊面板样式（命名空间 st-，勿手改） */
+/* ============================================================
+   摆摊面板 · 样式（命名空间 st-）
+   由 建2x摆摊面板.py 生成，可安全内嵌进 青茅山.html / server/client.html：
+   全部选择器以 .st- 或 #st 开头，变量定义在 .st-overlay 内，
+   不覆盖宿主的 :root / body / .btn / .modal / .slot 等既有样式。
+   ============================================================ */
+
+.st-overlay{
+  --st-bg:#090c10;
+  --st-panel:#11161d;
+  --st-panel-2:#161c25;
+  --st-line:#26303c;
+  --st-line-2:#34404f;
+  --st-gold:#c8a45c;
+  --st-gold-2:#e0c07a;
+  --st-gold-dim:#8a6f3a;
+  --st-text:#ccd4dd;
+  --st-dim:#77828f;
+  --st-red:#b45a4a;
+  --st-green:#5f9e73;
+
+  position:fixed;inset:0;z-index:200;
+  background:rgba(4,6,9,.72);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px 14px;
+  color:var(--st-text);
+  font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+  font-size:14px;
+  -webkit-font-smoothing:antialiased;
+}
+.st-overlay *{box-sizing:border-box;}
+.st-overlay .st-hidden{display:none !important;}
+.st-body::-webkit-scrollbar,.st-modal-body::-webkit-scrollbar{width:8px;height:8px;}
+.st-body::-webkit-scrollbar-thumb,.st-modal-body::-webkit-scrollbar-thumb{background:#2a3543;border-radius:4px;}
+.st-body::-webkit-scrollbar-thumb:hover,.st-modal-body::-webkit-scrollbar-thumb:hover{background:#3a4a5e;}
+.st-body::-webkit-scrollbar-track,.st-modal-body::-webkit-scrollbar-track{background:transparent;}
+
+/* ================= 面板主体 ================= */
+.st-exchange{
+  width:100%;max-width:1080px;margin:0 auto;
+  background:linear-gradient(180deg,#141a22 0%,#0f141a 100%);
+  border:1px solid var(--st-line);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 24px 70px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.03);
+  display:flex;flex-direction:column;
+  max-height:calc(100vh - 40px);
+}
+
+/* 顶部：名字 + 购买 / 出售 + 元石 */
+.st-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
+  padding:14px 20px 0;
+  border-bottom:1px solid var(--st-line);
+  background:linear-gradient(180deg,#171e27,#12171e);
+  flex:0 0 auto;
+}
+.st-head-left,.st-head-right{display:flex;align-items:flex-end;gap:14px;}
+.st-brand{
+  padding-bottom:12px;
+  font-family:'Songti SC','Noto Serif SC',serif;
+  font-size:16px;letter-spacing:.24em;color:var(--st-gold-2);
+  white-space:nowrap;
+}
+.st-tabs{display:flex;gap:4px;}
+.st-tab{
+  position:relative;
+  padding:11px 30px 13px;
+  background:none;border:none;cursor:pointer;
+  color:var(--st-dim);font-size:15px;letter-spacing:.18em;
+  font-family:'Songti SC','Noto Serif SC',serif;
+  transition:color .18s;
+}
+.st-tab:hover{color:#a9b4c1;}
+.st-tab.active{color:var(--st-gold-2);}
+.st-tab.active::after{
+  content:'';position:absolute;left:16px;right:16px;bottom:-1px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--st-gold),transparent);
+}
+.st-balance{
+  padding-bottom:12px;display:flex;align-items:baseline;gap:8px;font-size:13px;
+}
+.st-balance .st-lbl{color:var(--st-dim);letter-spacing:.1em;}
+.st-balance .st-val{
+  font-family:'Songti SC',serif;font-size:19px;color:var(--st-gold-2);
+  font-variant-numeric:tabular-nums;
+}
+.st-close{
+  margin-bottom:10px;width:26px;height:26px;border-radius:6px;
+  border:1px solid transparent;background:none;color:var(--st-dim);
+  font-size:18px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.st-close:hover{border-color:var(--st-line);color:var(--st-text);background:rgba(255,255,255,.03);}
+
+/* 搜索（仅购买页） */
+.st-search{
+  margin:16px 20px 0;
+  display:flex;align-items:center;gap:10px;
+  height:42px;padding:0 14px;
+  background:#0b1015;
+  border:1px solid var(--st-line);
+  border-radius:8px;
+  transition:border-color .18s;
+  flex:0 0 auto;
+}
+.st-search:focus-within{border-color:var(--st-gold-dim);}
+.st-search svg{width:16px;height:16px;flex:0 0 auto;stroke:var(--st-dim);}
+.st-search input{
+  flex:1;min-width:0;background:none;border:none;outline:none;
+  color:var(--st-text);font-size:14px;font-family:inherit;
+}
+.st-search input::placeholder{color:#4a5461;}
+.st-search .st-clear{
+  width:22px;height:22px;border-radius:50%;
+  border:none;background:#232d39;color:var(--st-dim);
+  cursor:pointer;font-size:14px;line-height:1;
+  display:none;align-items:center;justify-content:center;
+}
+.st-search.has-value .st-clear{display:flex;}
+.st-search .st-clear:hover{background:#313d4c;color:var(--st-text);}
+
+/* 筛选 */
+.st-filters{padding:14px 20px 16px;flex:0 0 auto;border-bottom:1px solid var(--st-line);}
+.st-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:10px;}
+.st-row:last-child{margin-bottom:0;}
+.st-label{
+  flex:0 0 auto;width:42px;padding-top:6px;
+  font-size:12.5px;color:var(--st-dim);letter-spacing:.14em;
+}
+.st-chips{display:flex;flex-wrap:wrap;gap:8px;flex:1;}
+.st-chip{
+  padding:5px 15px;border-radius:999px;
+  border:1px solid var(--st-line);background:#0b1015;
+  color:var(--st-dim);font-size:12.5px;cursor:pointer;
+  transition:all .15s;user-select:none;letter-spacing:.04em;
+}
+.st-chip:hover{border-color:var(--st-line-2);color:var(--st-text);}
+.st-chip.on{
+  border-color:var(--st-gold-dim);
+  color:var(--st-gold-2);
+  background:rgba(200,164,92,.1);
+  box-shadow:0 0 0 1px rgba(200,164,92,.08) inset;
+}
+.st-actions{padding-left:56px;margin-top:2px;}
+.st-link{
+  background:none;border:none;padding:2px 0;cursor:pointer;
+  color:var(--st-dim);font-size:12px;letter-spacing:.08em;
+  border-bottom:1px dashed transparent;
+}
+.st-link:hover{color:var(--st-gold-2);border-bottom-color:var(--st-gold-dim);}
+
+/* 列表区 */
+.st-body{flex:1 1 auto;overflow-y:auto;min-height:0;overscroll-behavior:contain;}
+.st-meta{
+  padding:10px 20px;font-size:12px;color:#5b6673;
+  letter-spacing:.06em;border-bottom:1px solid rgba(38,48,60,.5);
+  position:sticky;top:0;background:#0f141a;z-index:2;
+}
+
+/* 商品行 */
+.st-item{
+  display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;
+  padding:14px 20px;
+  border-bottom:1px solid rgba(38,48,60,.55);
+  transition:background .15s;
+}
+.st-item:hover{background:#141b23;}
+.st-icon{
+  width:52px;height:52px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Songti SC','Noto Serif SC',serif;
+  font-size:22px;font-weight:600;
+  border:1px solid var(--st-line-2);
+  background:radial-gradient(circle at 32% 26%, #26313f 0%, #121820 78%);
+  color:var(--st-gold);
+  flex:0 0 auto;
+  text-shadow:0 0 12px rgba(200,164,92,.25);
+}
+.st-icon.turn-0{border-color:#3a4450;color:#8b97a5;text-shadow:none;}
+.st-icon.turn-1{border-color:#6b4a26;color:#c8904a;text-shadow:0 0 10px rgba(200,144,74,.25);}
+.st-icon.turn-2{border-color:#48586a;color:#a9bacb;text-shadow:0 0 10px rgba(169,186,203,.2);}
+.st-icon.turn-3{border-color:#7a6224;color:#e0c07a;text-shadow:0 0 12px rgba(224,192,122,.3);}
+.st-icon.turn-4,.st-icon.turn-5{border-color:#6b3f6b;color:#c79ad4;text-shadow:0 0 12px rgba(199,154,212,.3);}
+
+.st-main{min-width:0;}
+.st-title{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  font-size:14.5px;color:#e2e8ef;letter-spacing:.03em;
+}
+.st-title .st-tag{
+  font-size:11.5px;color:var(--st-dim);letter-spacing:.06em;
+  padding:1px 7px;border:1px solid var(--st-line);border-radius:4px;
+  font-weight:400;
+}
+.st-desc{
+  margin-top:4px;font-size:12.5px;color:#6d7885;line-height:1.5;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.st-seller{margin-top:3px;font-size:11.5px;color:#4f5a67;letter-spacing:.04em;}
+.st-item-actions{display:flex;align-items:center;gap:18px;flex:0 0 auto;}
+.st-pricebox{text-align:right;}
+.st-price{
+  font-family:'Songti SC',serif;font-size:18px;color:var(--st-gold-2);
+  font-variant-numeric:tabular-nums;line-height:1.1;
+}
+.st-price small{font-size:11px;color:var(--st-gold-dim);margin-left:3px;font-family:system-ui;}
+.st-stock{font-size:11.5px;color:#5b6673;margin-top:3px;}
+
+/* 按钮 */
+.st-btn{
+  padding:7px 20px;border-radius:6px;
+  border:1px solid var(--st-gold-dim);
+  background:rgba(200,164,92,.07);
+  color:var(--st-gold-2);
+  font-size:13px;cursor:pointer;letter-spacing:.08em;
+  transition:all .15s;font-family:inherit;
+  white-space:nowrap;
+}
+.st-btn:hover:not(:disabled){background:rgba(200,164,92,.16);border-color:var(--st-gold);}
+.st-btn:active:not(:disabled){transform:translateY(1px);}
+.st-btn:disabled{opacity:.3;cursor:not-allowed;}
+.st-btn.primary{
+  background:linear-gradient(180deg,#d3b06a,#a8853f);
+  color:#1a1206;border-color:#d9b870;font-weight:600;
+  text-shadow:0 1px 0 rgba(255,255,255,.2);
+}
+.st-btn.primary:hover:not(:disabled){filter:brightness(1.08);}
+.st-btn.ghost{
+  background:none;border-color:var(--st-line-2);color:var(--st-dim);
+}
+.st-btn.ghost:hover:not(:disabled){border-color:var(--st-line);color:var(--st-text);background:rgba(255,255,255,.03);}
+
+/* 空状态 */
+.st-empty{padding:70px 20px;text-align:center;color:#4d5763;font-size:13px;letter-spacing:.1em;}
+.st-empty .st-big{font-size:15px;color:#5d6874;margin-bottom:8px;}
+
+/* ================= 出售货架 ================= */
+.st-sellhead{
+  padding:14px 20px 4px;
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.st-selltip{font-size:12.5px;color:#5b6673;letter-spacing:.04em;}
+.st-sellcount{font-size:12px;color:var(--st-dim);}
+.st-sellcount b{color:var(--st-gold-2);font-family:'Songti SC',serif;font-size:14px;}
+.st-slots{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  padding:14px 20px 22px;
+}
+.st-slot{
+  position:relative;
+  min-height:150px;border-radius:10px;
+  border:1px dashed var(--st-line-2);
+  background:rgba(255,255,255,.012);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;cursor:pointer;color:#3f4956;
+  transition:all .18s;
+}
+.st-slot:hover{
+  border-color:var(--st-gold-dim);color:var(--st-gold-dim);
+  background:rgba(200,164,92,.04);
+}
+.st-slot .st-plus{font-size:26px;line-height:1;font-weight:200;}
+.st-slot .st-slot-hint{font-size:11.5px;letter-spacing:.1em;}
+.st-slot.filled{
+  border-style:solid;border-color:var(--st-line);
+  background:linear-gradient(180deg,#131a22,#0e1319);
+  cursor:default;color:var(--st-text);
+  justify-content:flex-start;padding:14px 12px 12px;
+}
+.st-slot.filled:hover{border-color:var(--st-line-2);}
+.st-slot .st-s-icon{width:46px;height:46px;font-size:20px;border-radius:9px;}
+.st-slot .st-s-name{
+  font-size:13px;color:#dde4ec;text-align:center;line-height:1.3;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.st-slot .st-s-meta{font-size:11px;color:#5b6673;}
+.st-slot .st-s-price{
+  font-family:'Songti SC',serif;color:var(--st-gold-2);font-size:15px;
+  font-variant-numeric:tabular-nums;
+}
+.st-slot .st-s-price small{font-size:10.5px;color:var(--st-gold-dim);font-family:system-ui;margin-left:2px;}
+.st-slot .st-s-del{
+  position:absolute;top:8px;right:8px;
+  width:22px;height:22px;border-radius:5px;
+  border:1px solid var(--st-line);background:#0b1015;
+  color:var(--st-dim);font-size:13px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .15s;
+}
+.st-slot.filled:hover .st-s-del{opacity:1;}
+.st-slot .st-s-del:hover{border-color:var(--st-red);color:var(--st-red);}
+.st-slot .st-s-qty{
+  position:absolute;left:10px;top:10px;
+  font-size:11px;color:var(--st-dim);
+  background:#0b1015;border:1px solid var(--st-line);
+  padding:1px 7px;border-radius:4px;
+}
+
+/* ================= 弹窗 ================= */
+.st-mask{
+  position:fixed;inset:0;z-index:210;
+  background:rgba(4,6,9,.72);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+  animation:stFade .18s ease;
+}
+@keyframes stFade{from{opacity:0;}to{opacity:1;}}
+.st-modal{
+  width:100%;max-width:560px;max-height:82vh;
+  display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#171e27,#0f141a);
+  border:1px solid var(--st-line-2);
+  border-radius:12px;overflow:hidden;
+  box-shadow:0 30px 90px rgba(0,0,0,.8);
+  animation:stPop .2s cubic-bezier(.2,.9,.3,1.1);
+}
+@keyframes stPop{from{opacity:0;transform:scale(.96) translateY(8px);}to{opacity:1;transform:none;}}
+.st-modal-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:15px 20px;border-bottom:1px solid var(--st-line);
+  flex:0 0 auto;
+}
+.st-modal-title{
+  font-family:'Songti SC','Noto Serif SC',serif;
+  font-size:16px;letter-spacing:.16em;color:var(--st-gold-2);
+}
+.st-modal-close{
+  width:28px;height:28px;border-radius:6px;
+  border:1px solid transparent;background:none;
+  color:var(--st-dim);font-size:18px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.st-modal-close:hover{border-color:var(--st-line);color:var(--st-text);background:rgba(255,255,255,.03);}
+.st-modal-body{flex:1 1 auto;overflow-y:auto;min-height:0;}
+
+/* 背包列表 */
+.st-bagsearch{
+  margin:14px 20px 0;display:flex;align-items:center;gap:9px;
+  height:38px;padding:0 12px;
+  background:#0b1015;border:1px solid var(--st-line);border-radius:7px;
+}
+.st-bagsearch input{
+  flex:1;min-width:0;background:none;border:none;outline:none;
+  color:var(--st-text);font-size:13px;font-family:inherit;
+}
+.st-bagsearch input::placeholder{color:#4a5461;}
+.st-baglist{padding:10px 20px 16px;}
+.st-bagitem{
+  display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;
+  padding:11px 12px;margin-bottom:8px;
+  border:1px solid var(--st-line);border-radius:9px;
+  background:#0f141a;cursor:pointer;
+  transition:all .15s;
+}
+.st-bagitem .st-icon{width:44px;height:44px;font-size:19px;border-radius:8px;}
+.st-bagitem:hover{border-color:var(--st-line-2);background:#131a22;}
+.st-bagitem.selected{
+  border-color:var(--st-gold-dim);
+  background:rgba(200,164,92,.06);
+  box-shadow:0 0 0 1px rgba(200,164,92,.12) inset;
+}
+.st-bagitem.disabled{cursor:not-allowed;opacity:.42;}
+.st-bagitem.disabled:hover{border-color:var(--st-line);background:#0f141a;}
+.st-baginfo{min-width:0;}
+.st-bagname{
+  font-size:13.5px;color:#e2e8ef;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.st-bagname .st-tag{
+  font-size:11px;color:var(--st-dim);
+  padding:1px 6px;border:1px solid var(--st-line);border-radius:4px;font-weight:400;
+}
+.st-bagsub{margin-top:3px;font-size:11.5px;color:#5b6673;}
+.st-bagsub.warn{color:#9a6a55;}
+.st-bagqty{
+  font-family:'Songti SC',serif;font-size:14px;color:var(--st-dim);
+  font-variant-numeric:tabular-nums;
+}
+
+/* 弹窗底部操作区 */
+.st-modal-foot{
+  flex:0 0 auto;
+  padding:14px 20px;border-top:1px solid var(--st-line);
+  background:#0c1116;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.st-field{display:flex;align-items:center;gap:9px;}
+.st-foot-label{font-size:12px;color:var(--st-dim);letter-spacing:.08em;}
+.st-stepper{
+  display:inline-flex;align-items:center;
+  border:1px solid var(--st-line);border-radius:6px;overflow:hidden;
+  background:#0b1015;
+}
+.st-stepper button{
+  width:30px;height:32px;background:none;border:none;
+  color:var(--st-dim);cursor:pointer;font-size:16px;line-height:1;
+  transition:all .12s;
+}
+.st-stepper button:hover:not(:disabled){color:var(--st-gold-2);background:rgba(200,164,92,.08);}
+.st-stepper button:disabled{opacity:.3;cursor:not-allowed;}
+.st-stepper input{
+  width:50px;height:32px;background:none;border:none;outline:none;
+  border-left:1px solid var(--st-line);border-right:1px solid var(--st-line);
+  text-align:center;color:var(--st-text);font-size:14px;font-family:inherit;
+  font-variant-numeric:tabular-nums;-moz-appearance:textfield;
+}
+.st-stepper input::-webkit-outer-spin-button,
+.st-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.st-pricefield{
+  display:flex;align-items:center;
+  border:1px solid var(--st-line);border-radius:6px;background:#0b1015;
+  padding:0 10px;height:34px;
+}
+.st-pricefield input{
+  width:90px;background:none;border:none;outline:none;
+  color:var(--st-gold-2);font-size:14px;font-family:inherit;
+  font-variant-numeric:tabular-nums;-moz-appearance:textfield;
+}
+.st-pricefield input::-webkit-outer-spin-button,
+.st-pricefield input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.st-pricefield span{font-size:11.5px;color:var(--st-gold-dim);margin-left:4px;}
+.st-foot-spacer{flex:1;}
+
+/* 购买确认 */
+.st-buycard{padding:20px;}
+.st-buyrow{
+  display:flex;gap:14px;align-items:center;
+  padding-bottom:16px;margin-bottom:16px;
+  border-bottom:1px solid var(--st-line);
+}
+.st-buyrow .st-icon{width:56px;height:56px;font-size:23px;}
+.st-buyline{display:flex;align-items:center;justify-content:space-between;padding:7px 0;font-size:13px;}
+.st-buyline .k{color:var(--st-dim);}
+.st-buyline .v{color:var(--st-text);font-variant-numeric:tabular-nums;}
+.st-buyline.total{margin-top:6px;padding-top:14px;border-top:1px solid var(--st-line);}
+.st-buyline.total .v{font-family:'Songti SC',serif;font-size:20px;color:var(--st-gold-2);}
+
+/* toast */
+#stToast{
+  position:fixed;left:50%;bottom:44px;z-index:220;
+  transform:translate(-50%,18px);
+  background:#1c242e;border:1px solid var(--st-line-2);
+  color:var(--st-text);padding:10px 24px;border-radius:8px;
+  font-size:13px;letter-spacing:.05em;
+  opacity:0;pointer-events:none;transition:all .25s;
+  box-shadow:0 12px 30px rgba(0,0,0,.6);
+}
+#stToast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ================= 响应式 ================= */
+@media (max-width:680px){
+  .st-overlay{padding:0;}
+  .st-exchange{max-height:100vh;border-radius:0;border:none;height:100vh;}
+  .st-head{padding:10px 14px 0;}
+  .st-brand{font-size:14px;letter-spacing:.16em;}
+  .st-tab{padding:9px 20px 11px;font-size:14px;letter-spacing:.12em;}
+  .st-search{margin:12px 14px 0;}
+  .st-filters{padding:12px 14px 14px;}
+  .st-row{gap:10px;}
+  .st-label{width:34px;font-size:12px;}
+  .st-actions{padding-left:44px;}
+  .st-item{
+    grid-template-columns:46px 1fr;
+    grid-template-areas:"icon main" "actions actions";
+    gap:10px 12px;padding:13px 14px;
+  }
+  .st-item .st-icon{grid-area:icon;width:46px;height:46px;font-size:19px;}
+  .st-main{grid-area:main;}
+  .st-item-actions{grid-area:actions;justify-content:space-between;width:100%;gap:12px;}
+  .st-pricebox{text-align:left;}
+  .st-desc{white-space:normal;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;}
+  .st-slots{grid-template-columns:repeat(2,1fr);gap:11px;padding:12px 14px 20px;}
+  .st-slot{min-height:130px;}
+  .st-modal{max-height:88vh;}
+  .st-modal-foot{padding:12px 14px;gap:10px;}
+  .st-field{flex:1 1 auto;}
+  .st-pricefield input{width:70px;}
+  .st-foot-spacer{display:none;}
+  .st-modal-foot .st-btn.primary{width:100%;text-align:center;}
+}
+
+</style>
+<script id="st2xJs">
+/* 阶段2x：摆摊面板交互 window.ST（勿手改） */
+/* ============================================================
+ * 摆摊面板 · 交互层（window.ST）
+ * 由 建2x摆摊面板.py 生成 / 同步，供双端内嵌与独立演示页共用。
+ *
+ * 两种模式：
+ *  - demo:true   —— 独立演示页，内置结算（示例数据自洽，不触达服务端）
+ *  - 宿主模式    —— 传 balance / listings / bag / slots 与 onList / onBuy /
+ *                   onUnlist 回调；结算由宿主发起，服务端/单机回刷 ST.update()
+ *
+ * 数据字段（宿主可只给最小集，其余由 describe 补齐）：
+ *  listings : [{id,name,price,stock,seller,mine,kind,school?,turn?,desc?}]
+ *  bag      : [{id,name,q,kind,tradable?,lock?,school?,turn?,desc?}]
+ *  slots    : [{id,name,qty,price,kind,school?,turn?,desc?}]   // 最多 6 格
+ *  describe(name,kind) -> {school,turn,desc}                  // 可选，同源元数据
+ * ============================================================ */
+(function(){
+'use strict';
+
+var SCHOOLS_BASE = ['风道','金道','月道','木道','水道','火道','雷道','冰道','毒道',
+                    '力道','奴道','剑道','骨道','魂道','通用'];
+var TURNS = [1,2,3,4,5];
+
+var o = null, listings = [], bag = [], slots = [], balance = 0;
+var demo = false, closable = true, docBound = false;
+var state = {
+  tab:'buy', keyword:'', schools:new Set(), turns:new Set(),
+  bagPick:null, buyTarget:null, buyQty:1, slotTarget:-1
+};
+
+function $(s){ return document.querySelector(s); }
+function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function iconChar(name){ return name ? String(name).charAt(0) : '·'; }
+function turnLabel(t, kind){
+  if(!t) return kind === '物品' ? '物品' : (kind === '蛊虫' ? '蛊虫' : '材料');
+  return t + '转';
+}
+function toast(msg){
+  var el = document.getElementById('stToast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(function(){ el.classList.remove('show'); }, 1800);
+}
+
+/* ------------------------- DOM 模板 ------------------------- */
+var TEMPLATE = [
+'<div class="st-overlay st-hidden" id="stOverlay">',
+'  <div class="st-exchange" id="stExchange">',
+'    <div class="st-head">',
+'      <div class="st-head-left">',
+'        <div class="st-brand">摆 摊</div>',
+'        <div class="st-tabs">',
+'          <button class="st-tab active" data-st-tab="buy">购 买</button>',
+'          <button class="st-tab" data-st-tab="sell">出 售</button>',
+'        </div>',
+'      </div>',
+'      <div class="st-head-right">',
+'        <div class="st-balance"><span class="st-lbl">元石</span><span class="st-val" id="stBalanceVal">0</span></div>',
+'        <button class="st-close" id="stPanelClose" title="关闭摆摊">×</button>',
+'      </div>',
+'    </div>',
+'    <div class="st-search" id="stSearchBar">',
+'      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">',
+'        <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>',
+'      </svg>',
+'      <input id="stSearchInput" type="text" placeholder="搜索蛊虫、材料…" autocomplete="off">',
+'      <button class="st-clear" id="stClearSearch" aria-label="清空">×</button>',
+'    </div>',
+'    <div class="st-filters" id="stFilterBar">',
+'      <div class="st-row"><span class="st-label">流派</span><div class="st-chips" id="stSchoolChips"></div></div>',
+'      <div class="st-row"><span class="st-label">转数</span><div class="st-chips" id="stTurnChips"></div></div>',
+'      <div class="st-actions st-hidden" id="stFilterActions">',
+'        <button class="st-link" id="stResetFilter">清空筛选</button>',
+'      </div>',
+'    </div>',
+'    <div class="st-body" id="stBuyPane">',
+'      <div class="st-meta" id="stListMeta"></div>',
+'      <div id="stBuyList"></div>',
+'    </div>',
+'    <div class="st-body st-hidden" id="stSellPane">',
+'      <div class="st-sellhead">',
+'        <span class="st-selltip" id="stSellTip">点击空位，从背包选择可交易物品上架</span>',
+'        <span class="st-sellcount">货架 <b id="stSlotUsed">0</b> / 6</span>',
+'      </div>',
+'      <div class="st-slots" id="stSlots"></div>',
+'    </div>',
+'  </div>',
+'  <div class="st-mask st-hidden" id="stBagModal">',
+'    <div class="st-modal">',
+'      <div class="st-modal-head">',
+'        <span class="st-modal-title">选择上架物品</span>',
+'        <button class="st-modal-close" data-st-close="stBagModal">×</button>',
+'      </div>',
+'      <div class="st-modal-body">',
+'        <div class="st-bagsearch">',
+'          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#77828f" stroke-width="2" stroke-linecap="round">',
+'            <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>',
+'          </svg>',
+'          <input id="stBagSearch" type="text" placeholder="搜索背包…" autocomplete="off">',
+'        </div>',
+'        <div class="st-baglist" id="stBagList"></div>',
+'      </div>',
+'      <div class="st-modal-foot" id="stBagFoot">',
+'        <div class="st-field"><span class="st-foot-label">数量</span>',
+'          <div class="st-stepper">',
+'            <button id="stQtyMinus">−</button><input id="stQtyInput" type="number" value="1" min="1">',
+'            <button id="stQtyPlus">+</button>',
+'          </div>',
+'        </div>',
+'        <div class="st-field"><span class="st-foot-label">单价</span>',
+'          <div class="st-pricefield"><input id="stPriceInput" type="number" min="1" placeholder="0"><span>元石</span></div>',
+'        </div>',
+'        <div class="st-foot-spacer"></div>',
+'        <button class="st-btn primary" id="stConfirmListBtn" disabled>上 架</button>',
+'      </div>',
+'    </div>',
+'  </div>',
+'  <div class="st-mask st-hidden" id="stBuyModal">',
+'    <div class="st-modal" style="max-width:420px;">',
+'      <div class="st-modal-head">',
+'        <span class="st-modal-title">确认购买</span>',
+'        <button class="st-modal-close" data-st-close="stBuyModal">×</button>',
+'      </div>',
+'      <div class="st-modal-body"><div class="st-buycard" id="stBuyCard"></div></div>',
+'      <div class="st-modal-foot">',
+'        <div class="st-field"><span class="st-foot-label">数量</span>',
+'          <div class="st-stepper">',
+'            <button id="stBuyMinus">−</button><input id="stBuyQty" type="number" value="1" min="1">',
+'            <button id="stBuyPlus">+</button>',
+'          </div>',
+'        </div>',
+'        <div class="st-foot-spacer"></div>',
+'        <button class="st-btn primary" id="stConfirmBuyBtn">购 买</button>',
+'      </div>',
+'    </div>',
+'  </div>',
+'  <div id="stToast"></div>',
+'</div>'
+].join('\n');
+
+/* ------------------------- 数据规范化 ------------------------- */
+function fill(x){
+  var d = (o && o.describe) ? (o.describe(x.name, x.kind || '') || {}) : {};
+  return {
+    school: (x.school != null && x.school !== '') ? String(x.school) : (d.school || '通用'),
+    turn:   (x.turn != null && x.turn !== '') ? Number(x.turn) : (d.turn != null ? Number(d.turn) : 0),
+    desc:   x.desc || d.desc || ''
+  };
+}
+function normListing(x){
+  var m = fill(x);
+  return { id:String(x.id), name:x.name, school:m.school, turn:m.turn,
+           price:+x.price || 0, stock:+x.stock || 0, seller:x.seller || '—',
+           desc:m.desc, mine:!!x.mine, kind:x.kind || '' };
+}
+function normBag(x){
+  var m = fill(x);
+  return { id:String(x.id), name:x.name, school:m.school, turn:m.turn,
+           q:+x.q || 0, kind:x.kind || '', desc:m.desc,
+           tradable:x.tradable !== false, lock:x.lock || '' };
+}
+function normSlot(x){
+  var m = fill(x);
+  return { id:String(x.id), name:x.name, school:m.school, turn:m.turn,
+           qty:+x.qty || 0, price:+x.price || 0, kind:x.kind || '', desc:m.desc };
+}
+function absorb(n){
+  if(!n) return;
+  o = n;
+  balance = (n.balance == null ? balance : (Number(n.balance) || 0));
+  demo = !!n.demo;
+  closable = n.closable !== false;
+  listings = (n.listings || []).map(normListing);
+  bag = (n.bag || []).map(normBag);
+  slots = (n.slots || []).slice(0, 6).map(normSlot);
+}
+
+/* ------------------------- 渲染 ------------------------- */
+function schoolPool(){
+  var seen = {}, out = [];
+  SCHOOLS_BASE.forEach(function(s){ if(!seen[s]){ seen[s] = 1; out.push(s); } });
+  listings.concat(bag).forEach(function(x){
+    String(x.school || '').split(/[\/／、,，|｜]+/).forEach(function(s){
+      s = s.trim();
+      if(s && !seen[s]){ seen[s] = 1; out.push(s); }
+    });
+  });
+  return out;
+}
+function renderChips(){
+  var sb = $('#stSchoolChips');
+  if(sb) sb.innerHTML = schoolPool().map(function(s){
+    return '<button class="st-chip' + (state.schools.has(s) ? ' on' : '') +
+           '" data-st-school="' + esc(s) + '">' + esc(s) + '</button>';
+  }).join('');
+  var tb = $('#stTurnChips');
+  if(tb) tb.innerHTML = TURNS.map(function(t){
+    return '<button class="st-chip' + (state.turns.has(t) ? ' on' : '') +
+           '" data-st-turn="' + t + '">' + t + '转</button>';
+  }).join('');
+  var act = $('#stFilterActions');
+  if(act) act.classList.toggle('st-hidden', !(state.schools.size || state.turns.size));
+}
+function getFilteredListings(){
+  var kw = state.keyword.trim().toLowerCase();
+  return listings.filter(function(it){
+    if(kw){
+      var hay = (it.name + ' ' + it.desc + ' ' + it.seller).toLowerCase();
+      if(hay.indexOf(kw) === -1) return false;
+    }
+    if(state.schools.size){
+      var parts = String(it.school || '').split(/[\/／、,，|｜]+/).map(function(s){ return s.trim(); });
+      if(!parts.some(function(s){ return state.schools.has(s); })) return false;
+    }
+    if(state.turns.size){
+      if(!it.turn) return false;              // 材料 / 物品不参与转数筛选
+      if(!state.turns.has(it.turn)) return false;
+    }
+    return true;
+  });
+}
+function renderBuyList(){
+  var list = getFilteredListings(), box = $('#stBuyList');
+  if(!box) return;
+  var meta = $('#stListMeta');
+  if(meta) meta.textContent = '摆摊 · 在售 ' + list.length + ' 件' +
+    ((state.keyword || state.schools.size || state.turns.size) ? '（已筛选）' : '') +
+    '　·　点击「购买」选择数量';
+  if(!list.length){
+    box.innerHTML = '<div class="st-empty"><div class="st-big">没有找到符合条件的物品</div>换个关键词，或清空筛选</div>';
+    return;
+  }
+  box.innerHTML = list.map(function(it){
+    var soldOut = it.stock <= 0, afford = balance >= it.price;
+    var label = soldOut ? '售罄' : (it.mine ? '自己的摊位' : (afford ? '购买' : '元石不足'));
+    var dis = soldOut || it.mine || !afford;
+    return '<div class="st-item" data-st-id="' + esc(it.id) + '">' +
+      '<div class="st-icon turn-' + (it.turn || 0) + '">' + esc(iconChar(it.name)) + '</div>' +
+      '<div class="st-main">' +
+        '<div class="st-title">' + esc(it.name) +
+          '<span class="st-tag">' + esc(turnLabel(it.turn, it.kind)) + ' · ' + esc(it.school) + '</span>' +
+        '</div>' +
+        '<div class="st-desc">' + esc(it.desc) + '</div>' +
+        '<div class="st-seller">' + esc(it.seller) + '</div>' +
+      '</div>' +
+      '<div class="st-item-actions">' +
+        '<div class="st-pricebox"><div class="st-price">' + fmt(it.price) + '<small>元石</small></div>' +
+          '<div class="st-stock">' + (soldOut ? '已售罄' : '库存 ' + fmt(it.stock)) + '</div></div>' +
+        '<button class="st-btn" ' + (dis ? 'disabled' : '') + ' data-st-buy="' + esc(it.id) + '">' + label + '</button>' +
+      '</div></div>';
+  }).join('');
+}
+function renderSlots(){
+  var box = $('#stSlots'); if(!box) return;
+  var html = '';
+  for(var i = 0; i < 6; i++){
+    var s = slots[i];
+    if(!s){
+      html += '<div class="st-slot" data-st-slot="' + i + '">' +
+              '<div class="st-plus">＋</div><div class="st-slot-hint">上架物品</div></div>';
+    }else{
+      html += '<div class="st-slot filled" data-st-slot="' + i + '">' +
+        '<button class="st-s-del" data-st-unlist="' + esc(s.id) + '" title="下架">×</button>' +
+        '<span class="st-s-qty">×' + fmt(s.qty) + '</span>' +
+        '<div class="st-icon st-s-icon turn-' + (s.turn || 0) + '">' + esc(iconChar(s.name)) + '</div>' +
+        '<div class="st-s-name">' + esc(s.name) + '</div>' +
+        '<div class="st-s-meta">' + esc(turnLabel(s.turn, s.kind)) + ' · ' + esc(s.school) + '</div>' +
+        '<div class="st-s-price">' + fmt(s.price) + '<small>元石</small></div>' +
+      '</div>';
+    }
+  }
+  box.innerHTML = html;
+  var used = $('#stSlotUsed'); if(used) used.textContent = slots.length;
+  var tip = $('#stSellTip');
+  if(tip) tip.textContent = (o && o.slots && o.slots.length > 6)
+    ? '货架只显示前 6 件，更多摊位可在购买页查看' : '点击空位，从背包选择可交易物品上架';
+}
+function renderBag(){
+  var box = $('#stBagList'); if(!box) return;
+  var kw = (($('#stBagSearch') && $('#stBagSearch').value) || '').trim().toLowerCase();
+  var list = bag.filter(function(it){
+    if(it.q <= 0) return false;
+    if(!kw) return true;
+    return (it.name + ' ' + it.desc + ' ' + it.school).toLowerCase().indexOf(kw) !== -1;
+  });
+  if(!list.length){
+    box.innerHTML = '<div class="st-empty"><div class="st-big">背包里没有可显示的东西</div></div>';
+    return;
+  }
+  box.innerHTML = list.map(function(it){
+    var locked = !it.tradable, selected = state.bagPick === it.id;
+    return '<div class="st-bagitem' + (locked ? ' disabled' : '') + (selected ? ' selected' : '') +
+      '" data-st-bag="' + esc(it.id) + '" data-st-locked="' + (locked ? 1 : 0) + '">' +
+      '<div class="st-icon turn-' + (it.turn || 0) + '">' + esc(iconChar(it.name)) + '</div>' +
+      '<div class="st-baginfo"><div class="st-bagname">' + esc(it.name) +
+        '<span class="st-tag">' + esc(turnLabel(it.turn, it.kind)) + ' · ' + esc(it.school) + '</span></div>' +
+        '<div class="st-bagsub' + (locked ? ' warn' : '') + '">' +
+          esc(locked ? (it.lock || '不可交易') : it.desc) + '</div></div>' +
+      '<div class="st-bagqty">×' + fmt(it.q) + '</div></div>';
+  }).join('');
+}
+function syncBalance(){
+  var el = $('#stBalanceVal'); if(el) el.textContent = fmt(balance);
+}
+function syncTabs(){
+  var isBuy = state.tab === 'buy';
+  $$('.st-tab').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-st-tab') === state.tab); });
+  [['stSearchBar',isBuy],['stFilterBar',isBuy],['stBuyPane',isBuy],['stSellPane',!isBuy]].forEach(function(p){
+    var el = document.getElementById(p[0]); if(el) el.classList.toggle('st-hidden', !p[1]);
+  });
+}
+function syncUI(){
+  syncBalance(); syncTabs(); renderChips(); renderBuyList(); renderSlots(); refreshBagFoot();
+}
+
+/* ------------------------- 弹窗 ------------------------- */
+function openModal(id){ var el = document.getElementById(id); if(el) el.classList.remove('st-hidden'); }
+function closeModal(id){ var el = document.getElementById(id); if(el) el.classList.add('st-hidden'); }
+function closeAllModals(){ closeModal('stBagModal'); closeModal('stBuyModal'); }
+
+function refreshBagFoot(){
+  var pick = state.bagPick ? bag.find(function(b){ return b.id === state.bagPick; }) : null;
+  var q = $('#stQtyInput'), p = $('#stPriceInput'), btn = $('#stConfirmListBtn');
+  if(!q || !p || !btn) return;
+  if(!pick){
+    q.value = 1; q.max = 1; q.disabled = true;
+    $('#stQtyMinus').disabled = true; $('#stQtyPlus').disabled = true;
+    p.value = ''; btn.disabled = true; return;
+  }
+  q.max = pick.q; q.disabled = false;
+  q.value = Math.min(Math.max(1, parseInt(q.value, 10) || 1), pick.q);
+  $('#stQtyMinus').disabled = pick.q <= 1;
+  $('#stQtyPlus').disabled = pick.q <= 1;
+  validateListForm();
+}
+function validateListForm(){
+  var pick = state.bagPick ? bag.find(function(b){ return b.id === state.bagPick; }) : null;
+  var q = parseInt($('#stQtyInput').value, 10) || 0;
+  var price = parseInt($('#stPriceInput').value, 10) || 0;
+  var btn = $('#stConfirmListBtn');
+  if(btn) btn.disabled = !(pick && q >= 1 && q <= pick.q && price >= 1);
+}
+function stepQty(delta){
+  var pick = state.bagPick ? bag.find(function(b){ return b.id === state.bagPick; }) : null;
+  if(!pick) return;
+  var cur = parseInt($('#stQtyInput').value, 10) || 1;
+  $('#stQtyInput').value = Math.min(Math.max(1, cur + delta), pick.q);
+  validateListForm();
+}
+
+/* ------------------------- 购买 ------------------------- */
+function findListing(id){ return listings.find(function(l){ return l.id === id; }); }
+function updateBuyTotal(){
+  var it = findListing(state.buyTarget); if(!it) return;
+  var el = document.getElementById('stBuyTotal');
+  if(el) el.textContent = fmt(it.price * state.buyQty) + ' 元石';
+}
+function clampBuyQty(){
+  var it = findListing(state.buyTarget); if(!it) return;
+  var maxAfford = Math.max(1, Math.floor(balance / it.price));
+  var maxQty = Math.max(1, Math.min(it.stock, maxAfford));
+  state.buyQty = Math.min(Math.max(1, state.buyQty), maxQty);
+  var q = $('#stBuyQty'); if(q) q.value = state.buyQty;
+  updateBuyTotal();
+}
+function openBuyModal(id){
+  var it = findListing(id); if(!it) return;
+  state.buyTarget = id; state.buyQty = 1;
+  var maxAfford = Math.max(1, Math.floor(balance / it.price));
+  var maxQty = Math.max(1, Math.min(it.stock, maxAfford));
+  var card = $('#stBuyCard');
+  if(card) card.innerHTML =
+    '<div class="st-buyrow">' +
+      '<div class="st-icon turn-' + (it.turn || 0) + '">' + esc(iconChar(it.name)) + '</div>' +
+      '<div style="min-width:0;"><div class="st-title">' + esc(it.name) +
+        '<span class="st-tag">' + esc(turnLabel(it.turn, it.kind)) + ' · ' + esc(it.school) + '</span></div>' +
+        '<div class="st-seller">卖家：' + esc(it.seller) + '</div></div>' +
+    '</div>' +
+    '<div class="st-buyline"><span class="k">单价</span><span class="v">' + fmt(it.price) + ' 元石</span></div>' +
+    '<div class="st-buyline"><span class="k">库存</span><span class="v">' + fmt(it.stock) + '</span></div>' +
+    '<div class="st-buyline"><span class="k">我的元石</span><span class="v">' + fmt(balance) + '</span></div>' +
+    (o && o.fee ? '<div class="st-buyline"><span class="k">卖方手续费</span><span class="v">' +
+      Math.round(o.fee * 100) + '%（成交后从卖方所得扣）</span></div>' : '') +
+    '<div class="st-buyline total"><span class="k">合计</span><span class="v" id="stBuyTotal">' +
+      fmt(it.price) + ' 元石</span></div>';
+  var q = $('#stBuyQty'); if(q){ q.value = 1; q.max = maxQty; }
+  clampBuyQty();
+  openModal('stBuyModal');
+}
+function confirmBuy(){
+  var it = findListing(state.buyTarget); if(!it) return;
+  clampBuyQty();
+  var total = it.price * state.buyQty;
+  if(total > balance){ toast('元石不足'); return; }
+  if(state.buyQty > it.stock){ toast('库存不足'); return; }
+  if(demo){
+    balance -= total; it.stock -= state.buyQty;
+    addToBag(it, state.buyQty);
+    closeModal('stBuyModal'); syncUI();
+    toast('购得 ' + it.name + ' ×' + state.buyQty);
+  }else{
+    closeModal('stBuyModal');
+    if(o && o.onBuy) o.onBuy({ id:it.id, qty:state.buyQty, name:it.name, price:it.price });
+    toast('已提交购买 ' + it.name + ' ×' + state.buyQty + '，等待结算');
+  }
+}
+function addToBag(item, qty){
+  var exist = bag.find(function(b){ return b.name === item.name && b.turn === item.turn; });
+  if(exist){ exist.q += qty; return; }
+  bag.push({ id:'b_' + Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+             name:item.name, school:item.school, turn:item.turn, q:qty,
+             kind:item.kind, desc:item.desc, tradable:true, lock:'' });
+}
+
+/* ------------------------- 上架 / 下架 ------------------------- */
+function openBagModal(idx){
+  if(slots.length >= 6){ toast('货架已满，先下架一件'); return; }
+  state.slotTarget = idx;
+  state.bagPick = null;
+  var s = $('#stBagSearch'); if(s) s.value = '';
+  $('#stQtyInput').value = 1; $('#stPriceInput').value = '';
+  renderBag(); refreshBagFoot(); openModal('stBagModal');
+}
+function confirmList(){
+  var pick = state.bagPick ? bag.find(function(b){ return b.id === state.bagPick; }) : null;
+  if(!pick) return;
+  var qty = parseInt($('#stQtyInput').value, 10) || 0;
+  var price = parseInt($('#stPriceInput').value, 10) || 0;
+  if(qty < 1 || qty > pick.q){ toast('数量不正确'); return; }
+  if(price < 1){ toast('请填写单价'); return; }
+  if(slots.length >= 6){ toast('货架已满'); return; }
+  if(demo){
+    var idx = (state.slotTarget >= 0 && !slots[state.slotTarget]) ? state.slotTarget : slots.length;
+    slots[idx] = { id:'S' + Date.now().toString(36), name:pick.name, school:pick.school,
+                   turn:pick.turn, qty:qty, price:price, kind:pick.kind, desc:pick.desc };
+    pick.q -= qty;
+    if(pick.q <= 0) bag = bag.filter(function(b){ return b.id !== pick.id; });
+    state.bagPick = null; closeModal('stBagModal'); syncUI();
+    toast('已上架 ' + pick.name + ' ×' + qty + '，单价 ' + price + ' 元石');
+  }else{
+    closeModal('stBagModal');
+    if(o && o.onList) o.onList({ id:pick.id, name:pick.name, kind:pick.kind, qty:qty, price:price });
+    toast('已提交上架 ' + pick.name + ' ×' + qty);
+  }
+}
+function unlist(id){
+  var s = slots.find(function(x){ return x.id === id; });
+  if(!s) return;
+  if(demo){
+    var exist = bag.find(function(b){ return b.name === s.name && b.turn === s.turn; });
+    if(exist) exist.q += s.qty;
+    else bag.push({ id:'b_' + Date.now().toString(36), name:s.name, school:s.school, turn:s.turn,
+                    q:s.qty, kind:s.kind, desc:s.desc, tradable:true, lock:'' });
+    slots = slots.filter(function(x){ return x.id !== id; });
+    renderSlots(); refreshBagFoot();
+    toast('已下架 ' + s.name);
+  }else{
+    if(o && o.onUnlist) o.onUnlist({ id:s.id, name:s.name });
+    toast('已提交下架 ' + s.name);
+  }
+}
+
+/* ------------------------- 事件绑定 ------------------------- */
+function bindPanel(){
+  $$('.st-tab').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = b.getAttribute('data-st-tab');
+      if(t === state.tab) return;
+      state.tab = t; syncTabs();
+      if(t === 'buy') renderBuyList(); else renderSlots();
+    });
+  });
+  $('#stSearchInput').addEventListener('input', function(e){
+    state.keyword = e.target.value;
+    $('#stSearchBar').classList.toggle('has-value', e.target.value.length > 0);
+    renderBuyList();
+  });
+  $('#stClearSearch').addEventListener('click', function(){
+    $('#stSearchInput').value = ''; state.keyword = '';
+    $('#stSearchBar').classList.remove('has-value');
+    renderBuyList(); $('#stSearchInput').focus();
+  });
+  $('#stSchoolChips').addEventListener('click', function(e){
+    var c = e.target.closest('[data-st-school]'); if(!c) return;
+    var s = c.getAttribute('data-st-school');
+    state.schools.has(s) ? state.schools.delete(s) : state.schools.add(s);
+    renderChips(); renderBuyList();
+  });
+  $('#stTurnChips').addEventListener('click', function(e){
+    var c = e.target.closest('[data-st-turn]'); if(!c) return;
+    var t = parseInt(c.getAttribute('data-st-turn'), 10);
+    state.turns.has(t) ? state.turns.delete(t) : state.turns.add(t);
+    renderChips(); renderBuyList();
+  });
+  $('#stResetFilter').addEventListener('click', function(){
+    state.schools.clear(); state.turns.clear(); renderChips(); renderBuyList();
+  });
+  $('#stBuyList').addEventListener('click', function(e){
+    var b = e.target.closest('[data-st-buy]'); if(!b || b.disabled) return;
+    openBuyModal(b.getAttribute('data-st-buy'));
+  });
+  $('#stBuyMinus').addEventListener('click', function(){ state.buyQty--; clampBuyQty(); });
+  $('#stBuyPlus').addEventListener('click', function(){ state.buyQty++; clampBuyQty(); });
+  $('#stBuyQty').addEventListener('input', function(e){
+    state.buyQty = parseInt(e.target.value, 10) || 1; clampBuyQty();
+  });
+  $('#stConfirmBuyBtn').addEventListener('click', confirmBuy);
+  $('#stSlots').addEventListener('click', function(e){
+    var del = e.target.closest('[data-st-unlist]');
+    if(del){ unlist(del.getAttribute('data-st-unlist')); return; }
+    var sl = e.target.closest('[data-st-slot]'); if(!sl) return;
+    var idx = parseInt(sl.getAttribute('data-st-slot'), 10);
+    if(slots[idx]) return;
+    openBagModal(idx);
+  });
+  $('#stBagSearch').addEventListener('input', renderBag);
+  $('#stBagList').addEventListener('click', function(e){
+    var row = e.target.closest('[data-st-bag]'); if(!row) return;
+    if(row.getAttribute('data-st-locked') === '1'){ toast('这件物品不可交易'); return; }
+    var id = row.getAttribute('data-st-bag');
+    state.bagPick = (state.bagPick === id) ? null : id;
+    renderBag(); refreshBagFoot();
+  });
+  $('#stQtyMinus').addEventListener('click', function(){ stepQty(-1); });
+  $('#stQtyPlus').addEventListener('click', function(){ stepQty(1); });
+  $('#stQtyInput').addEventListener('input', validateListForm);
+  $('#stPriceInput').addEventListener('input', validateListForm);
+  $('#stConfirmListBtn').addEventListener('click', confirmList);
+  $('#stPanelClose').addEventListener('click', function(){ if(closable) close(); });
+}
+function bindDoc(){
+  if(docBound) return; docBound = true;
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-st-close]');
+    if(b){ closeModal(b.getAttribute('data-st-close')); return; }
+    if(e.target.classList && e.target.classList.contains('st-mask')){
+      e.target.classList.add('st-hidden'); return;
+    }
+    if(e.target && e.target.id === 'stOverlay' && closable) close();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    if(!$('#stBagModal').classList.contains('st-hidden')){ closeModal('stBagModal'); return; }
+    if(!$('#stBuyModal').classList.contains('st-hidden')){ closeModal('stBuyModal'); return; }
+    if(closable) close();
+  });
+}
+function buildDOM(){
+  if(document.getElementById('stOverlay')) return;
+  document.body.insertAdjacentHTML('beforeend', TEMPLATE);
+  bindPanel(); bindDoc();
+}
+
+/* ------------------------- 对外 API ------------------------- */
+function isOpen(){ var el = document.getElementById('stOverlay'); return !!(el && !el.classList.contains('st-hidden')); }
+function open(n){
+  buildDOM();
+  absorb(n);
+  var ov = $('#stOverlay');
+  ov.classList.remove('st-hidden');
+  $('#stPanelClose').style.display = closable ? '' : 'none';
+  state.tab = 'buy'; state.keyword = '';
+  state.schools.clear(); state.turns.clear();
+  state.bagPick = null; state.buyTarget = null; state.buyQty = 1; state.slotTarget = -1;
+  $('#stSearchInput').value = ''; $('#stSearchBar').classList.remove('has-value');
+  closeAllModals();
+  syncUI();
+}
+function update(n){
+  if(!isOpen()){ open(n); return; }
+  absorb(n);
+  closeAllModals();
+  syncUI();
+}
+function close(){
+  var el = document.getElementById('stOverlay');
+  if(el) el.parentNode.removeChild(el);
+}
+
+window.ST = { open:open, update:update, close:close, isOpen:isOpen, version:'2x' };
+})();
+
+</script>
+<script>window.QM_VIEW_N=11;</script>
+<style id="qmAppCss">
+/* ===== 阶段2z：安卓横屏 / 20:9 适配（仅 App 副本） ===== */
+/* 登录态隐藏地图类浮层；进入世界后 render() 会写内联 display:block/grid 覆盖这两条 */
+#miniWrap,#tilebar{display:none}
+@media (orientation:landscape){
+  body{font-size:11px;line-height:1.5;padding:5px 8px 40px}
+  h1{font-size:13px;letter-spacing:2px;margin:0 0 1px}
+  .sub{font-size:9px;margin-bottom:5px}
+  .card{padding:6px 8px;margin-bottom:6px;border-radius:6px}
+  .card h2{font-size:10px;letter-spacing:1px;margin:0 0 5px;padding-bottom:4px}
+  .btn,.mini,.seg button{font-size:10px;padding:4px 7px;border-radius:5px}
+  .btn{padding:6px;letter-spacing:1px}
+  input,select{font-size:11px;padding:3px 5px;border-radius:4px}
+  .lb{font-size:9px}.kv{font-size:9px;line-height:1.6}
+  .tag{font-size:9px;padding:0 4px}
+  #login{max-width:400px;margin:6px auto}
+  #login .kv{margin-bottom:5px}
+  #kai{max-width:460px}#kaiScroll{height:120px}
+  .results{gap:5px;margin-top:6px}.res{padding:6px;min-height:54px}.res.empty{min-height:54px}
+  .g3{grid-template-columns:150px 1fr 168px;gap:6px}
+  #mapGrid{gap:1px;padding:3px;border-radius:5px}
+  .tile{font-size:7px;aspect-ratio:1.5/1;padding:1px;border-radius:3px}
+  .qiao{width:62px;height:62px}.qiao-text{font-size:10px;letter-spacing:2px}
+  .qiao-big{width:110px;height:110px}.qiao-big .qiao-text{font-size:13px}
+  .qiao-wave{top:-5px;height:10px}
+  #log{height:108px;font-size:9px;padding:5px}
+  #track{height:48px;margin-top:5px}
+  #tilebar{padding:4px 8px;grid-template-columns:120px 1fr 78px;gap:6px}
+  .tbrow{min-height:20px}
+  /* 小地图：202px → 112px，不再挡住面板按钮；收起态更窄 */
+  #miniWrap{width:112px;top:5px;right:7px;padding:3px;border-radius:5px;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+  #miniMap{width:104px;height:78px}
+  #miniLabel{font-size:8px;margin-top:2px;letter-spacing:0}
+  #miniHead{margin:0 0 2px}#miniHead .mm-title{font-size:9px}
+  #miniFold{font-size:9px;padding:1px 4px}
+  #miniWrap.collapsed{min-width:56px}
+  #bigMap{padding:6px 8px}
+  .bmHead{font-size:10px;padding:2px 2px 5px}.bmHead .bmHint{font-size:9px}
+  .bmFoot{padding-top:5px}.bmFoot input{width:170px}
+  .mbox{width:min(560px,94vw);max-height:92vh}
+  .mbox h3{font-size:11px;padding:7px 10px}.mbody{padding:8px 10px}
+  #fightCard{padding:8px 10px;font-size:10px}
+  #fightCard .kv,#fightCard .tag,#fightCard .mini{font-size:10px}
+  .note{font-size:9px;line-height:1.5;margin-top:5px;padding-top:5px}
+  .irow{grid-template-columns:80px 1fr 56px;padding:5px}
+  #codexGrid{grid-template-columns:repeat(6,1fr);gap:4px}
+  .gcard{min-height:56px;padding:5px;font-size:9px}
+  .filters label{font-size:9px}
+  .bcard{padding:6px 8px;margin-bottom:5px}
+  .trade2{gap:8px}.tpanel{padding:7px;min-height:150px}
+  .ov-mask{padding:8px}
+  /* 阶段3a：一屏显示完 —— 地图 11×11 且整体收窄，格子同步缩小 */
+  #mapGrid{max-width:min(100%,360px);margin:0 auto;gap:1px;padding:3px}
+  .tile{font-size:7px;aspect-ratio:1.6/1;padding:0}
+  /* 小地图与日志错开：日志下移，不再被右上角小地图压住 */
+  .g3>.card:last-child{padding-top:78px}
+  #log{height:88px;font-size:9px;line-height:1.45;padding:4px 6px}
+  /* 人物面板更紧凑、更短 */
+  #panel{font-size:9px;line-height:1.35}
+  #panel .bar{height:5px;margin:2px 0}
+  #panel div[style*="border-top"]{margin-top:3px;padding-top:2px;font-size:10px}
+  .qiao{width:52px;height:52px}.qiao-text{font-size:9px}
+  #fightCard{padding:6px 10px}
+  #qm3aLeft .bt-log{max-height:100%}
+  .mbox{max-height:94vh}
+}
+
+/* ===== 阶段3a：全局（PC 与 App 同源） ===== */
+/* 摆摊面板层级高于战斗浮层与小地图，保证点「摆摊」一定能弹出来 */
+#stOverlay{z-index:95 !important}
+/* 战斗界面：左边交互区 + 日志，右边战斗画面 */
+#fightCard.on{display:grid !important;grid-template-columns:minmax(210px,26%) 1fr;
+  grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px;align-content:start}
+#fightCard.on>h2{grid-column:1/-1;grid-row:1}
+#fightCard.on>#fightStat{grid-column:1/-1;grid-row:2}
+#qm3aLeft{grid-column:1;grid-row:3;display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0}
+#btStage{grid-column:2;grid-row:3;min-width:0;min-height:0}
+#fightCard.on>#fightCardTail{grid-column:1/-1;grid-row:4;display:flex;gap:8px;justify-content:center}
+#fightCard.on>#track{display:none}
+#qm3aLeft #actPanel{margin:0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#0f1417;overflow:auto}
+#qm3aLeft .bt-log{flex:1 1 auto;min-height:90px;border-left:0;border-top:1px solid var(--line);border-radius:8px}
+#qm3aLeft .bt-loglist{max-height:none}
+.qm3a-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+.qm3a-tabs button{background:#1b2023;border:1px solid var(--line);color:var(--dim);font:11px inherit;
+  padding:7px 4px;border-radius:7px;cursor:pointer;letter-spacing:1px}
+.qm3a-tabs button.on{border-color:var(--gold);color:var(--gold);background:#2a2a22}
+.qm3a-tabs button.danger{border-color:#7a3a34;color:#e4b3a8}
+/* 本命蛊角标（参考用户示例图：框内右上角「本命」） */
+.slot{position:relative}
+.bm-badge{position:absolute;top:1px;right:2px;font-size:9px;line-height:1.2;color:var(--gold);
+  border:1px dashed var(--gold);border-radius:3px;padding:0 3px;background:rgba(185,154,91,.08);z-index:1}
+/* 炼化进度条：浮在地图上层，完成自动弹走 */
+#refineBar{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:70;
+  width:min(420px,86vw);background:#141a1e;border:1px solid var(--gold);border-radius:10px;
+  padding:11px 14px;box-shadow:0 12px 38px rgba(0,0,0,.7);color:var(--ink);font-size:11px}
+#refineBar .rb-t{color:var(--gold);font-size:12px;letter-spacing:2px;margin-bottom:6px}
+#refineBar .rb-track{height:12px;background:#0b1013;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#refineBar .rb-track i{display:block;height:100%;background:linear-gradient(90deg,#8a6f3a,#e8c46a);transition:width .3s}
+#refineBar .rb-foot{margin-top:6px;color:var(--dim);font-size:10px;line-height:1.5}
+#mapGrid{grid-template-columns:repeat(var(--qm-view-n,15),1fr)}
+</style>
+</head>
+<body>
+<h1>蛊 仙 传</h1>
+<div class="sub" id="status">未连接 · 客户端只发意图，全部数值由服务端裁决</div>
+
+<!-- 登录 -->
+<div id="login" class="card">
+  <h2>账号审核登录</h2>
+  <div class="kv" style="margin-bottom:9px">首次登录会创建 <b>待审核</b> 账号，需管理员执行
+    <code>node server/admin.js approve &lt;account_id&gt;</code> 放行；放行后重连即可进入。</div>
+  <!-- 阶段2z：地址在 App 内可随意修改；BuildConfig 只作首次默认，本地保存优先 -->
+  <label class="lb">服务器地址（可修改，自动保存）</label>
+  <input id="url" style="width:100%" value="wss://qingmao.example.com"
+         placeholder="ws://192.168.x.x:8787 或 wss://域名">
+  <div class="kv" id="qmServerTip" style="margin:4px 0 6px">服务器：内置默认值</div>
+  <button class="mini" id="qmUrlReset" type="button" style="margin:0 0 6px">恢复内置地址</button>
+  <script>
+  (function(){
+    var KEY='qm_server_url';
+    var el=document.getElementById('url'), app=window.QMApp;
+    var built=(app&&app.getServerUrl&&app.getServerUrl())||el.value;
+    var saved=''; try{saved=localStorage.getItem(KEY)||'';}catch(e){}
+    el.value=(saved.trim()||built||'').trim();
+    function persist(){try{localStorage.setItem(KEY, el.value.trim());}catch(e){}}
+    function show(){
+      var tip=document.getElementById('qmServerTip');
+      var placeholder=/\bIP\b|example\.com|yourdomain|qingmao\.example/i.test(el.value);
+      if(tip)tip.textContent='服务器：当前 '+el.value+'　·　客户端 '
+        +((app&&app.getAppVersion&&app.getAppVersion())||'')
+        +'　·　改动即时保存，重开 App 仍生效'
+        +(placeholder?'　·　⚠ 这看起来是占位地址，请改成真实 IP 或域名':'');
+    }
+    el.addEventListener('input',function(){persist();show();});
+    el.addEventListener('change',function(){persist();show();});
+    // 捕获阶段先存一次：手机输入法未失焦就点「连接并登录」也不会丢改动
+    var go=document.getElementById('connect');
+    if(go)go.addEventListener('click',function(){persist();show();},true);
+    var reset=document.getElementById('qmUrlReset');
+    if(reset)reset.onclick=function(){el.value=built;persist();show();};
+    show();
+  })();
+  </script>
+  <label class="lb">account_id</label><input id="aid" style="width:100%" placeholder="自定义账号 id，如 player1">
+  <label class="lb">邀请码</label><input id="code" style="width:100%" value="QINGMAO-2026">
+  <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;margin-top:8px">
+    <input id="nick" placeholder="昵称（全服唯一，1~16 字）" maxlength="16"><select id="gender"><option>男</option><option>女</option></select>
+    <select id="birth"><option>古月寨</option><option>白家寨</option><option>熊家寨</option></select>
+  </div>
+  <button class="btn" id="connect" style="margin-top:11px">连 接 并 登 录</button>
+</div>
+
+<!-- 开窍 -->
+<div id="kai" class="card" style="max-width:620px;margin:0 auto">
+  <div id="kaiScroll">
+    <div class="kai-bg" id="kaiSky"></div><div class="kai-bg" id="kaiCave"></div>
+    <div class="kai-bg" id="kaiFar"></div><div class="kai-bg" id="kaiFlowers"></div>
+    <div class="kai-bg" id="kaiWater"></div><div class="kai-bg" id="kaiNear"></div>
+    <div class="kai-flow"></div>
+    <div id="kaiDarkC"></div><div id="kaiVisionC"></div><div id="kaiDotC"></div>
+    <div class="kai-motes" id="kaiMotes"></div><div id="kaiVignette"></div>
+    <div id="kaiLabel">光点 · 视线范围（数值暂定）</div><div id="kaiState">静止</div>
+  </div>
+  <h2>开 窍 大 典 <span id="kaiRound" class="tag"></span></h2>
+  <div class="kv">按住每 0.2 秒一步（服务端推进）；松手只暂停。<b>暗河 / 月兰花海保留</b>，画面为<b>光点向前前进</b>，前方扇形是<b>视线范围</b>、<b>视线之外变暗</b>；<b>细微光点从各处飞向大光点</b>。三次走完<b>只能选一个天赋，不可重刷</b>。</div>
+  <button class="btn" id="hold" style="margin:10px 0">开 始 前 进（按住）</button>
+  <div class="kv" id="kaiStat"></div>
+  <div class="results" id="kaiResults"></div>
+  <div class="note">1–10 必成 · 11–20 步 95% · 21–50 步每步 −1% · 分段元海 · 50 步封顶甲等九成九。</div>
+</div>
+
+<!-- 世界 -->
+<div id="world">
+  <div class="card" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+    <div><span id="clock" style="color:var(--gold);font-size:15px">—</span>
+      <span class="tag" id="moonTag">—</span></div>
+    <div class="kv" id="worldStat" style="flex:1"></div>
+    <button class="mini" id="fast">演示不可用（服务端权威时钟）</button>
+  </div>
+
+  <div class="g3">
+    <div class="card">
+      <h2>玩 家 面 板</h2><div class="kv" id="panel"></div>
+      <div class="qiao"><div class="qiao-sea" id="qiaoSea"><div class="qiao-wave"></div></div><button class="qiao-text qiao-btn" id="qiaoBtn">空窍</button></div>
+      <div style="text-align:center;font-size:10px;color:var(--dim)" id="qiaoCap">—</div>
+      <div style="margin-top:8px">
+        <button class="mini" id="btnBag">背包</button><button class="mini" id="btnCodex">图鉴</button>
+        <button class="mini" id="btnStone">使用元石</button><button class="mini" id="btnLevel">手动进阶</button><button class="mini" id="btnFriends2w">好友 / 私聊</button>
+        <button class="mini" id="u2Stall">摆 摊</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="card"><h2 id="mapTitle">地 图</h2>
+        <div id="u2Bar" style="margin:2px 0 8px;display:flex;gap:6px;flex-wrap:wrap">
+          <div id="mapGrid"></div>
+        <div class="note">点击远处地块<b>自动寻路</b>（服务端 BFS）；红色=危险，深红=更危险。</div></div>
+      <div class="card" id="fightCard" style="display:none">
+        <h2>战 斗 <span class="tag">阈值 100 · 溢出继承</span></h2>
+        <div class="kv" id="fightStat"></div>
+<!-- 阶段2f：战斗面板 · 行动轨道 / 单位卡片 / 状态词条 / 战斗日志 / 飘字 -->
+        <div id="btStage" class="bt-stage bt-hide">
+          <div class="bt-turnbar">
+            <div class="bt-round"><span class="n" id="btRound">1</span><span class="c">次行动</span></div>
+            <div class="bt-timeline"><div class="bt-line"></div><div class="bt-track" id="btTrack"></div></div>
+          </div>
+          <div class="bt-mid">
+            <div class="bt-field">
+              <div class="bt-zone enemy"><span class="bt-zlabel">敌 方</span><div class="bt-row" id="btEnemyRow"></div></div>
+              <div class="bt-zone ally"><span class="bt-zlabel">我 方</span><div class="bt-row" id="btAllyRow"></div></div>
+            </div>
+            <div class="bt-log"><div class="bt-loghead">战 斗 日 志</div><ul class="bt-loglist" id="btLog"></ul></div>
+          </div>
+          <div id="btKO" class="bt-ko"><b>昏 迷 中</b><small>0.5 游戏天 · 期间不可操作</small></div>
+        </div>
+        <div id="track"></div>
+        <div id="actPanel" style="margin-top:8px"></div>
+        <div style="margin-top:7px"><button class="mini" id="btnFight">开始闯关</button>
+          <button class="mini" id="btnFightLeave">离开战斗</button></div>
+      </div>
+    </div>
+
+    <div class="card" id="chatCard">
+  <h2 style="font-size:12px;margin:0 0 5px">聊 天</h2>
+  <div id="chatTabs"><button data-ct="world" class="on" type="button">大世界</button><button data-ct="sys" type="button">系统</button></div>
+  <div id="chatWorld"><div id="chatList"></div>
+    <div id="chatSend"><input id="chatInput" placeholder="世界频道说点什么…（Enter 发送）" maxlength="120"><button class="mini" id="chatGo" type="button">发送</button></div></div>
+  <div id="chatSys" style="display:none"><div id="log"></div></div>
+</div>
+  </div>
+</div>
+
+
+<!-- 阶段2c：右上角小地图，点击放大；放大图只显示探索过区域，未探索有迷雾 -->
+<div id="miniWrap" title="点击放大地图">
+  <div id="miniHead"><span class="mm-title">小地图</span><button class="mini" id="miniFold" type="button" title="收起小地图（不挡按钮）">收起 ▲</button></div>
+  <canvas id="miniMap" width="176" height="176"></canvas>
+  <div id="miniLabel">小地图 · 点击放大</div></div>
+<div id="bigMap">
+  <div class="bmHead"><b>蛊仙传 · 全图</b>
+    <span class="bmHint">只显示已探索区域 · 未探索有迷雾 · 拖拽平移 · 滚轮缩放</span>
+    <button class="mini" id="bmCenter">居中</button>
+    <button class="mini" id="bmZoomIn">＋</button><button class="mini" id="bmZoomOut">－</button>
+    <button class="mini" id="bmMark">标记模式：关</button>
+    <button class="mini" id="bmClose">关闭</button></div>
+  <div id="bmTeleGu"></div>
+  <canvas id="bmCanvas"></canvas>
+  <div class="bmFoot"><span class="lb">标记文字</span>
+    <input id="bmMarkText" placeholder="开标记模式后点格子写入；留空=删除该格标记">
+    <select id="bmMarkKind" class="mini"><option>资源</option><option>危险</option><option>任务</option><option selected>其他</option></select>
+    <button class="mini" id="bmTravel">直达：关</button>
+    <span id="bmInfo" class="lb"></span></div>
+</div>
+
+<!-- 阶段2f：图鉴详情 / 单位详情弹层（独立于通用 modal，关闭后原面板仍在） -->
+<div id="cxDetail" class="ov-mask" hidden>
+  <div class="ov-box" role="dialog" aria-modal="true" aria-label="图鉴详情">
+    <div class="ov-head"><b id="cxDTitle">图 鉴 详 情</b><button class="mini" id="cxDClose" type="button">关 闭</button></div>
+    <div class="ov-body" id="cxDBody"></div>
+  </div>
+</div>
+<div id="btUnit" class="ov-mask" hidden>
+  <div class="ov-box" role="dialog" aria-modal="true" aria-label="单位详情">
+    <div class="ov-head"><b id="btUnitTitle">单 位 详 情</b><button class="mini" id="btUnitClose" type="button">关 闭</button></div>
+    <div class="ov-body" id="btUnitBody"></div>
+  </div>
+</div>
+
+<div id="tilebar">
+  <div><div id="tbName" style="color:var(--gold);font-size:13px">—</div><div class="lb" id="tbDesc">—</div>
+    <div id="tbGate"></div></div>
+  <div><div class="tbrow" id="tbPeople"></div><div class="tbrow" id="tbActs"></div></div>
+  <div class="lb" id="tbRight" style="text-align:right"></div>
+</div>
+
+<!-- 通用弹窗 -->
+<div class="modal" id="modal"><div class="mbox">
+  <h3><span id="mTitle">—</span><button class="mini" id="mClose">关闭</button></h3>
+  <div class="mbody" id="mBody"></div>
+</div></div>
+<div id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const E = (typeof ENGINE !== 'undefined') ? ENGINE : null;  // 同源引擎：仅用于静态文案 / 视口兜底，不参与任何数值裁决
+let sock=null, ev=0, me=null, world=null, tile=null, cfg=null, board=null;
+let chatLog=[], travelMode=false;
+let codexSel={zhuan:[],schools:[]},codexCats=[],codexQ='',codexKind='蛊虫', tradeState=null, bagOpen=false, qiaoReopen=false, confirmText='';
+function eid(){ return 'e'+(++ev)+'-'+Date.now().toString(36); }
+function send(o){ if(!sock||sock.readyState!==1){toast('未连接');return;} sock.send(JSON.stringify(Object.assign({event_id:eid()},o))); }
+function toast(s,warn,ms){const t=$('#toast');t.textContent=s;t.className=warn?'warn':'';t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',ms||1800);}
+function modal(title,html){$('#mTitle').textContent=title;$('#mBody').innerHTML=html;$('#modal').classList.add('on');}
+function closeModal(){$('#modal').classList.remove('on');}
+$('#mClose').onclick=closeModal;
+
+$('#connect').onclick=()=>{
+  const url=$('#url').value.trim();
+  try{ sock=new WebSocket(url); }catch(e){ return toast('地址非法'); }
+  $('#status').textContent='连接中…';
+  sock.onopen=()=>{
+    const nick=$('#nick').value.trim();
+    if(!nick){ $('#status').textContent='请填写昵称'; return toast('请填写昵称（全服唯一）',true); }
+    $('#status').textContent='已连接 · 发送 hello 意图';
+    send({type:'hello',account_id:$('#aid').value.trim(),code:$('#code').value.trim(),
+      nick,gender:$('#gender').value,birth:$('#birth').value});
+  };
+  sock.onmessage=e=>{
+    let m;try{m=JSON.parse(e.data);}catch(x){return;}
+    if(u2OnMessage(m))return;   // 阶段2u：摆摊 / 杀招 / 组队 / 审核消息
+if(m.type==='error') return toast(m.msg,true);
+    if(m.type==='toast') return toast(m.msg,m.warn,m.ms||1800);
+    if(m.type==='notice'){ $('#status').textContent=m.msg; return toast(m.msg,false,4000); }
+    if(m.type==='hello_ack') return;
+    if(m.type==='pong') return;
+    if(m.type==='trade_state'){ tradeState=m; return showTradePanel(m); }
+    if(m.type==='trade_done'){ tradeState=null; closeModal(); return toast(m.msg||'交易结束',!m.ok,2600); }
+    if(m.type==='trade_offer'){ return toast('交易面板已升级，请刷新客户端'); }
+    if(m.type==='spar_offer') return showSparOffer(m);
+    if(m.type==='player_info') return showPlayerPanel(m);
+    if(m.type==='world_chat'){ if(window.qm3bWorldChat)qm3bWorldChat(m); return; }
+    if(m.type==='friend_request'){ if(window.qm3bFriendReq)qm3bFriendReq(m); return; }
+    if(m.type==='friend_result'){ if(window.qm3bFriendResult)qm3bFriendResult(m); return; }
+    if(m.type==='chat'){ toast('【'+m.from_nick+'】'+m.text,false,6000);
+      chatLog.push({from:m.from_nick,text:m.text,days:m.days}); return; }
+    if(m.type==='spar_result') return toast(m.msg||'切磋结束', !!m.cancelled, 3600);
+    if(m.type==='codex') return renderCodex(m);
+    if(m.type==='snapshot'){
+      me=m.player;world=m.world;tile=m.tile;cfg=m.cfg;board=m.board||null;
+      // 阶段1d：viewport 是快照【顶层】字段，必须挂到 me 上 renderMap 才读得到；
+      // 服务端旧版没带时用同源 engine.js 的 WORLD 按当前坐标本地切片兜底（纯几何，不参与裁决）
+      me.viewport = m.viewport || me.viewport ||
+        (E && E.WORLD && tile ? E.viewportOf(tile.r, tile.c) : null);
+      render();
+      if(qiaoReopen){ qiaoReopen=false; renderQiaoPanel(); } }
+  };
+  sock.onclose=()=>{$('#status').textContent='连接已断开';};
+  sock.onerror=()=>toast('连接错误',true);
+};
+
+function render(){
+  if(!me)return;
+  const w=me.phase==='world';
+  $('#login').style.display='none';
+  $('#kai').style.display=w?'none':'block';
+  $('#world').style.display=w?'block':'none';
+  $('#tilebar').style.display=w?'grid':'none';
+  const mw=$('#miniWrap'); if(mw) mw.style.display=w?'block':'none';   // 阶段2c：开窍阶段不显示小地图
+  $('#status').textContent='已审核在线 · '+me.nick+' · 服务端权威 · 在线 '+world.onlineCount;
+  if(!w) return renderKai();
+  $('#clock').textContent=world.date;
+  $('#moonTag').textContent='月相 '+world.moon;
+  $('#worldStat').innerHTML='现实 1 小时 = 游戏 365 天 · 昏迷 0.5 游戏天 · 刷新键 '+world.refreshKey+
+    '<br>挂机只减寿元与已接任务时限 · 功绩:元石 ≈ 1:2.5';
+  const lp=(me.lp||[]).join('/');
+  $('#panel').innerHTML=
+    `<b>${me.gender}</b> · 天外之魔 · <b>${me.village}</b>（${lp}）<br>`+
+    `天赋 <em>${me.aptitude||'—'}</em>　境界 <b>${me.realm}</b><br>`+
+    `力量 <b>${me.power}</b>　速度 <b>${me.speed}</b>${me.wineActive?' <span style="color:var(--green)">青竹酒生效</span>':''}<br>`+
+    `经验 <b>${Math.floor(me.exp)}/${Math.round(me.expNeed)}</b><div class="bar exp"><i style="width:${Math.min(100,me.exp/me.expNeed*100)}%"></i></div>`+
+    `气血 <b>${Math.round(me.hp)}/${me.hpMax}</b><div class="bar hp"><i style="width:${Math.min(100,me.hp/me.hpMax*100)}%"></i></div>`+
+    `真元 <b>${me.zhenyuan}/${me.zhenyuanMax}</b> · 空窍 ${me.qiaoCap}<br>`+
+    `元石 <b>${me.stones}</b>　本寨功绩 <b>${me.merit}</b>　当前寨功绩 <b>${world?world.currentMerit??me.merit:me.merit}</b><br>`+
+    `天赋日增 <b>${(me.talentRate*100).toFixed(1)}%</b> · 元石加成 <b>${me.expBuffDays>0?me.expBuffDays.toFixed(1)+'天':'无'}</b><br>`+
+    `蛊虫袋 <b>${me.bag.length}</b> · 图鉴 <b>${me.codexSeen.length}</b><br>`+
+    `<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:5px">剩余寿元 <em style="font-size:16px">${me.leftYears}</em> 年</div>`;
+  $('#qiaoSea').style.height=(me.seaRatio*100).toFixed(2)+'%';
+  $('#qiaoCap').textContent='元海 '+(me.seaRatio*100).toFixed(1)+'%';
+  const bl=$('#btnLevel');if(bl){bl.disabled=!me.canLevel;
+    bl.textContent=me.canLevel?'进阶（经验已满）':'手动进阶（经验未满）';}
+  renderMap(); renderTilebar(); if(me.spar) renderSpar(); else renderFight(); renderBattleStage();
+  drawMini(); if(MM.big) drawBig();
+  $('#log').textContent=(me.logs||[]).join('\n');$('#log').scrollTop=$('#log').scrollHeight;
+  if(typeof renderRefineBar==='function')renderRefineBar();   // 阶段3a：炼化进度条浮地图上层，完成自动弹走
+  if(me.dead) showDeath();
+}
+
+function renderKai(){
+  applyKaiCfg();   // 阶段1c：每次快照都用服务端 cfg 刷新开窍数值
+  const k=me.kai;
+  const ks=$('#kaiScroll');
+  if(ks)ks.style.setProperty('--kai-advance',
+    Math.min((k.step||0)*(cfg&&cfg.kaiDotAdvancePerStep||0.12),cfg&&cfg.kaiDotAdvanceMax||6)+'px');
+  $('#kaiRound').textContent=k.done?'三次已走完 · 请选一个天赋':`第 ${Math.min(k.round+1,3)} / 3 次`;
+  $('#kaiStat').innerHTML=`当前 <b style="color:var(--gold);font-size:20px">${k.step}</b> 步 · ${k.holding?'按住前进中':'静止'} · `+
+    `下一结算概率由服务端裁决<br>三次走完<b>只能选一个</b>，不提供重刷`;
+  const box=$('#kaiResults');box.innerHTML='';
+  for(let i=0;i<3;i++){const d=document.createElement('div');
+    if(!k.results[i]){d.className='res empty';d.textContent='天赋 '+(i+1)+' · 未结算';}
+    else{const r=k.results[i];d.className='res';
+      d.innerHTML=`<div class="lb">天赋 ${i+1}</div><div class="g">${r.name}</div><div class="s">${r.steps} 步 · 元海 ${(r.sea*100).toFixed(1)}%</div>`;
+      d.onclick=()=>{if(!k.done||k.picked>=0)return;send({type:'kaiqiao_pick',index:i});};}
+    box.appendChild(d);}
+  $('#hold').disabled=k.done;
+}
+const hold=$('#hold');
+hold.addEventListener('pointerdown',e=>{e.preventDefault();send({type:'kaiqiao_hold',on:true});hold.classList.add('on');const ks=$('#kaiScroll');if(ks)ks.classList.add('moving');});
+['pointerup','pointerleave','pointercancel'].forEach(x=>hold.addEventListener(x,e=>{e.preventDefault();send({type:'kaiqiao_hold',on:false});hold.classList.remove('on');const ks=$('#kaiScroll');if(ks)ks.classList.remove('moving');}));
+
+function renderMap(){
+  // 阶段1：恒以玩家所在地块为中心的视口切片，网格坐标是全局坐标
+  const g=$('#mapGrid');g.innerHTML='';
+  const vp=me.viewport||(E&&E.WORLD&&tile?E.viewportOf(tile.r,tile.c):null)||{r0:0,c0:0,grid:[]};
+  // 阶段2a：地点元数据优先取服务端 cfg，兜底同源 engine.js（与 Q82 单一口径一致）
+  const PI=(cfg&&cfg.places)||(E&&E.WORLD&&E.WORLD.PLACES)||{};
+  $('#mapTitle').textContent=(me.regionFaction||'蛊仙传 · 野外')+' · 地 图（以玩家为中心）';
+  // 阶段3a：按视口格数裁中心切片；App 注入 QM_VIEW_N=11，格子同步缩小，一屏显示完
+  const N=(window.QM_VIEW_N||15), half=Math.floor(N/2);
+  const _grid=vp.grid||[], _vr=vp.r0||0, _vc=vp.c0||0;
+  const _cr=Math.floor(_grid.length/2), _cc=Math.floor((_grid[0]||[]).length/2);
+  const _sr=Math.max(0,_cr-half), _sc=Math.max(0,_cc-half);
+  const _rows=_grid.slice(_sr,_sr+N).map(row=>row.slice(_sc,_sc+N));
+  _rows.forEach((row,ri)=>row.forEach((t,ci)=>{
+    const r=_vr+_sr+ri,c=_vc+_sc+ci;
+    const d=document.createElement('div');let cl='tile ';
+    if(!t)cl+='blank';
+    else if(t==='寨墙')cl+='wall';
+    else if(t==='山岩')cl+='rock';
+    else if(t==='草地')cl+='grass';
+    else if(t==='竹林')cl+='danger';
+    else if(t==='竹林深处')cl+='deep';
+    else if(t==='路')cl+='road';
+    else if(E&&E.WORLD&&E.WORLD.RIVER_NAMES&&E.WORLD.RIVER_NAMES.indexOf(t)>=0)cl+='river';
+    else if(t==='渡口')cl+='bridge';
+    else if(t==='浅滩')cl+='wade';
+    else if((E&&E.placeInfo?E.placeInfo(t):null)||PI[t]){
+      const PINFO=(E&&E.placeInfo?E.placeInfo(t):null)||PI[t];
+      cl+=(E&&E.isDeepTile&&E.isDeepTile(t))?'deep'
+        :(PINFO.类别==='寨内建筑'?'func'
+        :(PINFO.类别==='禁地'?'deep':(PINFO.危险?'danger':'place')));}
+    else if(/寨门|商铺|悬赏榜|演武广场|学堂|蛊室|酒肆|客栈|家主阁|瀑布|传承/.test(t))cl+='func';
+    if(r===tile.r&&c===tile.c)cl+=' me';
+    // 阶段2p：委托事件点（服务端刷在发榜寨内城空地，打赢那一场才算完成）
+    const ev=(me.task&&me.task.event&&!me.task.event.done)?me.task.event:null;
+    const onEv=!!(ev&&r===ev.r&&c===ev.c);
+    if(onEv)cl+=' task-event';
+    d.className=cl;d.textContent=onEv?'◆':(t||'·');
+    d.title='r'+r+'c'+c+' '+(t||'空白')+(onEv?' ｜ 委托事件：'+me.task.name+'（打赢即完成）':'');
+    const wadeOK=!!(t===E.WORLD.WADE&&E&&E.canWade&&E.canWade(me,r,c));
+    if(t&&E&&E.passableWorldFor&&(E.passableWorldFor(me,r,c,wadeOK)||t===E.WORLD.WADE&&wadeOK))
+      d.onclick=()=>send({type:'move_path',r,c});
+    else if(t&&E&&E.passableWorld&&(E.passableWorld(r,c,wadeOK)||wadeOK))
+      d.onclick=()=>toast('该层需身份 / 令牌，已被守卫拦下');
+    g.appendChild(d);
+  }));
+}
+function markColor(k){
+  const C=(cfg&&cfg.markColors)||{'资源':'#e8c46a','危险':'#e0685f','任务':'#6fa8dc','其他':'#9aa39b'};
+  return C[E&&E.markKindOf?E.markKindOf(k):k]||C['其他'];
+}
+function btn(txt,fn,dis){const b=document.createElement('button');b.className='mini';b.textContent=txt;b.disabled=!!dis;b.onclick=fn;return b;}
+// ==================== 阶段2n：进入门槛面板（规则与判定均由同源 engine 提供） ====================
+function gateMe(){return me||{};}
+function gatePanelHtml(place,layer,p){
+  if(!place||!E||!E.gateRuleOf)return '';
+  const rule=E.gateRuleOf(place);if(!rule)return '';
+  const g=E.gateCheck(place,layer,p);
+  const L=(rule.层&&rule.层[Math.min(layer,rule.层.length-1)])||{};
+  let h='<b>进入门槛 · '+place+'</b><br><span class="gh">'+g.层名+' ｜ '+(rule.档位||'')
+    +(rule.占据?' ｜ 已被占据，非公共地点':'')+'</span><br>';
+  const dims=[],pp=p||{},permits=pp.permits||[];
+  if(g.cost||L.经济)dims.push('经济：'+(g.cost||L.经济||0)+' 元石 '+((pp.stones||0)>=(g.cost||L.经济||0)?'<span class="ok">✓</span>':'<span class="no">✗</span>'));
+  if(L.令牌&&L.令牌.length)dims.push('身份：'+L.令牌.join('/')+(L.令牌.some(t=>permits.indexOf(t)>=0)?' <span class="ok">✓</span>':' <span class="no">✗ 硬门槛</span>'));
+  if(L.资质&&L.资质.length)dims.push('资质：'+L.资质.join('/')+(L.资质.indexOf(pp.aptitudeTag||'')>=0?' <span class="ok">✓</span>':' <span class="no">✗</span>'));
+  if(L.最低转数)dims.push('武力：建议 '+L.最低转数+' 转（当前 '+(pp.zhuan||0)+' 转）'+((pp.zhuan||0)>=L.最低转数?' <span class="ok">✓</span>':' <span class="no">提示</span>'));
+  if(L.规则&&L.规则.length)dims.push('规则：'+L.规则.join(' / '));
+  if(L.正道_only)dims.push('正魔：仅正道（'+(pp.dao==='魔道'?'<span class="no">魔道将被缉拿</span>':'<span class="ok">正道</span>')+'）');
+  if(rule.门楣)dims.push('<span class="gh">'+rule.门楣+'</span>');
+  h+=dims.join('<br>');
+  if(g.文案)h+='<br><span class="gh">'+g.文案+'</span>';
+  if(g.miss.length)h+='<br><span class="no">未满足：'+g.miss.join('；')+'</span>';
+  if(g.hints.length)h+='<br><span class="gh">'+g.hints.join('；')+'</span>';
+  if(g.passed)h+='<br><span class="ok">已通过该层（不再扣费）</span>';
+  else h+='<br><button class="mini" id="gateApply"'+(g.ok?'':' disabled')+'>'
+    +(g.ok?'申请进入'+(g.cost?'（-'+g.cost+' 元石）':''):'门槛未满足')+'</button>';
+  return h;
+}
+function renderTilebar(){
+  const t=tile.name;
+  $('#tbName').textContent=t||'空白';
+  const PI=(cfg&&cfg.places)||(E&&E.WORLD&&E.WORLD.PLACES)||{};
+  const MP=(cfg&&cfg.mobPlaces)||{};
+  const PZ=(cfg&&cfg.placeTileMap)||(E&&E.WORLD.PLACE_TILE_MAP)||{};
+  const ER=(cfg&&cfg.encounterRates)||{normal:0.40,boss:0.15};
+  $('#tbDesc').textContent=(E&&E.WORLD&&E.WORLD.RIVER_NAMES&&E.WORLD.RIVER_NAMES.indexOf(t)>=0)?'大江 '+t+'：不可移动、不可涉水，只能在渡口过江'
+    :(t==='渡口')?'渡口 · 唯一可过江的通道，可通行'
+    :(t==='浅滩')?'浅滩 · 默认不可涉水，特殊情况（避水类蛊虫 / 服务端许可）才可放行'
+    :(t==='寨墙')?'寨墙不可通行，只能走寨门'
+    :(t==='山岩')?'山岩不可通行，绕开即可'
+    :(t==='竹林')?'危险地格 · 全图按遭遇表裁决 · 普通野猪 '+Math.round((ER.bamboo&&ER.bamboo['竹林']||0.25)*100)+'%'
+    :(t==='竹林深处')?'更危险 · 野猪 '+Math.round(ER.normal*100)+'% / 野猪王 '+Math.round(ER.boss*100)+'%'
+    :(PI[t]&&PI[t].类别==='寨内建筑')?'寨内建筑（'+PI[t].归属山寨+'）· '+PI[t].说明+' · 功能挂起 · 寨内不刷怪'
+    :(PZ[t]&&E.isDeepTile&&E.isDeepTile(t))?'深处高危 · 只有这里才可能遇到首领（'+Math.round(ER.boss*100)+'%）；野猪王仍只出竹林深处'
+    :(MP[t])?(PI[t]?(PI[t].说明+' · '):'')+MP[t].档位+'历练点 · 边缘低危 · 普通 '+Math.round(ER.normal*100)+'%（首领只在深处）'
+    :(MP[PZ[t]])?(PI[PZ[t]]?(PI[PZ[t]].说明+' · '):'')+MP[PZ[t]].档位+'历练点 · 边缘低危 · 普通 '+Math.round(ER.normal*100)+'%'
+    :(PI[t]||PI[PZ[t]])?(PI[t]||PI[PZ[t]]).说明+' · 功能挂起'
+    :'视野内点地块自动寻路（超范围不可选）';
+  const p=$('#tbPeople');p.innerHTML='<span class="lb">本格：</span>';
+  p.appendChild(btn('你',()=>toast('这是你自己')));
+  const npc={'商铺':['商铺掌柜'],'悬赏榜':['悬赏执事'],'演武广场':['演武教头'],'学堂':['学堂先生'],
+    '蛊室':['蛊师'],'酒肆':['酒保'],'客栈':['店小二'],'家主阁':['家主'],'寨门':['守门家老']}[t]||[];
+  npc.forEach(n=>p.appendChild(btn(n,()=>toast(n+'：功能挂起'))));
+  (tile.players||[]).forEach(q=>p.appendChild(btn('👤 '+q.nick,()=>send({type:'player_info',to:q.accountId}))));
+  if(!(tile.players||[]).length){const s=document.createElement('span');s.className='lb';s.textContent='（无其他玩家）· 联机由服务端推送';p.appendChild(s);}
+  const a=$('#tbActs');a.innerHTML='';
+  if(t==='商铺')a.appendChild(btn('商铺（兽骨 / 兽肉）',()=>openShop('buy')));
+  if(t==='酒肆')a.appendChild(btn('酒肆（买青竹酒）',()=>openShop('buy',true)));
+  if(t==='酒肆'){a.appendChild(btn('接隐藏悬赏',()=>send({type:'hidden_task'})));
+    a.appendChild(btn('杀招面板',u2KillOpen));}
+  if(t==='客栈'){a.appendChild(btn('打听消息',()=>send({type:'inn_news'})));a.appendChild(btn('休息回血',()=>send({type:'inn_rest'})));}
+  if(t==='悬赏榜'){a.appendChild(btn('悬赏榜',openBounty));a.appendChild(btn('功绩商店',openMerit));}
+  // 阶段2p：站在委托事件空地上才能触发那一场战斗
+  const ev=(me.task&&me.task.event&&!me.task.event.done)?me.task.event:null;
+  if(ev&&tile.r===ev.r&&tile.c===ev.c)
+    a.appendChild(btn('触发委托事件 · '+me.task.name,()=>send({type:'task_event_start'})));
+  if(t==='学堂')a.appendChild(btn('翻阅图鉴（蛊虫 / 材料 / 机制）',openCodex));
+  if(t==='家主阁')a.appendChild(btn('领取族俸',()=>send({type:'clan_stipend'})));
+  if(t==='演武广场')a.appendChild(btn('进入闯关',()=>send({type:'battle_start',kind:'arena'})));
+  if(t==='蛊室')a.appendChild(btn('查看蛊虫袋',()=>modal('蛊虫袋',(me.bag||[]).join('、')||'空')));
+  if(t==='寨门')a.appendChild(btn('出寨窜门',()=>send({type:'leave_village'}),me.zhuan<2));
+  if(['后山瀑布','花酒传承'].includes(t))a.appendChild(btn('（功能挂起）',()=>toast('瀑布与花酒传承先不确定')));
+  // 阶段2n：门槛面板
+  const gp=(E&&E.gatePlaceOf)?E.gatePlaceOf(tile.r,tile.c):null,gb=$('#tbGate');
+  if(gb){if(!gp){gb.innerHTML='';}
+    else{const gl=E.gateLayerAt(gp,tile.r,tile.c);
+      gb.innerHTML=gatePanelHtml(gp,gl,gateMe());
+      const bt=document.getElementById('gateApply');
+      if(bt)bt.onclick=()=>send({type:'gate_enter',place:gp,layer:gl});}}
+}
+
+// ---- 商铺 / 背包 ----
+function shopItemInfo(n){
+  const f=(cfg&&cfg.shopItems&&cfg.shopItems[n])||null;
+  return {buy:f?f.买价:10,sell:f?f.卖价:5,
+    info:f?f.介绍:({'兽骨':'野兽骨骼，炼器辅材。','兽肉':'兽肉干粮。','青竹酒':'饮用后伤害+5%、战斗速度−5，持续1游戏天。'}[n]||'物品'),
+    cat:f?f.分类:(n==='兽骨'?'材料':'食物')};
+}
+function allItems(includeZero){
+  const arr=[];
+  for(const [n,k] of Object.entries(me.inventory||{})){
+    if(!includeZero&&k<=0)continue;
+    const f=shopItemInfo(n);
+    arr.push({name:n,num:k,buy:f.buy,sell:f.sell,info:f.info,cat:f.cat,
+      drink:n==='青竹酒',wineOnly:n==='青竹酒'});
+  }
+  (me.bag||[]).forEach(n=>arr.push({name:n,num:1,buy:null,sell:(cfg.columnsGuSell[1]||10),info:'蛊虫 · 可以出售',cat:'蛊虫',gu:true}));
+  // 阶段2r / A13：背包容纳蛊虫（待收入空窍）
+  for(const [n,k] of Object.entries(me.guStock||{})){
+    if(k<=0)continue;
+    arr.push({name:n,num:k,buy:null,sell:(cfg.columnsGuSell[1]||10),
+      info:'待收入空窍 · 背包容纳蛊虫',cat:'蛊虫',gu:true,claim:true});
+  }
+  return arr;
+}
+function openShop(mode,wineOnly){
+  // 阶段2r / A08：购买列表来自服务端下发的常驻商铺表（基础材料 43 项），首领材料不进商店
+  const fixed=Object.entries((cfg&&cfg.shopItems)||{}).map(([n,f])=>({
+    name:n,num:1,buy:f.买价,sell:f.卖价,info:f.介绍,cat:f.分类,
+    drink:n==='青竹酒',wineOnly:!!f.仅酒肆}));
+  const list=wineOnly?fixed.filter(x=>x.name==='青竹酒')
+    :(mode==='buy'?fixed.filter(x=>!x.wineOnly):allItems(false));
+  let h='<div class="kv">元石 <b>'+me.stones+'</b>　'+
+    (mode==='buy'?'购买列表 · 基础材料常驻、暂不设限购 · 首领材料不进商店':'出售列表（数量为 0 不显示 · 蛊可以出售)')+'</div>';
+  h+='<div style="margin:8px 0"><button class="mini" id="mBuy">购买</button><button class="mini" id="mSell">出售</button></div>';
+  list.forEach(it=>{h+=`<div class="irow"><div class="n">${it.name}${mode==='sell'?' ×'+it.num:''}</div><div class="d">${it.info}</div>`+
+    `<div class="p">${mode==='buy'?it.buy:it.sell} 元石<div style="margin-top:3px"><button class="mini" data-n="${it.name}" data-m="${mode}">${mode==='buy'?'购买':'出售'}</button></div>`+
+    (it.drink&&mode==='buy'?`<div style="margin-top:3px"><button class="mini" data-drink="1">饮用</button></div>`:'')+`</div></div>`;});
+  modal(wineOnly?'酒 肆 · 青 竹 酒':'商 铺',h);
+  $('#mBuy').onclick=()=>openShop('buy',wineOnly);$('#mSell').onclick=()=>openShop('sell',wineOnly);
+  $('#mBody').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{
+    send({type:'shop_trade',mode:b.dataset.m,item:b.dataset.n,qty:1});closeModal();});
+  $('#mBody').querySelectorAll('[data-drink]').forEach(b=>b.onclick=()=>{send({type:'drink'});closeModal();});
+}
+$('#btnBag').onclick=()=>{
+  const list=allItems(false);
+  let h='<div class="kv">分类：全部 / 材料 / 食物 / 蛊虫 / 配方 · <b>数量为 0 不显示</b></div>';
+  if(!list.length)h+='<div class="kv">背包为空</div>';
+  list.forEach(it=>{h+=`<div class="irow"><div class="n" ${it.gu?'data-gu="'+it.name+'" style="cursor:pointer"':''}>${it.name} ×${it.num}</div><div class="d">${it.cat} · ${it.info}</div>`+
+    `<div class="p">${it.claim?'<button class="mini" data-claim="'+it.name+'">收入空窍</button>':''}`+
+    `${it.drink?'<button class="mini" data-drink="1">饮用</button>':''}</div></div>`;});
+  // 阶段2r / B17：炼化中
+  const rf=me.refining||[];
+  if(rf.length)h+='<div class="tnote"><b>历史炼化队列 '+rf.length+' 只</b>：'+
+    rf.map(x=>x.name+' 剩 '+Math.max(0,x.untilDays-(world?world.days:0)).toFixed(1)+' 天').join('、')+'</div>';
+  if(me.guRefine)h+='<div class="tnote"><b>炼化中：'+me.guRefine.name+'</b>（1 游戏日，期间不能进行任何操作）</div>';
+  if(me.benming)h+='<div class="tnote">本命蛊：<b>'+me.benming+'</b>（不可随意替换，对战斗无影响）</div>';
+  const rj=me.refineJobs||[];
+  if(rj.length)h+='<div class="tnote"><b>合炼中 '+rj.length+' 项</b>：'+
+    rj.map(x=>x.名称+' 剩 '+Math.max(0,x.untilDays-(world?world.days:0)).toFixed(1)+' 天（成功率 '+Math.round(x.率*100)+'%）').join('；')+'</div>';
+  const adv=me.adventure||{};
+  h+='<div class="tnote">冒险层：赶路 +'+(adv.moveBonus||0)+' 格 · 直达 '+(adv.canDirect?'有':'无')+
+    ' · 传信 '+(adv.canChat?'有':'无')+' · 炼蛊 '+(adv.refineBoost?'有':'无')+
+    ' · 延寿 '+(adv.lifeBonusDays||0)+' 天 · 储物不做</div>';
+  h+='<button class="mini" id="bagFriends" style="margin-top:8px">好友 / 私聊</button>';
+  modal('背 包',h);
+  $('#mBody').querySelectorAll('[data-gu]').forEach(b=>b.onclick=()=>showGuIntro(b.getAttribute('data-gu')));
+  $('#mBody').querySelectorAll('[data-drink]').forEach(b=>b.onclick=()=>{send({type:'drink'});closeModal();});
+  $('#mBody').querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>{
+    send({type:'gu_claim',name:b.getAttribute('data-claim')});closeModal();});
+  const bf=$('#bagFriends');if(bf)bf.onclick=()=>openFriends();
+};
+
+// ---- 第十三轮：空窍面板（放大的元海 + 横排加号槽格） ----
+function renderQiaoPanel(){
+  if(!me)return toast('未连接');
+  const eq=me.equipped||[],cap=me.qiaoSlots||3;
+  const rows=Math.max(2,Math.ceil(Math.min(eq.length+1,cap)/5));
+  let h='<div style="display:flex;gap:12px;align-items:flex-start">'+
+    '<div style="flex:1;min-width:0">'+
+    '<div class="qiao qiao-big"><div class="qiao-sea" id="qiaoSeaBig" style="height:'+
+    (me.seaRatio*100).toFixed(2)+'%"><div class="qiao-wave"></div></div><div class="qiao-text">空窍</div></div>';
+  h+='<div class="qiao-cap">元海 '+(me.seaRatio*100).toFixed(1)+'% · 已放入 '+eq.length+'/'+cap+' 只</div>';
+  h+='<div class="note">横排每排最多 5 个加号，先显示两排；只有当前格显示加号，放入后下一格才出现。'+
+    (rows>2?'两排已满，开启第三横排。':'')+' 只有放入这里的蛊虫才可在战斗时使用、效果才生效。</div>';
+  h+='<div class="slot-grid">';
+  for(let i=0;i<rows*5;i++){
+    if(i<eq.length)h+=`<div class="slot filled">${eq[i]===me.benming?'<span class="bm-badge">本命</span>':''}<span>${eq[i]}</span><button class="mini" data-unequip="${i}">卸下</button></div>`;
+    else if(i===eq.length&&eq.length<cap)h+=`<div class="slot plus" data-plus="1">＋</div>`;
+    else h+='<div class="slot">·</div>';
+  }
+  h+='</div></div>'+   /* 左侧内容结束 */
+    '<div style="width:96px;flex:none;display:flex;flex-direction:column;gap:10px;padding-top:6px">'+
+      '<button class="mini" id="u2Kill">杀 招</button>'+
+      '<span class="tnote" style="font-size:10px">杀招放在空窍右侧空处</span></div></div>';
+  modal('空 窍 面 板',h);
+  const _kr=$('#mBody').querySelector('#u2Kill');
+  if(_kr)_kr.onclick=()=>{closeModal();u2KillOpen();};
+  // 阶段3a：主动转世按钮已删除，寿元已尽的强制转世仍保留
+  $('#mBody').querySelectorAll('[data-plus]').forEach(b=>b.onclick=openBagPick);
+  $('#mBody').querySelectorAll('[data-unequip]').forEach(b=>b.onclick=()=>{
+    const next=(me.equipped||[]).slice();next.splice(+b.dataset.unequip,1);
+    qiaoReopen=true;send({type:'equip_set',equipped:next});});
+}
+function openBagPick(){
+  const used=me.equipped||[],refined=me.refinedGu||[];
+  const list=(me.bag||[]).filter(n=>!used.includes(n)&&refined.includes(n));
+  let h='<div class="kv">只有<b>已炼化</b>的蛊才能装入空窍；未炼化的请先在背包里点开它炼化。</div>';
+  if(!list.length)h+='<div class="kv">背包里没有可放入的蛊虫</div>';
+  list.forEach(n=>{h+=`<div class="irow"><div class="n">${n}</div><div class="d">蛊虫 · 放入后战斗可用</div>`+
+    `<div class="p"><button class="mini" data-equip="${n}">放入</button></div></div>`;});
+  h+='<button class="mini" id="bagBack" style="margin-top:8px">返回空窍面板</button>';
+  modal('背 包 · 选择蛊虫放入空窍',h);
+  $('#mBody').querySelectorAll('[data-equip]').forEach(b=>b.onclick=()=>{
+    const next=(me.equipped||[]).concat([b.dataset.equip]);
+    qiaoReopen=true;send({type:'equip_set',equipped:next});closeModal();});
+  $('#bagBack').onclick=()=>renderQiaoPanel();
+}
+function showSparOffer(m){
+  modal('切 磋 请 求 · '+m.from_nick,
+    `<div class="kv">来自 <b>${m.from_nick}</b><br>接受后进入切磋战斗，由服务端按实际战斗结果裁定；不扣血 / 元石，不给经验。</div>`+
+    '<button class="btn" id="spYes" style="margin-top:10px">接 受 切 磋</button>'+
+    '<button class="mini" id="spNo" style="margin-top:8px">拒绝</button>');
+  $('#spYes').onclick=()=>{send({type:'spar_accept',spar_id:m.spar_id});closeModal();};
+  $('#spNo').onclick=()=>{send({type:'spar_decline',spar_id:m.spar_id});closeModal();};
+}
+// 阶段1c：与本地同步——cfg 到达后仍持续套用服务端下发的开窍数值
+function applyKaiCfg(){
+  const el=$('#kaiScroll');if(!el)return;
+  const dot=cfg&&cfg.kaiDotSize||(E&&E.CFG?E.CFG.KAI_DOT_SIZE:14);
+  const r=cfg&&cfg.kaiVisionRange||(E&&E.CFG?E.CFG.KAI_VISION_RANGE:120);
+  const a=cfg&&cfg.kaiVisionAngle||(E&&E.CFG?E.CFG.KAI_VISION_ANGLE:90);
+  el.style.setProperty('--kai-dot',dot+'px');
+  el.style.setProperty('--kai-vision',r+'px');
+  el.style.setProperty('--kai-vision-w',(2*r*Math.tan(a*Math.PI/360))+'px');
+  el.style.setProperty('--kai-dot-y','46px');
+}
+applyKaiCfg();
+// 阶段1c：微粒汇聚——每个微粒以「大光点」为终点，从画面各处飞入
+function seedKaiMotes(layer,box){
+  if(!layer)return;
+  const w=(box&&box.clientWidth)||560,h=(box&&box.clientHeight)||220;
+  layer.innerHTML='';
+  for(let i=0;i<24;i++){
+    const m=document.createElement('i');m.className='kai-mote';
+    m.style.setProperty('--mdx',((Math.random()-.5)*w*1.05).toFixed(1)+'px');
+    m.style.setProperty('--mdy',(-Math.random()*h*.92+Math.random()*h*.22).toFixed(1)+'px');
+    m.style.setProperty('--msz',(1.2+Math.random()*2).toFixed(1)+'px');
+    m.style.setProperty('--mdur',(2.2+Math.random()*2.2).toFixed(2)+'s');
+    m.style.setProperty('--mfast',(1.1+Math.random()*1.1).toFixed(2)+'s');
+    m.style.setProperty('--mdelay',(-Math.random()*4).toFixed(2)+'s');
+    layer.appendChild(m);
+  }
+}
+
+seedKaiMotes($('#kaiMotes'),$('#kaiScroll'));
+// 阶段1c：与单机同构的 rAF 动画循环（按住时场景流动、光点/视线/暗层同步前移）
+let kaiLast=performance.now(),kaiAnim=0;
+function kaiFrame(now){
+  const dt=Math.min(.05,(now-kaiLast)/1000);kaiLast=now;
+  const el=$('#kaiScroll'),k=me&&me.kai;
+  if(el){
+    const moving=!!(k&&k.holding&&!k.done);
+    if(moving){
+      kaiAnim+=dt*140;
+      el.classList.add('moving');
+      el.style.setProperty('--kai-advance',
+        Math.min((k.step||0)*(cfg&&cfg.kaiDotAdvancePerStep||0.12),cfg&&cfg.kaiDotAdvanceMax||6)+'px');
+      const far=$('#kaiFar'),fl=$('#kaiFlowers'),wa=$('#kaiWater');
+      if(far)far.style.backgroundPosition='0 '+(kaiAnim*.25)+'px';
+      if(fl)fl.style.backgroundPosition='0 '+(-kaiAnim)+'px';
+      if(wa)wa.style.transform='translateY('+(kaiAnim*.4%60)+'px)';
+      const st=$('#kaiState');if(st)st.textContent='前进中';
+    }else{
+      el.classList.remove('moving');
+      const st=$('#kaiState');if(st)st.textContent='静止';
+    }
+  }
+  requestAnimationFrame(kaiFrame);
+}
+requestAnimationFrame(kaiFrame);
+$('#qiaoBtn').onclick=()=>renderQiaoPanel();
+$('#btnLevel').onclick=()=>send({type:'level_up'});
+
+// ---- 第十四轮：点其他玩家先进人物面板，再选发起交易 / 发起切磋 ----
+function showPlayerPanel(m){
+  // Q109：不列蛊名、不显示具体数值，只显示转数与阶数
+  let h='<div class="kv">'+m.nick+'　·　'+m.gender+'　·　'+m.village+'<br>'+
+    '境界 <b>'+m.realm+'</b>（'+m.zhuan+' 转 · 第 '+m.xiao+' 阶）　同格 '+m.tile+'</div>';
+  h+='<div style="margin-top:12px"><button class="btn" id="ppTrade">发 起 交 易</button> '+
+     '<button class="btn" id="ppSpar">发 起 切 磋</button> '+
+     (m.isFriend?'<button class="btn" id="ppChat">私 聊</button>':'<button class="btn" id="ppFriend">加 好 友</button>')+
+      ' <button class="btn" id="ppTeam">发 起 组 队</button> <button class="btn" id="ppKill">杀 招</button></div>';
+  h+='<div class="tnote">切磋会进入实际战斗，以战斗结果为准；暂时不给奖励。</div>';
+  modal('玩 家 面 板 · '+m.nick,h);
+  $('#ppTrade').onclick=()=>{closeModal();showTradeTo({accountId:m.accountId,nick:m.nick,realm:m.realm,tile:m.tile});};
+  $('#ppSpar').onclick=()=>{closeModal();send({type:'spar_offer',to:m.accountId});};
+  const pf=$('#ppFriend');if(pf)pf.onclick=()=>{send({type:'friend_add',to:m.accountId});closeModal();};
+  const pc=$('#ppChat');if(pc)pc.onclick=()=>openFriends(m.accountId,m.nick);
+  const ppt=$('#ppTeam');if(ppt)ppt.onclick=()=>{closeModal();u2TeamOpen(m.accountId);};
+  const ppk=$('#ppKill');if(ppk)ppk.onclick=()=>{closeModal();u2KillOpen();};
+}
+// ===== 阶段2r / D11：好友私聊 =====
+function openFriends(focusId,focusNick){
+  const fs=me.friends||[],inbox=me.chatInbox||[];
+  let h='<div class="kv">好友 <b>'+fs.length+'</b> 位 · 加好友后可私聊'+
+    ((me.adventure&&(me.adventure.canChat||me.adventure.canDirect))?'（传信 / 直达蛊可跨距离）':'（需同格）')+'</div>';
+  if(inbox.length)h+='<div class="kv" style="color:var(--gold)">离线留言 '+
+    inbox.map(x=>'【'+x.from_nick+'】'+x.text).join('　')+'</div>';
+  if(!fs.length)h+='<div class="kv">还没有好友 · 点击其他玩家面板加好友</div>';
+  fs.forEach(f=>{h+='<div class="irow"><div class="n">'+(f===focusId?focusNick||f:f)+'</div>'+
+    '<div class="d">好友 · '+(f===focusId?'当前选中':'可私聊')+'</div>'+
+    '<div class="p"><input id="fc_'+f+'" style="width:120px" placeholder="消息">'+
+    '<button class="mini" data-chat="'+f+'">发送</button></div></div>';});
+  if(chatLog.length)h+='<div class="tnote">最近消息：'+chatLog.slice(-5).map(x=>'【'+x.from+'】'+x.text).join('　')+'</div>';
+  h+='<button class="mini" id="frRead" style="margin-top:8px">清空离线留言</button>';
+  modal('好 友 / 私 聊',h);
+  $('#mBody').querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>{
+    const f=b.getAttribute('data-chat'),inp=$('#fc_'+f);
+    send({type:'chat',to:f,text:inp?inp.value:''});closeModal();});
+  const rr=$('#frRead');if(rr)rr.onclick=()=>{send({type:'chat_read'});closeModal();};
+}
+// ---- 第十四轮：切磋战斗（复用战斗覆盖层，双方真打一场） ----
+function renderSpar(){
+  const s=me.spar,fc=$('#fightCard');
+  fc.style.display='block';fc.classList.add('on');
+  if(!s)return;
+  const u0=s.units[0],u1=s.units[1];
+  $('#fightStat').innerHTML='切 磋 · '+s.nickA+' vs '+s.nickB+
+    '<br>你 '+Math.round(u0.hp)+'/'+u0.max+' 血 · 真元 '+s.zhenyuan+'/'+s.zhenyuanMax+
+    '　|　对方 '+Math.round(u1.hp)+'/'+u1.max+' 血'+
+    '<br><span class="lb">'+(s.logs||[]).slice(-3).join(' / ')+'</span>'+
+    ' <button class="mini" id="sparGiveUp">认 输</button>';
+  const gu0=$('#sparGiveUp');if(gu0)gu0.onclick=()=>send({type:'spar_surrender',spar_id:s.spar_id});
+  const tr=$('#track');tr.innerHTML='';
+  s.units.forEach((u,i)=>{
+    const lane=document.createElement('div');lane.className='lane';lane.style.top=(8+i*30)+'px';
+    lane.innerHTML='<span class="who">'+u.name+' · 速度'+u.speed+'</span>';
+    const t=document.createElement('div');t.className='token';
+    t.style.borderColor=i?'var(--red)':'var(--gold)';
+    t.style.left=(6+(s.progress[u.id]||0))+'px';t.textContent=i?'敌':'我';
+    lane.appendChild(t);tr.appendChild(lane);});
+  const a=$('#actPanel');
+  if(s.waiting!==s.you){
+    ACT.wasWaiting=false;a.removeAttribute('data-act');
+    a.innerHTML='<div class="lb">等待对方行动…（切磋以实际结果为准，无奖励）</div>';return;}
+  // 阶段2o：切磋同口径，选择态同样跨快照保持
+  const mode='spar:'+(s.spar_id||'x'),round=actRound(mode,true),key=mode+':'+round;
+  const gu=(me.equipped||[]).filter(n=>(cfg.guSkills||[]).includes(n)&&E.canCastGu(n,me.zhuan));
+  const locked=(me.equipped||[]).filter(n=>(cfg.guSkills||[]).includes(n)&&!E.canCastGu(n,me.zhuan));
+  if(a.getAttribute('data-act')!==key||!$('#goBtn')){
+    actPanelBuild(mode,round,{gu:gu,locked:locked,
+      title:'轮到你行动 · 切磋（<b>一次只能释放 1 只蛊虫</b>；杀招尚未开放）',
+      go:(seq,attack,rest)=>send({type:'spar_action',spar_id:s.spar_id,seq:seq,attack:attack,rest:rest})});}
+  actSync();
+}
+
+// ---- 悬赏 / 功绩商店 ----
+// ===== 阶段2p：悬赏榜（任务池按发榜寨 + 游戏月刷新；接取后寨内空地刷委托事件） =====
+function openBounty(){
+  const B=board||{items:[],refresh:'',faction:'',total:0}, T=me.task;
+  let h='<div class="tnote" style="margin-top:0">'+esc2f(B.refresh||'榜上换了新纸，浆糊还没干。')+'</div>';
+  h+='<div class="kv">'+(T
+    ? esc2f(T.faction)+' 发榜 · <b>'+esc2f(T.name)+'</b> · 剩余 '+Number(T.remain).toFixed(1)+
+      ' 游戏天 · '+(T.done?'已完成，待提交':'进行中')+
+      (T.event?('<br>委托事件：寨内空地 r'+T.event.r+'c'+T.event.c+'（'+esc2f(T.event.tile)+'）· '+
+        (T.event.done?'已打完':'走过去触发战斗，打赢就算完成，回来交差')):'')
+    : '当前无任务 · 本寨共 '+(B.total||0)+' 张委托，本月榜上 '+(B.items||[]).length+' 张')+'</div>';
+  if(T&&T.done){
+    h+='<div class="kv" style="color:#a8c9b2">'+esc2f(T.完成文本||'辛苦。')+'</div>';
+    h+='<button class="btn" id="bSubmit" style="margin-top:8px">提交并领取奖励</button>';
+  }
+  if(!T){
+    (B.items||[]).forEach(x=>{
+      h+='<div class="bcard"><div class="n">'+esc2f(x.委托名)+'</div>'+
+        '<div class="d">'+esc2f(x.发布人)+' · '+esc2f(x.地点)+' · 目标 '+esc2f(x.目标)+'</div>'+
+        '<div class="d">'+esc2f(x.委托文本)+'</div>'+
+        '<div class="d" style="color:#7d8880">适合 '+esc2f(x.适合)+' ｜ '+esc2f(x.合理化)+
+          ' ｜ 战斗 '+esc2f(x.战斗怪)+'</div>'+
+        '<div class="p"><button class="mini" data-tid="'+esc2f(x.id)+'">揭榜接取</button></div></div>';});
+    if(!(B.items||[]).length)
+      h+='<div class="kv">榜空了。执事说：这月的活都接走了，下月五号再来。</div>';
+  }
+  h+='<div class="tnote">打赢只算完成，回发榜寨悬赏榜提交才发奖；超时扣奖励；'+
+     '古月领的不能在白家提交。守夜 / 守护 / 巡查 / 采集一律不做夜晚判定，统一刷一场委托战斗。'+
+     '委托里的敌怪名只作文本，实际战斗怪以工程怪表为准（未挂表地点回退野猪 / 野猪王）。</div>';
+  modal('悬 赏 榜',h);
+  $('#mBody').querySelectorAll('[data-tid]').forEach(b=>b.onclick=()=>{
+    send({type:'accept_task',task_id:b.getAttribute('data-tid')});closeModal();});
+  const bs=$('#bSubmit');if(bs)bs.onclick=()=>{send({type:'submit_task'});closeModal();};
+}
+function openMerit(){
+  let h='<div class="kv">当前寨（'+(world.currentFaction||me.village)+'）功绩 <b>'+(world.currentMerit??me.merit)+
+    '</b> · 本寨功绩 '+me.merit+' · 每游戏月 5 号刷新 · 10 元石值 = 4 功绩</div>';
+  h+='<table style="width:100%;font-size:11px;border-collapse:collapse"><tr><th>蛊</th><th>转</th><th>流派</th><th>功绩价</th><th></th></tr>';
+  (world.shops||[]).forEach((it,i)=>{
+    const price=Math.ceil((cfg.columnsGuSell[it.转数]||10)*cfg.meritRate);
+    h+=`<tr><td>${it.名称}</td><td>${it.转数}转</td><td>${it.流派||'待校订'}</td><td><b>${price}</b></td>`+
+       `<td><button class="mini" data-i="${i}" ${it.售罄?'disabled':''}>${it.售罄?'已兑':'兑换'}</button></td></tr>`;});
+  h+='</table>';modal('功 绩 商 店',h);
+  $('#mBody').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{send({type:'redeem_merit',index:+b.dataset.i});closeModal();});
+};
+
+// ---- 图鉴：蛊虫 / 材料 / 机制 三标签，服务端筛选排序后下发 ----
+$('#btnCodex').onclick=openCodex;
+function openCodex(){
+  const kinds=(cfg.codexKinds||['蛊虫','材料','机制']);
+  let h='<div class="tabs" id="cxTabs">'+kinds.map(k=>
+    `<button data-k="${k}" class="${codexKind===k?'on':''}">${k} 图 鉴</button>`).join('')+'</div>';
+  h+='<div class="filters" id="cxFilters"></div><div class="kv" id="cxStat">载入中…</div><div id="codexGrid"></div>';
+  modal('图 鉴',h);
+  $('#mBody').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+    codexKind=b.dataset.k;openCodex();});
+  renderCodexFilters();askCodex();
+}
+function renderCodexFilters(){
+  const box=$('#cxFilters');if(!box)return;
+  if(codexKind==='机制'){box.innerHTML='';box.style.display='none';return;}
+  box.style.display='';
+  if(codexKind==='蛊虫'){
+    const sc=me.codexSchools||cfg.schools||[];
+    box.innerHTML='<div class="grp"><span class="lb">转数：</span>'+
+      [1,2,3,4,5].map(z=>`<label><input type="checkbox" data-z="${z}" ${codexSel.zhuan.includes(z)?'checked':''}> ${z}转</label>`).join('')+'</div>'+
+      '<div class="grp"><span class="lb">流派：</span>'+sc.map(s=>
+        `<label><input type="checkbox" data-s="${s}" ${codexSel.schools.includes(s)?'checked':''}> ${s}</label>`).join('')+'</div>';
+    box.querySelectorAll('[data-z]').forEach(b=>b.onchange=e=>{const z=+e.target.dataset.z;
+      codexSel.zhuan=e.target.checked?[...new Set([...codexSel.zhuan,z])]:codexSel.zhuan.filter(x=>x!==z);askCodex();});
+    box.querySelectorAll('[data-s]').forEach(b=>b.onchange=e=>{const s=e.target.dataset.s;
+      codexSel.schools=e.target.checked?[...new Set([...codexSel.schools,s])]:codexSel.schools.filter(x=>x!==s);askCodex();});
+  }else if(codexKind==='材料'){
+    const cats=cfg.matCats||[];
+    box.innerHTML='<div class="grp"><span class="lb">分类：</span>'+cats.map(c=>
+      `<label><input type="checkbox" data-c="${c}" ${codexCats.includes(c)?'checked':''}> ${c}</label>`).join('')+'</div>'+
+      '<div class="grp"><span class="lb">检索：</span><input id="cxQ" type="text" placeholder="名称 / 作用说明" style="width:190px"></div>';
+    box.querySelectorAll('[data-c]').forEach(b=>b.onchange=e=>{const c=e.target.dataset.c;
+      codexCats=e.target.checked?[...new Set([...codexCats,c])]:codexCats.filter(x=>x!==c);askCodex();});
+    const q=$('#cxQ');q.value=codexQ;q.oninput=e=>{codexQ=e.target.value;askCodex();};
+  }
+}
+function askCodex(){ send({type:'codex_query',kind:codexKind,zhuan:codexSel.zhuan,
+  schools:codexSel.schools,cats:codexCats,q:codexQ}); }
+function renderCodex(m){
+  if(!$('#modal').classList.contains('on'))return;
+  const st=$('#cxStat');if(st){
+    if(m.kind==='材料')st.innerHTML=`收录 <b>${m.total}</b> 条 · 分类 <b>${(m.cats||[]).length}</b> 类 · 筛出 <b>${m.count}</b> 条 · 每排 <b>${m.columns}</b> 种`;
+    else if(m.kind==='机制'){const S=(m.mech&&m.mech.统计)||{};
+      st.innerHTML='落地台账 '+(m.mech&&m.mech.版本||'2o')+' · 战斗表 <b>'+(S.战斗表条目||0)+
+        '</b> 条 / effects <b>'+(S.effects||0)+'</b> · 机制陈述空壳 <b>'+(S.机制陈述空壳||0)+
+        '</b> 条 · 月相八相已接入（2r，仅带月相词条蛊）';}
+    else st.innerHTML=`从上到下从一转开始 · 每排 <b>${m.columns}</b> 种，列不限 · 全库 <b>${m.total}</b> 条，筛出 <b>${m.count}</b> 条（组内 OR / 组间 AND）· 勾选 4/5 转查本轮收录的 318 条`;}
+  const box=$('#codexGrid');if(!box)return;
+  box.style.gridTemplateColumns=`repeat(${m.columns},1fr)`;box.innerHTML='';
+  if(m.kind==='机制'){
+    box.style.gridTemplateColumns='1fr';box.innerHTML=renderMechTable(m.mech);return;}
+  if(m.kind==='材料'){
+    (m.items||[]).forEach(x=>{const d=document.createElement('div');d.className='mcard';
+      d.innerHTML=`<b>${x.名称}</b><span class="cat${x.仙材?' fairy':''}">${x.分类}${x.仙材?' · 仙材':''}</span>`+
+        `<div class="hit">次数 ${x.出现次数==null?'—':x.出现次数} · ${x.求证}</div><div class="d">${x.作用说明}</div>`;
+      d.title=x.名称+'｜'+x.分类+'｜'+(x.作用说明||'');
+     d.onclick=()=>openCxDetail('材料',x);box.appendChild(d);});
+    // 阶段2t：新增材料 21 条并列展示（服务端 codex 随包下发，不动原 90 条口径）
+    (m.新增材料||[]).forEach(x=>{const d=document.createElement('div');d.className='mcard';
+      d.innerHTML=`<b>${x.名称}</b><span class="cat">2t 新增</span>`+
+        `<div class="hit">${x.强度档||''} · 挂点 ${x.挂点?x.挂点.length:0} 处</div><div class="d">${x.作用说明}</div>`;
+      d.title=x.名称+'｜'+(x.作用说明||'');
+      d.onclick=()=>openCxDetail('材料',x);box.appendChild(d);});return;}
+  (m.items||[]).forEach(g=>{const d=document.createElement('div');d.className='gcard'+(g.已获得?' got':'');
+    d.innerHTML=`<b>${g.名称}</b><span class="z">${g.转数}转</span>`+(g.流派?`<span class="lp">${g.流派}</span>`:'<span class="lp">待校订</span>')+
+      `<div class="d">${g.描述||''}</div>`;
+    d.title=g.描述||'';d.onclick=()=>openCxDetail('蛊虫',g);box.appendChild(d);});
+}
+// ===== 阶段2o：机制落地台账渲染（双端同源，数据来自 建机制落地台账.py） =====
+function mechLandHtml(L){
+  if(!L||!L.统计)return '<div class="warn">机制落地台账未加载</div>';
+  const esc=x=>String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const S=L.统计;
+  let h='<div class="cx-sec">落地台账 · 阶段 '+esc(L.版本||'2o')+'</div>';
+  h+='<div class="warn" style="color:#9aa6ad">'+esc(L.说明||'')+'</div>';
+  h+='<table><tr><th>维度</th><th>数值</th></tr>';
+  [['图鉴蛊虫',S.图鉴蛊虫],['四至五转收录',S.四至五转收录],['蛊虫战斗表',S.战斗表条目],
+   ['编译 effects',S.effects],['含状态词条蛊虫',S.含状态词条蛊虫],['状态词条种类',S.状态词条种类],
+   ['带月相词条蛊虫',S.带月相词条蛊虫],['机制陈述空壳',S.机制陈述空壳],
+   ['冒险层条目（仅登记）',S.冒险层条目]].forEach(r=>{
+    h+='<tr><td>'+r[0]+'</td><td><b>'+(r[1]||0)+'</b></td></tr>';});
+  h+='</table><h4>四层落地状态</h4><table><tr><th>层</th><th>状态</th><th>说明</th></tr>';
+  (L.落地状态||[]).forEach(x=>h+='<tr><td>'+esc(x.层)+'</td><td>'+esc(x.状态)+
+    '</td><td>'+esc(x.说明)+'</td></tr>');h+='</table>';
+  h+='<h4>还差哪些才能落地（'+(L.落地清单||[]).length+' 项）</h4>'+
+     '<table><tr><th>项</th><th>数量</th><th>状态</th><th>能否直接落地</th><th>缺口 / 说明</th></tr>';
+  (L.落地清单||[]).forEach(x=>{
+    const ok=/^是/.test(x.能否直接落地||'');
+    h+='<tr><td>'+esc(x.项)+'</td><td>'+(x.数量||0)+'</td><td>'+esc(x.状态)+'</td>'+
+      '<td class="'+(ok?'ok':'no')+'">'+esc(x.能否直接落地)+'</td><td>'+esc(x.缺口)+
+      (x.说明?'<br><span style="color:#7d8880">'+esc(x.说明)+'</span>':'')+'</td></tr>';});
+  h+='</table>';
+  const terms=Object.keys(L.词条落地||{});
+  h+='<h4>词条落地状态（'+terms.length+' 种 · 关联蛊虫由战斗表现算）</h4>'+
+     '<table><tr><th>词条</th><th>分类</th><th>状态</th><th>关联蛊虫</th></tr>';
+  terms.forEach(t=>{const x=L.词条落地[t];
+    h+='<tr><td>'+esc(t)+'</td><td>'+esc(x.分类)+'</td><td class="ok">'+esc(x.状态)+
+      '</td><td>'+(x.关联蛊虫数||0)+' 只'+
+      ((x.关联蛊虫||[]).length?'：'+esc(x.关联蛊虫.join('、')):'')+'</td></tr>';});
+  h+='</table>';
+  return h;
+}
+function mechTerm(L,n){
+  const x=(L&&L.词条落地)||{};return x[n]||null;
+}
+function renderMechTable(M){
+  if(!M)return '<div class="empty">修订机制数据未加载</div>';
+  const esc=x=>String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  let h='<div class="mech"><div class="warn">'+esc(M.取用状态)+'　·　'+esc(M.装备口径)+'　·　'+esc(M.月相口径)+'</div>'+
+    '<div class="warn" style="color:#8fb99b">2r 更新：'+esc((M.落地状态||[])[0]?M.落地状态[0].状态:'')+
+    ' / '+esc((M.落地状态||[])[1]?M.落地状态[1].状态:'')+
+    '；原文「未擅自接入战斗数值」仅指第十轮当时，现以下方四层落地状态为准。</div>';
+  h+=mechLandHtml(M);                           // 阶段2o：落地台账 / 缺口清单 / 词条关联
+  const MM={};(M.月相倍率||[]).forEach(x=>MM[x.月相]=x.倍率状态);
+  h+='<h4>月相八相（'+(M.月相八相||[]).length+' 相）</h4><table><tr><th>月相</th><th>效果原文</th><th>倍率状态</th></tr>';
+  (M.月相八相||[]).forEach(x=>{const st=MM[x.月相]||'已落地（2r）';
+    h+='<tr><td>'+esc(x.月相)+'</td><td>'+esc(x.效果原文)+
+    '</td><td class="'+(st.indexOf('已落地')>=0?'ok':'no')+'">'+esc(st)+'</td></tr>';});h+='</table>';
+  const termRow=x=>{const t=mechTerm(M,x.名称);
+    return '<tr><td>'+esc(x.名称)+'</td><td>'+esc(x.原文)+
+      '</td><td class="ok">'+esc(t?t.状态:'仅登记')+'</td><td>'+(t?t.关联蛊虫数:0)+' 只</td></tr>';};
+  h+='<h4>buff / 通用词条（'+(M.buff词条||[]).length+' 条）</h4>'+
+     '<table><tr><th>名称</th><th>原文</th><th>落地状态</th><th>关联蛊虫</th></tr>';
+  (M.buff词条||[]).forEach(x=>h+=termRow(x));h+='</table>';
+  h+='<h4>debuff 词条（'+(M.debuff词条||[]).length+' 条）</h4>'+
+     '<table><tr><th>名称</th><th>原文</th><th>落地状态</th><th>关联蛊虫</th></tr>';
+  (M.debuff词条||[]).forEach(x=>h+=termRow(x));h+='</table>';
+  h+='<div class="warn">本页只登记机制词条，不收录任何蛊虫；蛊虫请切到「蛊虫 图 鉴」标签。</div></div>';
+  return h;}
+
+// ---- 战斗 ----
+// ===== 阶段2o：行动选择态 =====
+// 服务端每 50ms 推一次 snapshot，旧版每次都重建 #actPanel 并清空局部 seq，
+// 导致「选完蛊虫很快自动取消」。选择态提升到模块级，只在「新一轮行动」或
+// 「面板已不存在」时重建，其余快照只同步按钮与文案。
+let ACT={mode:'',round:0,cast:null,attack:true,rest:false,wasWaiting:false};
+function actReset(mode){ACT={mode:mode,round:1,cast:null,attack:true,rest:false,wasWaiting:true};}
+function actRound(mode,waiting){
+  if(ACT.mode!==mode){actReset(mode);return ACT.round;}
+  if(waiting&&!ACT.wasWaiting){ACT.round++;ACT.cast=null;ACT.attack=true;ACT.rest=false;}
+  ACT.wasWaiting=waiting;return ACT.round;
+}
+function actPanelBuild(mode,round,opt){
+  const a=$('#actPanel');a.setAttribute('data-act',mode+':'+round);
+  a.innerHTML='<div class="lb">'+opt.title+'</div><div id="guBtns"></div>'+
+    '<div id="seq" class="lb bt-seq" style="margin:5px 0"></div>'+
+    '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'+
+    '<label style="font-size:11px"><input type="checkbox" id="atk"> 普攻</label>'+
+    '<button class="mini" id="killBtn" disabled title="杀招尚未开放 · 阶段2o 只留接口">杀招（未开放）</button>'+
+    '<button class="mini" id="clearBtn">取消选择</button>'+
+    '<button class="mini" id="restBtn">调息（20%血/35%真元）</button>'+
+    '<button class="mini on" id="goBtn">确认行动</button></div>';
+  /* 2v·空窍实际效果：挂起项留钩子，已落地项由 engine 同源结算 */
+const gb=$('#guBtns');gb.className='gsk-grid';
+  if(!opt.gu.length)gb.insertAdjacentHTML('beforeend',
+    '<span class="lb">空窍里没有可释放的蛊虫，只能普攻 / 调息</span>');
+  if(opt.locked.length)gb.insertAdjacentHTML('beforeend',
+    '<span class="bt-locked">转数未达：'+opt.locked.join('、')+'（4~5 转蛊需对应转数）</span>');
+  opt.gu.forEach(n=>{
+    const sk=E.GU_SKILLS?E.GU_SKILLS[n]:null;
+    const cost=sk&&sk.真元?sk.真元+' 真元':'无消耗';
+    const b=document.createElement('button');b.type='button';b.className='gsk';
+    b.setAttribute('data-gu',n);b.setAttribute('data-cost',cost);
+    b.innerHTML='<span class="t"><b>'+n+'</b><em>'+cost+'</em></span>'+
+      '<span class="d">'+esc2f(btGuDesc(n,sk).slice(0,42))+'</span>';
+    b.onclick=()=>{   // 单选：点自己取消，点别的替换；与普攻 / 调息互斥
+      ACT.cast=(ACT.cast===n)?null:n;
+      if(ACT.cast)ACT.attack=false;
+      ACT.rest=false;actSync();};
+    gb.appendChild(b);});
+  const cc=document.createElement('button');cc.className='mini';cc.textContent='取消选择';
+  cc.onclick=()=>{ACT.cast=null;ACT.attack=true;ACT.rest=false;actSync();};
+  gb.appendChild(cc);
+  $('#atk').onchange=()=>{ACT.attack=$('#atk').checked;
+    if(ACT.attack){ACT.cast=null;ACT.rest=false;}actSync();};
+  $('#clearBtn').onclick=cc.onclick;
+  $('#restBtn').onclick=()=>{ACT.rest=!ACT.rest;ACT.cast=null;
+    if(ACT.rest)ACT.attack=false;actSync();};
+  $('#goBtn').onclick=()=>{opt.go(ACT.cast?[ACT.cast]:[],ACT.attack,ACT.rest);ACT.wasWaiting=false;};
+  return a;
+}
+function actSync(){
+  const a=$('#actPanel');if(!a||!$('#goBtn'))return;
+  const gb=$('#guBtns');
+  if(gb&&gb.querySelectorAll)gb.querySelectorAll('.gsk').forEach(b=>{
+    const on=b.getAttribute('data-gu')===ACT.cast;
+    b.classList.toggle('on',on);
+    const em=b.querySelector?b.querySelector('.t em'):null;
+    if(em)em.textContent=on?'已选':(b.getAttribute('data-cost')||'无消耗');});
+  const at=$('#atk');if(at){at.checked=ACT.attack;at.disabled=ACT.rest;}
+  const rb=$('#restBtn');if(rb)rb.classList.toggle('on',ACT.rest);
+  const sq=$('#seq');if(sq)sq.textContent='本次释放：'+
+    (ACT.rest?'调息':(ACT.cast?ACT.cast:(ACT.attack?'普攻':'—')));
+}
+function renderFight(){
+  const f=me.fight;
+  $('#fightCard').style.display=f?'flex':'none';$('#fightCard').classList.toggle('on',!!f);
+  if(!f){ACT.mode='';ACT.wasWaiting=false;return;}
+  $('#fightStat').innerHTML=`你 ${Math.round(f.units[0].hp)}/${f.units[0].max} 血 · 真元 ${me.zhenyuan}/${me.zhenyuanMax} · 速度 ${f.units[0].speed}`+
+    `　|　${f.units[1].name} ${Math.round(f.units[1].hp)}/${f.units[1].max} 血`;
+  const tr=$('#track');tr.innerHTML='';
+  f.units.forEach((u,i)=>{const lane=document.createElement('div');lane.className='lane';lane.style.top=(8+i*30)+'px';
+    lane.innerHTML=`<span class="who">${u.name} · 速度${u.speed}</span>`;
+    const t=document.createElement('div');t.className='token';t.style.borderColor=i?'var(--red)':'var(--gold)';
+    t.style.left=(6+(f.progress[u.id]||0))+'px';t.textContent=i?'敌':'我';lane.appendChild(t);tr.appendChild(lane);});
+  const a=$('#actPanel');
+  if(!me.waitingAction){
+    ACT.wasWaiting=false;a.removeAttribute('data-act');
+    a.innerHTML='<div class="lb">等待走满 100…</div>';return;}
+  // 阶段2o：只在轮次变化 / 面板丢失时重建，快照高频推送不清空已选蛊虫
+  const mode='fight:'+(f.kind||'x'),round=actRound(mode,true);
+  // 阶段2e：1~3 转已收录蛊虫全部可释放；4~5 转需达对应转数
+  const gu=(me.equipped||[]).filter(n=>(cfg.guSkills||[]).includes(n)&&E.canCastGu(n,me.zhuan));
+  const locked=(me.equipped||[]).filter(n=>(cfg.guSkills||[]).includes(n)&&!E.canCastGu(n,me.zhuan));
+  const key=mode+':'+round;
+  if(a.getAttribute('data-act')!==key||!$('#goBtn')){
+    actPanelBuild(mode,round,{gu:gu,locked:locked,
+      title:'轮到你行动 · <b>一次只能释放 1 只蛊虫或 1 个杀招</b>（杀招尚未开放）；选蛊即取消普攻',
+      go:(seq,attack,rest)=>send({type:'battle_action',seq:seq,attack:attack,rest:rest})});}
+  actSync();
+}
+$('#btnFight').onclick=()=>send({type:'battle_start',kind:'arena'});
+$('#btnFightLeave').onclick=()=>send({type:'battle_leave'});
+
+// ---- 同格玩家交易 v2：左右双面板 / 背包放入 / 各自锁定 / 双方锁定成立 ----
+function showTradeTo(q){
+  let h=`<div class="kv">对方 <b>${q.nick}</b> · ${q.realm} · 同格 ${q.tile}<br>只允物品与元石；功绩、任务物品不可交易；<b>蛊可以交易</b>。</div>`;
+  h+='<div class="tnote">发起后进入左右两个交易面板：左边放自己的交易物，右边看对方的；点左上方「背包」从背包选物品放入。<br>两边下方各有一个锁定按钮，<b>锁定后不能再改</b>；对方锁定时右边按钮亮起；<b>双方都锁定后交易成立</b>。</div>';
+  h+='<button class="btn" id="tSend" style="margin-top:10px">发 起 交 易</button>';
+  modal('面对面交易 · '+q.nick,h);
+  $('#tSend').onclick=()=>{
+    send({type:'trade_offer',to:q.accountId,give:{stones:0,items:{}},want:{stones:0,items:{}}});
+    closeModal();};
+}
+function tradePack(g){return {stones:+(g.stones||0),items:Object.assign({},g.items||{})};}
+function goodsHtml(g,editable,side){
+  const p=tradePack(g);let h=`<div class="row"><span>元石</span><b>${p.stones}</b></div>`;
+  for(const [n,k] of Object.entries(p.items)){
+    h+=`<div class="row"><span>${n} ×${k}</span>`+(editable?`<button class="mini" data-rm="${n}" data-side="${side}">移除</button>`:'')+`</div>`;}
+  if(!Object.keys(p.items).length&&!p.stones)h+='<div style="color:var(--dim)">（尚未放入交易物）</div>';
+  return h;
+}
+function showTradePanel(m){
+  tradeState=m;
+  const mine=m.you==='a'?m.a:m.b, other=m.you==='a'?m.b:m.a;
+  let h='<div class="kv">交易单 <b>'+m.trade_id+'</b>　·　只允物品与元石　·　锁定后不能再改，再点一次可取消锁定</div>';
+  h+='<div class="trade2">';
+  // 左：自己
+  h+=`<div class="tpanel"><div class="hd">我的交易物（${mine.nick}）</div>`+
+     `<button class="mini bagbtn" id="tBagBtn">背包</button>`+
+     `<div class="tgoods" id="tMine">${goodsHtml(mine.give,!mine.locked,'mine')}</div>`+
+     (mine.locked?'':'<div class="kv">元石 <input id="tStone" type="number" min="0" style="width:80px" value="'+tradePack(mine.give).stones+'"></div>')+
+     `<div class="tbag" id="tBag" style="display:${bagOpen?'block':'none'}"></div>`+
+     `<button class="btn tlock ${mine.locked?'on':''}" id="tLockMine">${mine.locked?'取 消 锁 定':'锁 定 交 易'}</button></div>`;
+  // 右：对方
+  h+=`<div class="tpanel"><div class="hd">对方的交易物（${other.nick}）</div>`+
+     `<div class="tgoods">${goodsHtml(other.give,false,'other')}</div>`+
+     `<button class="btn tlock ${other.locked?'on':''}" id="tLockOther" disabled>${other.locked?'对 方 已 锁 定 · 亮 起':'等 待 对 方 锁 定'}</button></div>`;
+  h+='</div><div class="tnote">锁定后不能再改，再点一次锁定按钮可取消锁定；双方都锁定后由服务端原子换手；任一方点「取消交易」整单作废。</div>';
+  h+='<button class="mini" id="tCancel" style="margin-top:8px">取消交易</button>';
+  modal('面 对 面 交 易',h);
+  const tid=m.trade_id;
+  $('#tLockMine').onclick=()=>send({type:'trade_lock',trade_id:tid});
+  $('#tCancel').onclick=()=>send({type:'trade_cancel',trade_id:tid});
+  $('#tBagBtn').onclick=()=>{bagOpen=!bagOpen;showTradePanel(tradeState);};
+  const st=$('#tStone');
+  if(st)st.onchange=e=>{
+    const g=tradePack(mine.give);g.stones=Math.max(0,parseInt(e.target.value,10)||0);
+    send({type:'trade_update',trade_id:tid,give:g});};
+  $('#mBody').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{
+    const g=tradePack(mine.give);delete g.items[b.dataset.rm];
+    send({type:'trade_update',trade_id:tid,give:g});});
+  const box=$('#tBag');
+  if(box&&bagOpen){
+    const items=allItems(false).filter(it=>!(me.equipped||[]).includes(it.name));
+    if(!items.length)box.innerHTML='<span style="color:var(--dim)">背包为空</span>';
+    else items.forEach(it=>{
+      const d=document.createElement('div');d.className='it';
+      d.textContent=`${it.name} ×${it.num}　（放入 1 件）`;
+      d.onclick=()=>{
+        const g=tradePack(mine.give);
+        g.items[it.name]=Math.min(it.num,(g.items[it.name]||0)+1);
+        bagOpen=false;send({type:'trade_update',trade_id:tid,give:g});};
+      box.appendChild(d);});
+  }
+}
+
+// ---- 元石 / 转世（二次确认）/ 出寨 ----
+$('#btnStone').onclick=()=>send({type:'use_stone'});
+const _lv2w=$('#btnLeave');if(_lv2w)_lv2w.onclick=()=>send({type:'leave_village'});
+function rebirthConfirm(){
+  modal('转 世 确 认','<div class="kv">转世将<b>清空全部</b>：背包、元石、功绩、境界、天赋、经验、图鉴点亮，并<b>重走开窍大典</b>。<br>此操作不可撤销。</div>'+
+    '<button class="btn" id="rbYes" style="margin-top:11px">确 认 转 世</button><button class="mini" id="rbNo" style="margin-top:8px">取消</button>');
+  $('#rbYes').onclick=()=>{send({type:'rebirth',confirm:true});closeModal();};
+  $('#rbNo').onclick=closeModal;
+}
+// 阶段3a：主动转世入口已移除（寿元已尽仍由 showDeath 触发）
+const _fw2w=$('#btnFriends2w');if(_fw2w)_fw2w.onclick=()=>openFriends();
+function showDeath(){
+  modal('寿 元 已 尽','<div class="kv">百年之期已至。实体已冻结、战斗已强制结束，此刻<b>只能选择转世</b>。</div>'+
+    '<button class="btn" id="dYes" style="margin-top:11px">转 世</button>');
+  $('#dYes').onclick=()=>{send({type:'rebirth',confirm:true});closeModal();};
+}
+$('#fast').onclick=()=>toast('服务端权威时钟，客户端不能快进');
+
+// ==================== 阶段2c：小地图 / 放大全图 / 迷雾 / 标记 ====================
+const MM={zoom:10,ox:0,oy:0,drag:false,lastX:0,lastY:0,moved:false,markMode:false,big:false,inited:false};
+const MM_FIXED={'草地':'#1b241d','路':'#3a4145','寨墙':'#4a4f54','山岩':'#3d4147',
+  '竹林':'#7a3b32','竹林深处':'#4c1a22','寨门':'#8a7440','':'#0a0d10',
+  '黄龙江':'#1f5a86','赤龙江':'#7a2f2a','碧龙江':'#2f6a86','渡口':'#c8a45a','浅滩':'#3a7ca5'};
+function mmColor(t,ex){
+  if(!ex)return '#0b0e11';                       // 未探索：迷雾底色
+  if(t==='青茅山')return '#463d24';               // 阶段2m：核心山体
+  if(MM_FIXED[t])return MM_FIXED[t];
+  const PINFO=(E&&E.WORLD&&E.WORLD.PLACES)?E.WORLD.PLACES[t]:null;
+  if(PINFO&&PINFO.类别==='寨内建筑')return '#6b5a30';   // 阶段2d：寨内建筑金色
+  if(E&&E.isDeepTile&&E.isDeepTile(t))return '#5c1a24';   // 深处高危：深红
+  const a=(E&&E.placeAreaOf)?E.placeAreaOf(t):null;
+  if(a)return a.类别==='禁地'?'#4c1a22':(a.类别==='危险'?'#7a3b32':'#1e3b40');
+  if(/寨门|商铺|悬赏榜|演武广场|学堂|蛊室|酒肆|客栈|家主阁|瀑布|传承/.test(t))return '#5a5136';
+  return '#1b241d';
+}
+function mmCols(){return (cfg&&cfg.worldCols)||(E&&E.WORLD&&E.WORLD.cols)||400;}
+function mmRows(){return (cfg&&cfg.worldRows)||(E&&E.WORLD&&E.WORLD.rows)||300;}
+function mmCore(){return (cfg&&cfg.coreArea)||(E&&E.WORLD&&E.WORLD.CORE_AREA)||null;}
+// 阶段2m：小地图离屏底图 + 探索位图差异脏格重绘（120000 格不再每步全画）
+const MM_CACHE={base:null,w:0,h:0,rows:0,cols:0,explored:null};
+function mmEnsureBase(W,H,rows,cols){
+  const arr=(me&&me.explored)||[];
+  const c=MM_CACHE;
+  const full=!c.base||c.w!==W||c.h!==H||c.rows!==rows||c.cols!==cols||
+             !c.explored||c.explored.length!==arr.length;
+  if(full){
+    if(typeof document==='undefined'||!document.createElement)return;
+    const b=document.createElement('canvas');b.width=W;b.height=H;
+    const bg=b.getContext('2d');if(!bg)return;
+    const cw=W/cols,ch=H/rows;
+    for(let r=0;r<rows;r++)for(let cc=0;cc<cols;cc++){
+      bg.fillStyle=mmColor(E.tileWorld(r,cc),mmExplored(r,cc));
+      bg.fillRect(cc*cw,r*ch,Math.ceil(cw)+0.5,Math.ceil(ch)+0.5);
+    }
+    c.base=b;c.w=W;c.h=H;c.rows=rows;c.cols=cols;c.explored=arr.slice();return;
+  }
+  const bg=c.base.getContext('2d');if(!bg)return;
+  const cw=W/cols,ch=H/rows;
+  for(let w=0;w<arr.length;w++){
+    const d=((arr[w]||0)^(c.explored[w]||0))>>>0;
+    if(!d)continue;
+    for(let b=0;b<32;b++)if(d&(1<<b)){
+      const i=w*32+b,r=Math.floor(i/cols),cc=i%cols;
+      if(r>=rows||cc>=cols)continue;
+      bg.fillStyle=mmColor(E.tileWorld(r,cc),(((arr[w]||0)>>>b)&1)===1);
+      bg.fillRect(cc*cw,r*ch,Math.ceil(cw)+0.5,Math.ceil(ch)+0.5);
+    }
+  }
+  c.explored=arr.slice();
+}
+function mmExplored(r,c){
+  const a=(me&&me.explored)||[]; if(!a.length)return false;
+  const cols=mmCols(),i=r*cols+c,w=i>>>5,b=i&31;
+  return (((a[w]||0)>>>b)&1)===1;
+}
+function mmExploredCount(){
+  const a=(me&&me.explored)||[];let n=0;
+  for(let i=0;i<a.length;i++){let x=(a[i]||0)>>>0;while(x){n+=x&1;x=x>>>1;}}return n;
+}
+function mmCtx(id){const cv=$(id);if(!cv||!cv.getContext)return null;return cv.getContext('2d')||null;}
+function drawMini(){
+  const g=mmCtx('#miniMap');if(!g)return;                    // 冒烟 DOM stub 无 canvas → 静默跳过
+  const cv=$('#miniMap'),rows=mmRows(),cols=mmCols(),W=cv.width||192,H=cv.height||144;
+  const cw=W/cols,ch=H/rows;
+  mmEnsureBase(W,H,rows,cols);
+  if(MM_CACHE.base)g.drawImage(MM_CACHE.base,0,0);
+  else {g.fillStyle='#0b0e11';g.fillRect(0,0,W,H);}
+  const ca=mmCore();
+  if(ca&&g.beginPath){g.strokeStyle='rgba(232,196,106,.9)';g.lineWidth=1.5;
+    g.beginPath();
+    if(g.ellipse)g.ellipse((ca.c+0.5)*cw,(ca.r+0.5)*ch,ca.ry*cw,ca.rx*ch,0,0,Math.PI*2);
+    else g.arc((ca.c+0.5)*cw,(ca.r+0.5)*ch,Math.min(ca.ry*cw,ca.rx*ch),0,Math.PI*2);
+    g.stroke();}
+  ((me&&me.marks)||[]).forEach(m=>{g.fillStyle=markColor(m.kind);g.fillRect(m.c*cw-1,m.r*ch-1,3,3);});
+  if(tile){const x=(tile.c+0.5)*cw,y=(tile.r+0.5)*ch;
+    g.fillStyle='#ffe9a8';g.beginPath();g.arc(x,y,Math.max(2.4,cw*2.6),0,Math.PI*2);g.fill();
+    g.strokeStyle='#7a5a20';g.lineWidth=1;g.stroke();}
+  g.strokeStyle='#b99a5b';g.lineWidth=1;g.strokeRect(.5,.5,W-1,H-1);
+  const lab=$('#miniLabel');if(lab)lab.textContent='小地图 · 已探索 '+mmExploredCount()+' 格 · 点击放大';
+}
+function mmCenter(){
+  const cv=$('#bmCanvas');const W=(cv&&cv.clientWidth)||800,H=(cv&&cv.clientHeight)||560;
+  MM.ox=W/2-((tile?tile.c:0)+0.5)*MM.zoom;
+  MM.oy=H/2-((tile?tile.r:0)+0.5)*MM.zoom;
+}
+function drawBig(){
+  if(!MM.big)return;
+  const g=mmCtx('#bmCanvas');if(!g)return;
+  const cv=$('#bmCanvas'),rows=mmRows(),cols=mmCols(),W=cv.clientWidth||800,H=cv.clientHeight||560;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  g.fillStyle='#0b0e11';g.fillRect(0,0,W,H);
+  const z=MM.zoom;
+  const r0=Math.max(0,Math.floor(-MM.oy/z)),r1=Math.min(rows,Math.ceil((H-MM.oy)/z)+1);
+  const c0=Math.max(0,Math.floor(-MM.ox/z)),c1=Math.min(cols,Math.ceil((W-MM.ox)/z)+1);
+  for(let r=r0;r<r1;r++)for(let c=c0;c<c1;c++){
+    const ex=mmExplored(r,c),x=MM.ox+c*z,y=MM.oy+r*z;
+    g.fillStyle=mmColor(E.tileWorld(r,c),ex);g.fillRect(x,y,z-0.5,z-0.5);
+    if(!ex&&z>=8){g.fillStyle='rgba(130,142,152,.05)';
+      g.fillRect(x+z*0.2,y+z*0.2,z*0.16,z*0.16);g.fillRect(x+z*0.64,y+z*0.6,z*0.16,z*0.16);}
+  }
+  if(z>=9){g.strokeStyle='rgba(255,255,255,.045)';g.lineWidth=1;
+    for(let r=r0;r<=r1;r++){const y=MM.oy+r*z;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
+    for(let c=c0;c<=c1;c++){const x=MM.ox+c*z;g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}}
+  const caBig=mmCore();
+  if(caBig&&g.beginPath){g.strokeStyle='rgba(232,196,106,.85)';g.lineWidth=2;
+    g.beginPath();
+    if(g.ellipse)g.ellipse(MM.ox+(caBig.c+0.5)*z,MM.oy+(caBig.r+0.5)*z,
+                           caBig.ry*z,caBig.rx*z,0,0,Math.PI*2);
+    else g.arc(MM.ox+(caBig.c+0.5)*z,MM.oy+(caBig.r+0.5)*z,
+               Math.min(caBig.ry,caBig.rx)*z,0,Math.PI*2);
+    g.stroke();}
+  if(z>=14){
+    const areas=(cfg&&cfg.placeAreas)||E.WORLD.PLACE_AREAS;
+    g.font='11px sans-serif';g.textAlign='center';
+    Object.keys(areas).forEach(k=>{const a=areas[k];if(!mmExplored(a.r,a.c))return;
+      g.fillStyle='rgba(232,220,168,.92)';g.fillText(a.名称,MM.ox+(a.c+0.5)*z,MM.oy+(a.r+0.5)*z);
+      g.strokeStyle='rgba(185,154,91,.45)';
+      g.strokeRect(MM.ox+(a.c-a.ry)*z,MM.oy+(a.r-a.rx)*z,a.ry*2*z,a.rx*2*z);});
+  }
+  g.font='10px sans-serif';g.textAlign='left';
+  ((me&&me.marks)||[]).forEach(m=>{const x=MM.ox+(m.c+0.5)*z,y=MM.oy+(m.r+0.5)*z;
+    g.fillStyle=markColor(m.kind);g.beginPath();g.arc(x,y,Math.max(2,z*.3),0,Math.PI*2);g.fill();
+    if(z>=10){g.fillStyle='#ffe9a8';g.fillText(m.text,x+6,y-4);}});
+  if(tile){const x=MM.ox+(tile.c+0.5)*z,y=MM.oy+(tile.r+0.5)*z;
+    g.fillStyle='#fff4c0';g.beginPath();g.arc(x,y,Math.max(4,z*0.36),0,Math.PI*2);g.fill();
+    g.strokeStyle='#7a5a20';g.lineWidth=2;g.stroke();}
+  const info=$('#bmInfo');if(info)info.textContent='缩放 '+z.toFixed(1)+' px/格 · '+
+    (MM.markMode?'标记模式：开（点格子写入标记文字，留空=删除）':'标记模式：关');
+}
+function mmZoom(f,ax,ay){
+  const cv=$('#bmCanvas');const W=(cv&&cv.clientWidth)||800,H=(cv&&cv.clientHeight)||560;
+  if(ax==null){ax=W/2;ay=H/2;}
+  const old=MM.zoom,nz=Math.max(4,Math.min(40,Math.round(old*f*10)/10));
+  if(nz===old)return;
+  MM.ox=ax-(ax-MM.ox)*(nz/old);MM.oy=ay-(ay-MM.oy)*(nz/old);MM.zoom=nz;drawBig();
+}
+function openBigMap(){const el=$('#bigMap');if(!el)return;el.classList.add('on');MM.big=true;
+  if(!MM.inited){mmInitEvents();MM.inited=true;}mmCenter();drawBig();}
+function closeBigMap(){const el=$('#bigMap');if(el)el.classList.remove('on');MM.big=false;}
+function mmInitEvents(){
+  const cv=$('#bmCanvas');if(!cv)return;
+  const cen=$('#bmCenter');if(cen)cen.onclick=()=>{mmCenter();drawBig();};
+  const zi=$('#bmZoomIn');if(zi)zi.onclick=()=>mmZoom(1.25);
+  const zo=$('#bmZoomOut');if(zo)zo.onclick=()=>mmZoom(1/1.25);
+  const mk=$('#bmMark');if(mk)mk.onclick=()=>{MM.markMode=!MM.markMode;
+    mk.textContent='标记模式：'+(MM.markMode?'开':'关');mk.classList.toggle('on',MM.markMode);drawBig();};
+  const cl=$('#bmClose');if(cl)cl.onclick=closeBigMap;
+  cv.addEventListener('wheel',e=>{if(!MM.big)return;if(e.preventDefault)e.preventDefault();
+    mmZoom(e.deltaY<0?1.15:1/1.15,e.offsetX,e.offsetY);},{passive:false});
+  cv.addEventListener('pointerdown',e=>{MM.drag=true;MM.moved=false;MM.lastX=e.clientX;MM.lastY=e.clientY;});
+  window.addEventListener('pointermove',e=>{if(!MM.drag)return;
+    const dx=e.clientX-MM.lastX,dy=e.clientY-MM.lastY;MM.lastX=e.clientX;MM.lastY=e.clientY;
+    if(Math.abs(dx)+Math.abs(dy)>2)MM.moved=true;MM.ox+=dx;MM.oy+=dy;drawBig();});
+  window.addEventListener('pointerup',()=>{MM.drag=false;});
+  cv.addEventListener('click',e=>{if(!MM.big||MM.moved||!MM.markMode)return;
+    const rect=cv.getBoundingClientRect?cv.getBoundingClientRect():{left:0,top:0};
+    const x=e.clientX-rect.left,y=e.clientY-rect.top;
+    const c=Math.floor((x-MM.ox)/MM.zoom),r=Math.floor((y-MM.oy)/MM.zoom);
+    const inp=$('#bmMarkText');
+    if(travelMode){ send({type:'travel_mark',r,c,gu:window.QM3B_TELE_GU||''}); travelMode=false;
+      const bt=$('#bmTravel');if(bt)bt.textContent='直达：关'; return; }
+    const kk=$('#bmMarkKind');
+    send({type:'map_mark',r,c,text:inp?inp.value:'',kind:kk?kk.value:'其他'});});
+  const u2b=$('#u2Stall');if(u2b)u2b.onclick=u2StallOpen;
+  const u2k=$('#u2Kill');if(u2k)u2k.onclick=u2KillOpen;
+  const u2t=$('#u2Team');if(u2t)u2t.onclick=()=>modal('组 队','在玩家面板点「发起组队」；助战单位与玩家同级');
+  const u2p=$('#u2Teleport');if(u2p)u2p.onclick=u2TeleportStart;
+  const bt0=$('#bmTravel');if(bt0)bt0.onclick=()=>{travelMode=!travelMode;
+    bt0.textContent='直达：'+(travelMode?'开（点格子）':'关');
+    toast(travelMode?'直达模式：点已探索/已标记格子':'直达模式已关');};
+}
+(function(){const w=$('#miniWrap'),f=$('#miniFold');if(!w)return;
+  let c=false;try{c=localStorage.getItem('qm_mini_fold')==='1';}catch(e){}
+  const apply=()=>{w.classList.toggle('collapsed',c);
+    if(f){f.textContent=c?'地图 ▸':'收起 ▲';f.title=c?'展开小地图':'收起小地图（不挡按钮）';}
+    w.title=c?'点击展开小地图':'点击放大地图';};
+  const save=()=>{try{localStorage.setItem('qm_mini_fold',c?'1':'0');}catch(e){}};
+  const redraw=()=>{try{if(typeof drawMini==='function')drawMini();}catch(e){}};
+  apply();
+  if(f)f.onclick=e=>{e.stopPropagation();c=!c;apply();save();if(!c)redraw();};
+  w.onclick=e=>{if(e.target&&e.target.closest&&e.target.closest('#miniFold'))return;
+    if(c){c=false;apply();save();redraw();return;}
+    openBigMap();};
+})();
+
+
+// ==================== 阶段2f：UI 公共工具 ====================
+function esc2f(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function bt2fS(){var s=window.__bt2f;
+  if(!s)s=window.__bt2f={act:0,lastHp:{},logs:[],bound:false,waiting:false,units:[]};
+  return s;}
+function fmtEff2f(e){
+  if(e==null)return '';
+  if(typeof e==='string')return e;
+  var M={damage:'伤害',heal:'治疗',shield:'护盾',status:'状态',buff:'增益',debuff:'减益',
+    cleanse:'净化',summon:'召唤',consume:'消耗自身',dot:'持续伤害',aoe:'群体',pierce:'穿透',
+    reflect:'反伤',buff_status:'增益状态'};
+  var p=[];
+  if(e.type)p.push(M[e.type]||e.type);
+  if(e.name)p.push(e.name);
+  if(e.value!=null)p.push('×'+e.value);
+  if(e.layers!=null)p.push(e.layers+' 层');
+  if(e.turns!=null)p.push(e.turns+' 回合');
+  if(e.target)p.push(e.target);
+  if(e.raw)p.push(e.raw);
+  if(!p.length){for(var k in e){if(k!=='兜底')p.push(k+':'+e[k]);}}
+  return p.join(' · ');}
+function btGuDesc(n,s){
+  s=s||{};
+  if(s.机制陈述)return s.机制陈述;
+  var p=[];
+  if(s.类型)p.push(s.类型);
+  if(s.伤害!=null)p.push(s.伤害+' 伤害');
+  if(s.治疗!=null)p.push(s.治疗+' 治疗');
+  if(s.真元!=null)p.push(s.真元+' 真元');
+  if(s.增益)p.push('增益');
+  if(s.词条&&s.词条.length)p.push(s.词条.slice(0,2).join(' / '));
+  if(p.length)return p.join(' · ');
+  var eff=s.effects||[];
+  if(eff.length)return eff.slice(0,2).map(fmtEff2f).join('；');
+  return '作用原文未给出 · 待校订';}
+
+// ==================== 阶段2g：机制陈述归位（原文不丢、不再割裂） ====================
+function cxMechData(d,s){
+  d=d||{};s=s||{};
+  var raw=d.机制陈述||d.描述||'';
+  var blank=/待校订|未给出/.test(raw)||!raw;
+  var mech=blank?(s.机制陈述||btGuDesc(d.名称,s)||raw):raw;
+  var frags=(d.机制分句&&d.机制分句.length)?d.机制分句:(s.未解析片段||[]);
+  var lore=(d.形态考据&&d.形态考据.length)?d.形态考据:(d.描述原文?[d.描述原文]:[]);
+  var adv=(d.冒险层&&d.冒险层.length)?d.冒险层:(s.冒险层||(d.冒险?[d.冒险]:[]));
+  if(/待校订|未给出/.test(mech)&&frags.length)mech=frags.join('；');
+  return {mech:mech,blank:blank&&/待校订|未给出/.test(mech),frags:frags,lore:lore,
+    adv:adv,eff:s.effects||[]};
+}
+function cxGuSections(d,s){
+  var D=cxMechData(d,s),h='';
+  h+='<div class="cx-sec">机制陈述'+
+    (!D.blank?' <span class="cx-tag g">原文已补全</span>':'')+'</div>'+
+    '<div class="cx-text">'+esc2f(D.mech||'作用原文未给出 · 待校订')+'</div>';
+  if(D.blank)h+='<div class="cx-text" style="color:var(--dim);margin-top:6px">'+
+    '本条原稿未给出作用机制；上方仅陈列可查到的原文分句 / 形态，数值未擅自补造。</div>';
+  h+='<div class="cx-sec">战斗词条（'+D.eff.length+' 条可结算）</div><div class="cx-eff">'+
+    (D.eff.length?D.eff.map(function(e){return '<span>'+esc2f(fmtEff2f(e))+'</span>';}).join('')
+     :'<span class="ph">无可结算词条（仅登记原文）</span>')+'</div>';
+  if(D.frags.length)h+='<div class="cx-sec">原文分句（'+D.frags.length+
+    ' 条 · 已并入上方陈述，供逐条核对）</div><div class="cx-list">'+
+    D.frags.map(function(x){return '<span>'+esc2f(x)+'</span>';}).join('')+'</div>';
+  if(D.lore.length)h+='<div class="cx-sec">形态与考据（'+D.lore.length+' 条）</div>'+
+    '<div class="cx-text">'+esc2f(D.lore.join('\n'))+'</div>';
+  if(D.adv.length)h+='<div class="cx-sec">冒险层原文</div>'+
+    '<div class="cx-text">'+esc2f(D.adv.join('\n'))+'</div>';
+  return h;}
+
+function closeCxDetail(){var m=$('#cxDetail');if(m)m.hidden=true;}
+function closeBtUnit(){var m=$('#btUnit');if(m)m.hidden=true;}
+(function(){
+  var c=$('#cxDClose'),u=$('#btUnitClose'),m1=$('#cxDetail'),m2=$('#btUnit');
+  if(c)c.onclick=closeCxDetail;
+  if(u)u.onclick=closeBtUnit;
+  if(m1)m1.onclick=function(e){if(e&&e.target===m1)closeCxDetail();};
+  if(m2)m2.onclick=function(e){if(e&&e.target===m2)closeBtUnit();};
+  document.addEventListener('keydown',function(e){if(e&&e.key==='Escape'){closeCxDetail();closeBtUnit();}});
+})();
+var BT_ICON={'中毒':'☠','灼烧':'🔥','冻伤':'❄','禁疗':'🚫','护盾':'🛡','闪避':'💨','定身':'⛓',
+  '睡眠':'💤','眩晕':'💫','潮湿':'💧','隐身':'👻','威慑免疫':'✨','封印':'🔒','麻痹':'⚡','沉默':'🔇'};
+var BT_TRAIT={summon:'召唤',on_hit_status:'受击附加',on_attack_status:'攻击附加',
+  periodic_status:'周期附加',shield_every:'周期护盾',charge:'蓄力',lifesteal:'吸血',
+  immune:'免疫',reflect:'反伤',aoe:'群体',multi:'连击',pierce:'穿透',stealth:'隐身',
+  atk_mul:'攻击倍率',damage_up:'增伤',hp_threshold:'残血爆发',aoe_ratio:'溅射',hit_down:'降命中'};
+function btAlly(u){return !!u.me||u.id==='me';}
+function btStatusHTML(u){
+  var b=u.statuses||{},ks=Object.keys(b);
+  if(!ks.length)return '<span class="bt-st none">无异常状态</span>';
+  return ks.map(function(k){var x=b[k]||{};
+    return '<span class="bt-st" title="'+esc2f(k+' ×'+(x.layers||0)+' 层 · 剩 '+(x.turns||0)+' 回合')+'">'+
+      (BT_ICON[k]||k.slice(0,1))+'<i>'+(x.layers||0)+'</i></span>';}).join('');}
+function btCardHTML(u,isEnemy,ctx,cur){
+  var hp=Math.max(0,Math.round(u.hp||0)),max=Math.max(1,u.max||1);
+  var pct=Math.max(0,Math.min(100,hp/max*100));
+  var zy=isEnemy?0:Math.round(ctx.zy||0),zym=Math.max(1,ctx.zyMax||1);
+  var cls='bt-card '+(isEnemy?'enemy':'ally')+(cur===u.id?' current':'')+(hp<=0?' dead':'');
+  var traits=(u.traits||[]).slice(0,3).map(function(t){
+    return '<span class="bt-trait">'+esc2f(BT_TRAIT[t.type]||t.type)+(t.name?'·'+esc2f(t.name):'')+'</span>';}).join('');
+  return '<div class="'+cls+'" id="bt_'+esc2f(u.id)+'" data-uid="'+esc2f(u.id)+'" tabindex="0">'+
+    '<div class="bt-tgt">▼</div>'+(cur===u.id?'<div class="bt-flag">行动中</div>':'')+
+    '<div class="bt-portrait">'+(isEnemy?'🐗':(ctx.spar?'⚔':'🧙'))+'</div>'+
+    '<div class="bt-ct"><span>'+esc2f(u.name||'—')+'</span><em>'+(isEnemy?'敌':'我')+'</em></div>'+
+    '<div class="bt-bar hp"><i style="width:'+pct.toFixed(1)+'%"></i><span>'+hp+' / '+max+'</span></div>'+
+    (isEnemy?'':'<div class="bt-bar zy"><i style="width:'+Math.max(0,Math.min(100,zy/zym*100)).toFixed(1)+
+      '%"></i><span>真元 '+zy+' / '+zym+'</span></div>')+
+    '<div class="bt-sts">'+btStatusHTML(u)+'</div>'+
+    (traits?'<div class="bt-traits">'+traits+'</div>':'')+'</div>';}
+function btTrackHTML(us,pr,cur){
+  var items=us.map(function(u){var p=Math.max(0,Math.min(1,(pr[u.id]||0)/100));
+    return {u:u,p:p};});
+  items.sort(function(a,b){return a.p-b.p;});
+  return items.map(function(o,i){var u=o.u,cur2=cur===u.id,al=btAlly(u);
+    return '<div class="bt-unit '+(al?'ally':'enemy')+(cur2?' current':'')+
+      '" style="left:calc('+o.p.toFixed(3)+' * (100% - 54px));z-index:'+(i+1)+'">'+
+      (cur2?'<div class="bt-arrow">▼</div>':'')+
+      '<div class="bt-face">'+(al?'🧙':'🐗')+'</div>'+
+      '<div class="bt-name">'+esc2f(u.name||'—')+'</div>'+
+      '<div class="bt-spd">SPD '+Math.round(u.speed||0)+'</div></div>';}).join('');}
+function btLogHTML(logs){
+  return (logs||[]).slice(-60).map(function(t){
+    var c='';
+    if(/胜|结束|昏迷|倒下|击退/.test(t))c='win';
+    else if(/敌|野猪|首领|出手|伤害|中毒|灼烧|附加|召唤/.test(t))c='enemy';
+    else if(/你|玩家|我 |释放|恢复|获得|调息|普攻/.test(t))c='ally';
+    return '<li class="'+c+'">'+esc2f(t)+'</li>';}).join('');}
+function btFloat(id,text,kind){
+  var el=$('#bt_'+id);
+  if(!el||typeof el.getBoundingClientRect!=='function')return;
+  if(!document.body||typeof document.createElement!=='function')return;
+  var r=el.getBoundingClientRect(),f=document.createElement('div');
+  f.className='bt-float '+kind;f.textContent=text;
+  f.style.left=(r.left+(r.width||100)/2)+'px';f.style.top=(r.top+30)+'px';
+  document.body.appendChild(f);
+  setTimeout(function(){if(f.remove)f.remove();},1100);}
+function openBtUnit(u,isEnemy,ctx){
+  var body=$('#btUnitBody'),mask=$('#btUnit'),tt=$('#btUnitTitle');if(!body)return;
+  var hp=Math.max(0,Math.round(u.hp||0)),max=Math.max(1,u.max||1),h='';
+  if(tt)tt.textContent=(u.name||'—')+' · 单位详情';
+  h+='<div class="cx-tags"><span class="cx-tag '+(isEnemy?'r':'g')+'">'+(isEnemy?'敌方':'我方')+'</span>'+
+    '<span class="cx-tag">'+(hp>0?'存活':'已倒下')+'</span>'+
+    (ctx.spar?'<span class="cx-tag">切磋</span>':'')+'</div>';
+  h+='<div class="cx-grid">'+
+    '<div><span>气血</span><b>'+hp+' / '+max+'</b></div>'+
+    '<div><span>速度</span><b>'+Math.round(u.speed||0)+'</b></div>'+
+    '<div><span>力量 / 攻击</span><b>'+Math.round(isEnemy?(u.atk||0):(ctx.power||0))+'</b></div>'+
+    '<div><span>真元</span><b>'+(isEnemy?'—':Math.round(ctx.zy||0)+' / '+Math.max(1,ctx.zyMax||1))+'</b></div>'+
+    '<div><span>护盾</span><b>'+Math.round(u.shield||0)+'</b></div>'+
+    '<div><span>行动轨道</span><b>'+Math.round((ctx.progress&&ctx.progress[u.id])||0)+' / 100</b></div>'+
+    '</div>';
+  var b=u.statuses||{},ks=Object.keys(b);
+  h+='<div class="cx-sec">状态词条（'+ks.length+'）</div><div class="cx-eff">'+
+    (ks.length?ks.map(function(k){var x=b[k]||{};
+      return '<span>'+esc2f((BT_ICON[k]||'')+' '+k+' ×'+(x.layers||0)+' 层 · 剩 '+(x.turns||0)+' 回合')+'</span>';}).join('')
+      :'<span class="ph">无异常状态</span>')+'</div>';
+  var ts=u.traits||[];
+  h+='<div class="cx-sec">野怪特性（'+ts.length+'）</div><div class="cx-eff">'+
+    (ts.length?ts.map(function(t){
+      var ex=[];for(var k in t){if(k!=='type'&&k!=='name'&&t[k]!=null)ex.push(k+'='+t[k]);}
+      return '<span>'+esc2f((BT_TRAIT[t.type]||t.type)+(t.name?'·'+t.name:'')+(ex.length?'（'+ex.join(' ')+'）':''))+'</span>';}).join('')
+      :'<span class="ph">无特性</span>')+'</div>';
+  body.innerHTML=h;if(mask)mask.hidden=false;}
+
+// ---- 阶段2f：图鉴详情（蛊虫 / 材料） ----
+
+// ---- 阶段2t：图鉴详情「查看合炼路线」 ----
+function cxRefineRoute(d,kind){
+  var body=$('#cxDBody'),mask=$('#cxDetail'),tt=$('#cxDTitle');if(!body||!d)return;
+  var R=E.refineRoutesOf(d.名称),h='';
+  if(tt)tt.textContent=(d.名称||'—')+' · 合炼路线';
+  h+='<div class="cx-sec"><button class="mini" id="cxRefineBack" type="button">← 返回详情</button> · 共 '+(R.上游.length+R.下游.length)+' 条路线</div>';
+  function rows(arr,title){
+    if(!arr.length)return '';
+    var s='<div class="cx-sec">'+title+'（'+arr.length+'）</div><table><tr><th>编号</th><th>配方</th><th>输入</th><th>材料</th><th>输出</th><th>成功率</th><th>操作</th></tr>';
+    arr.forEach(function(x){
+      s+='<tr><td>'+esc2f(x.编号)+'</td><td>'+esc2f(x.配方名)+'</td><td>'+esc2f(x.输入||'—')+'</td>'+
+         '<td>'+esc2f((x.材料||[]).join('／')||'—')+'</td><td>'+esc2f(x.输出)+'</td><td>'+Math.round(x.率*100)+'%</td><td>'+
+         (x.可?'<button class="mini" data-rid="'+esc2f(x.编号)+'">发起合炼</button>':'<span style="color:var(--dim)">'+esc2f(x.因||'只登记')+'</span>')+'</td></tr>';
+    });
+    return s+'</table>';
+  }
+  h+=rows(R.上游,'作为产物（上游配方）')+rows(R.下游,'作为材料（下游配方）');
+  if(!R.上游.length&&!R.下游.length)h+='<div class="warn">这只蛊暂无合炼路线（未出现在 144 条配方中）</div>';
+  h+='<div class="note">成功率含炼蛊类冒险蛊加成；按游戏日到期自动结算，失败只损耗投入（不真删蛊）。</div>';
+  body.innerHTML=h;if(mask)mask.hidden=false;
+  var bk=$('#cxRefineBack');if(bk)bk.onclick=function(){openCxDetail(kind,d);};
+  body.querySelectorAll('[data-rid]').forEach(function(b){
+    b.onclick=function(){send({type:'refine_start',id:b.getAttribute('data-rid')});toast('已提交合炼，按游戏日到期结算');};});
+}
+
+function openCxDetail(kind,d){
+  var body=$('#cxDBody'),mask=$('#cxDetail'),tt=$('#cxDTitle');if(!body||!d)return;
+  var isGu=kind==='蛊虫',s=isGu?(E.GU_SKILLS[d.名称]||{}):{},h='';
+  if(tt)tt.textContent=(d.名称||'—')+' · '+(isGu?'蛊虫详情':'材料详情');
+  h+='<div class="cx-tags">';
+  if(isGu){
+    h+='<span class="cx-tag g">'+(d.转数原文||(d.转数?d.转数+' 转':'待考'))+'</span>';
+    if(d.流派)h+='<span class="cx-tag">'+esc2f(d.流派)+'</span>';
+    h+='<span class="cx-tag'+(d.已获得?' g':'')+'">'+(d.已获得?'已点亮':'未点亮')+'</span>';
+    if(s.收录册)h+='<span class="cx-tag">'+esc2f(s.收录册)+'</span>';
+    if(E.guRankOf(d.名称)==null)h+='<span class="cx-tag r">未接入战斗（仅机制登记）</span>';
+    else if(!E.canCastGu(d.名称,me.zhuan))h+='<span class="cx-tag r">需 '+d.转数+' 转解锁</span>';
+    if(d.机制来源 && !/待校订/.test(d.机制来源))h+='<span class="cx-tag g">机制原文已补全</span>';
+    if(d.修订状态)h+='<span class="cx-tag'+(d.修订状态.状态==='暂时不可使用'?' r':' g')+'">'+esc2f(d.修订状态.状态)+' · '+esc2f(d.修订状态.类别)+'</span>';
+  }else{
+    h+='<span class="cx-tag g">'+esc2f(d.分类)+'</span>';
+    if(d.仙材)h+='<span class="cx-tag r">仙材</span>';
+  }
+  h+='</div><div class="cx-grid">';
+  if(isGu){
+    h+='<div><span>转数</span><b>'+d.转数+' 转</b></div>'+
+       '<div><span>流派</span><b>'+esc2f(d.流派||'待校订')+'</b></div>'+
+       '<div><span>真元消耗</span><b>'+(s.真元==null?'—':s.真元)+'</b></div>'+
+       '<div><span>冷却</span><b>'+(s.冷却==null?'—':s.冷却+' 回合')+'</b></div>'+
+       '<div><span>收录册</span><b>'+esc2f(s.收录册||'—')+'</b></div>'+
+       '<div><span>可结算词条</span><b>'+((s.effects||[]).length)+' 条</b></div>'+
+       '<div><span>当前境界</span><b>'+esc2f(me.realm||'—')+'</b></div>'+
+       '<div><span>释放门槛</span><b>'+(E.guRankOf(d.名称)==null?'未接入战斗':(E.canCastGu(d.名称,me.zhuan)?'已解锁':'需 '+d.转数+' 转'))+'</b></div>';
+  }else{
+    h+='<div><span>分类</span><b>'+esc2f(d.分类)+'</b></div>'+
+       '<div><span>出现次数</span><b>'+(d.出现次数==null?'—':d.出现次数)+'</b></div>'+
+       '<div><span>求证</span><b>'+esc2f(d.求证||'—')+'</b></div>'+
+        '<div><span>仙材</span><b>'+(d.仙材?'是':'否')+'</b></div>'+
+        '<div><span>获取方式</span><b>'+esc2f(matSourceOf(d))+'</b></div>';
+  }
+  h+='</div>';
+  if(!isGu)h+='<div class="cx-sec">作用说明</div><div class="cx-text">'+esc2f(d.作用说明||'—')+'</div>'+
+    '<div class="cx-sec">获取方式</div><div class="cx-text">'+esc2f(matSourceOf(d))+'</div>';
+  else h+=cxGuSections(d,s);
+  if(isGu)h+='<div class="cx-sec"><button class="mini" id="cxRefineBtn" type="button">查看合炼路线</button></div>';
+  body.innerHTML=h;if(mask)mask.hidden=false;
+  var rb=$('#cxRefineBtn');if(rb)rb.onclick=function(){cxRefineRoute(d,kind);};}
+function renderBattleStage(){
+  var stage=$('#btStage'),fc=$('#fightCard');if(!stage)return;
+  var S=bt2fS(),f=me&&(me.spar||me.fight);
+  if(!f||!f.units||!f.units.length){
+    stage.classList.add('bt-hide');if(fc)fc.classList.remove('bt-on');S.lastHp={};S.waiting=false;return;}
+  stage.classList.remove('bt-hide');if(fc)fc.classList.add('bt-on');
+  var us=f.units,pr=f.progress||{},spar=!!me.spar;
+  var waiting=spar?(me.spar.waiting===me.spar.you):!!me.waitingAction;
+  if(waiting&&!S.waiting)S.act++;
+  S.waiting=waiting;
+  var cur=waiting?'me':null;
+  S.units=us;
+  var tr=$('#btTrack');if(tr)tr.innerHTML=btTrackHTML(us,pr,cur);
+  var rn=$('#btRound');if(rn)rn.textContent=Math.max(1,S.act);
+  var ctx={zy:me.zhenyuan,zyMax:me.zhenyuanMax,power:me.power,spar:spar,progress:pr};S.ctx=ctx;
+  var er=$('#btEnemyRow'),ar=$('#btAllyRow');
+  if(er)er.innerHTML=us.filter(function(u){return !btAlly(u);}).map(function(u){return btCardHTML(u,true,ctx,cur);}).join('');
+  if(ar)ar.innerHTML=us.filter(function(u){return btAlly(u);}).map(function(u){return btCardHTML(u,false,ctx,cur);}).join('');
+  var logs=(f.logs&&f.logs.length?f.logs:(me.logs||[]));
+  var lg=$('#btLog');if(lg){lg.innerHTML=btLogHTML(logs);lg.scrollTop=lg.scrollHeight;}
+  us.forEach(function(u){var p=S.lastHp[u.id];
+    if(p!=null){var d=Math.round((u.hp||0)-p);if(d<0)btFloat(u.id,''+d,'dmg');else if(d>0)btFloat(u.id,'+'+d,'heal');}
+    S.lastHp[u.id]=u.hp||0;});
+  if(!S.bound){S.bound=true;
+    stage.addEventListener('click',function(e){
+      var c=e.target&&e.target.closest?e.target.closest('.bt-card'):null;if(!c)return;
+      var id=c.getAttribute?c.getAttribute('data-uid'):null;
+      var u=(S.units||[]).filter(function(x){return x.id===id;})[0];if(!u)return;
+      openBtUnit(u,!btAlly(u),S.ctx||ctx);});}
+}
+
+
+
+// ===== 阶段2u：用户批注裁定（摆摊 / 杀招 / 传送 / 组队 / 隐藏悬赏） =====
+let u2StallData=[],u2TeleportMode=false,u2InviteFrom=null;
+function u2StallOpen(){send({type:'stall_list'});}
+/* 2X_ONLINE_BEGIN */
+/* ===== 阶段2x：摆摊面板（服务端权威） ===== */
+function onlineBag(){
+  const out=[],eq=(me&&me.equipped)||[],inv=(me&&me.inventory)||{};
+  Object.keys(inv).forEach(n=>{const q=+inv[n]||0;if(q>0)out.push({name:n,q:q,kind:'物品'});});
+  const cnt={};((me&&me.bag)||[]).forEach(n=>{cnt[n]=(cnt[n]||0)+1;});
+  Object.keys(cnt).forEach(n=>out.push({name:n,q:cnt[n],kind:'蛊虫'}));
+  const gs=(me&&me.guStock)||{};
+  Object.keys(gs).forEach(n=>{const q=+gs[n]||0;if(q>0)out.push({name:n,q:q,kind:'蛊虫'});});
+  return out.filter(x=>eq.indexOf(x.name)<0).map((x,i)=>{x.id='OB'+i;return x;});
+}
+function u2StallRender(d){
+  u2StallData=d.items||[];
+  if(!window.ST)return;
+  const o={
+    closable:true,
+    balance:(d.stones==null?((me&&me.stones)||0):d.stones),
+    fee:d.fee,
+    listings:(d.items||[]).map(x=>({id:x.id,name:x.name,price:x.price,stock:x.qty,
+      seller:x.sellerNick||x.seller,mine:!!(me&&x.seller===me.accountId),
+      kind:x.kind,school:x.school,turn:x.turn,desc:x.desc})),
+    slots:(d.mine||[]).map(x=>({id:x.id,name:x.name,qty:x.qty,price:x.price,
+      kind:x.kind,school:x.school,turn:x.turn,desc:x.desc})),
+    bag:onlineBag(),
+    onList:p=>send({type:'stall_add',name:p.name,qty:p.qty,price:p.price}),
+    onBuy:p=>send({type:'stall_buy',id:p.id,qty:p.qty}),
+    onUnlist:p=>send({type:'stall_cancel',id:p.id})
+  };
+  if(ST.isOpen())ST.update(o);else ST.open(o);
+}
+/* 2X_ONLINE_END */
+let u2KillTab='owned',u2KillNote='';
+function u2KillOpen(){u2KillTab='owned';send({type:'killmove_query'});u2KillRender();}
+function u2KillRender(){
+  const t=u2KillTab;
+  let h='<div class="tabs" style="margin-bottom:10px">'+
+    '<button data-killtab="owned" class="'+(t==='owned'?'on':'')+'">已有杀招</button>'+
+    '<button data-killtab="deduce" class="'+(t==='deduce'?'on':'')+'">推演杀招</button></div>';
+  if(t==='owned'){
+    h+='<div class="kv"><div>已有杀招：<b>（暂无）</b></div>'+
+       '<div>杀招数据表 / 合炼规则仍挂起；界面先按本轮批注做出来。</div></div>';
+  }else{
+    h+='<div class="kv"><div>推演杀招：<b>（暂无）</b></div>'+
+       '<div>推演算法 / 消耗 / 成功率待定；切回「已有杀招」看已收录页。</div></div>';
+  }
+  if(u2KillNote)h+='<div class="tnote" style="margin-top:8px">'+u2KillNote+'</div>';
+  h+='<div class="tnote" style="margin-top:8px">当前页签：<b>'+(t==='owned'?'已有杀招':'推演杀招')+'</b> · 默认打开为已有杀招。</div>';
+  modal('杀 招 · 空窍面板右侧',h);
+  $('#mBody').querySelectorAll('[data-killtab]').forEach(b=>b.onclick=()=>{
+    u2KillTab=b.getAttribute('data-killtab');u2KillRender();});
+}
+function u2TeamOpen(to){send({type:'team_invite',to:to});}
+function u2TeleportStart(){
+  const rad=(E&&E.teleportRadiusOf)?E.teleportRadiusOf(me.equipped||[]):0;
+  if(!rad)return toast('需先装备洞地蛊 / 星门蛊（冒险层）');
+  u2TeleportMode=true;if(typeof MM!=='undefined'){MM.markMode=false;}
+  openBigMap();toast('传送模式：在大地图点选「已探索无迷雾」且半径 '+rad+' 格内的目标');}
+function u2OnMessage(m){
+  if(m.type==='stall'){u2StallRender(m);return true;}
+  if(m.type==='killmoves'){u2KillNote=m.说明||'';
+    if($('#modal').classList.contains('on')&&$('#mTitle').textContent.indexOf('杀 招')>=0)u2KillRender();
+    return true;}
+  if(m.type==='team_invite'){u2InviteFrom=m.from;
+    modal('组 队 邀 请',m.nick+' 邀请你组队 <button class="mini" id="u2Accept">接 受</button>');
+    const b=$('#u2Accept');if(b)b.onclick=()=>{send({type:'team_accept'});closeModal();};return true;}
+  if(m.type==='nick_audit'){toast('昵称审核：'+m.state);return true;}
+  return false;}
+(function(){
+  const cv=$('#bmCanvas');if(!cv)return;
+  cv.addEventListener('click',e=>{
+    if(!u2TeleportMode||typeof MM==='undefined'||MM.moved)return;
+    const rect=cv.getBoundingClientRect?cv.getBoundingClientRect():{left:0,top:0};
+    const x=e.clientX-rect.left,y=e.clientY-rect.top;
+    const c=Math.floor((x-MM.ox)/MM.zoom),r=Math.floor((y-MM.oy)/MM.zoom);
+    if(r<0||r>=E.WORLD.rows||c<0||c>=E.WORLD.cols)return;
+    u2TeleportMode=false;send({type:'teleport',r,c});closeBigMap();});
+})();
+
+
+/* ===== 阶段2w：材料获取方式同源兜底 ===== */
+function matSourceOf(d){
+  if(!d)return '未知';
+  const v=d.获取方式||(E.MAT_SOURCES&&E.MAT_SOURCES[d.名称]);
+  return (v&&String(v).trim())?v:'未知';
+}
+</script>
+<script id="qm3aJs">
+/* ===== 阶段3a：战斗界面重排 / 蛊虫介绍 / 炼化进度条 ===== */
+(function(){
+  if(typeof document==='undefined'||typeof document.getElementById!=='function'
+     ||typeof document.createElement!=='function')return;   // 冒烟 DOM stub 安全跳过
+  var fc=document.getElementById('fightCard'), stage=document.getElementById('btStage');
+  if(!fc||!stage||document.getElementById('qm3aLeft'))return;
+  var log=stage.querySelector('.bt-log'), act=document.getElementById('actPanel');
+  var track=document.getElementById('track');
+  var left=document.createElement('div');left.id='qm3aLeft';
+  var tabs=document.createElement('div');tabs.className='qm3a-tabs';tabs.id='qm3aTabs';
+  tabs.innerHTML='<button data-q="fight" class="on">战斗</button><button data-q="rest">调息</button>'+
+    '<button data-q="bag">背包</button><button data-q="flee" class="danger">逃跑</button>';
+  left.appendChild(tabs);
+  if(act)left.appendChild(act);
+  if(track){track.style.display='none';left.appendChild(track);}
+  if(log)left.appendChild(log);
+  fc.insertBefore(left,stage);
+  var bf=document.getElementById('btnFight');
+  if(bf&&bf.parentNode&&bf.parentNode.tagName==='DIV')bf.parentNode.id='fightCardTail';
+  tabs.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button[data-q]'):null;if(!b)return;
+    var q=b.getAttribute('data-q');
+    if(q==='fight'){if(act)act.style.display='';return;}
+    if(q==='rest'){var r=document.getElementById('restBtn');if(r)r.click();else if(window.toast)toast('当前没有可行动的回合');return;}
+    if(q==='bag'){var bb=document.getElementById('btnBag');if(bb)bb.click();return;}
+    if(q==='flee'){var fl=document.getElementById('btnFightLeave');if(fl)fl.click();return;}
+  });
+  var N=window.QM_VIEW_N||15;   // App 由 建安卓工程.py 注入 11，PC 保持 15
+  document.documentElement.style.setProperty('--qm-view-n',N);
+})();
+
+/* 蛊虫介绍界面：未炼化显示「炼化」按钮 */
+function showGuIntro(name){
+  if(!window.me)return;
+  var refined=(me.refinedGu||[]).indexOf(name)>=0, isBm=me.benming===name;
+  var sk=(window.E&&E.GU_SKILLS)?E.GU_SKILLS[name]:null;
+  var rank=(window.E&&E.guRankOf)?E.guRankOf(name):1;
+  var h='<div class="kv">名称 <b>'+name+'</b>　转数 <b>'+rank+' 转</b><br>'+
+    '状态 <b>'+(isBm?'本命蛊 · ':'')+(refined?'已炼化':'未炼化')+'</b><br>'+
+    '真元 <b>'+((sk&&sk.真元)||0)+'</b>　冷却 <b>'+((sk&&sk.冷却)||0)+'</b> 回合</div>';
+  h+='<div class="note">'+(sk&&sk.描述?sk.描述:'机制陈述见「图鉴 · 蛊虫」，此处只作快速查看。')+'</div>';
+  if(!refined){
+    h+='<div class="note">未炼化的蛊<b>不能装入空窍、不能在战斗中使用</b>。炼化需 1 游戏日，期间不能进行任何操作。</div>'+
+       '<button class="btn" id="guRefineGo" style="margin-top:10px">炼 化</button>';
+  }else{
+    h+='<div class="note">已炼化：可放入空窍'+(isBm?'；<b>本命蛊不可随意替换</b>':'')+'。</div>';
+  }
+  h+='<button class="mini" id="guIntroClose" style="margin-top:8px">关闭</button>';
+  if(window.modal)modal('蛊 虫 · '+name,h);
+  var go=document.getElementById('guRefineGo');
+  if(go)go.onclick=function(){send({type:'gu_refine',name:name});if(window.closeModal)closeModal();};
+  var cl=document.getElementById('guIntroClose');
+  if(cl)cl.onclick=function(){if(window.closeModal)closeModal();};
+}
+
+/* 炼化进度条：浮在地图上层，完成自动弹走 */
+function renderRefineBar(){
+  if(typeof document==='undefined'||typeof document.getElementById!=='function')return;
+  var el=document.getElementById('refineBar'), g=window.me&&me.guRefine;
+  if(!g){if(el&&el.parentNode)el.parentNode.removeChild(el);return;}
+  if(!el){el=document.createElement('div');el.id='refineBar';document.body.appendChild(el);}
+  var from=g.fromDays||0, until=g.untilDays||(from+1), total=Math.max(0.001,until-from);
+  var now=(window.world&&world.days)||0;
+  var pct=Math.max(0,Math.min(100,(now-from)/total*100));
+  el.innerHTML='<div class="rb-t">炼 化 中 · '+g.name+'</div>'+
+    '<div class="rb-track"><i style="width:'+pct.toFixed(1)+'%"></i></div>'+
+    '<div class="rb-foot">进度 '+pct.toFixed(1)+'% · 剩余 '+Math.max(0,until-now).toFixed(1)+' 游戏天<br>'+
+    '炼化期间<b>不能进行任何操作</b>；完成自动弹走，蛊虫才可装入空窍。</div>';
+}
+</script>
+
+<script id="qm3bJs">
+/* ===== 阶段3b：聊天 / 好友请求 / 传送蛊 / 摆摊绑定 / 战斗重排 / 22×22 小地图 ===== */
+(function(){
+  'use strict';
+  if(typeof document==='undefined'||typeof document.getElementById!=='function')return;
+  var $=function(s){return document.querySelector(s);};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  var toast=function(s,warn){if(window.toast)window.toast(s,!!warn,2600);};
+  window.WORLD_CHAT=window.WORLD_CHAT||[];
+  window.FRIEND_REQS=window.FRIEND_REQS||[];
+  window.QM3B_TELE_GU=null;
+
+  /* ---- 1) 战斗左右镜像：左=战斗画面，右上=交互，右下=日志 ---- */
+  try{
+    var fc=document.getElementById('fightCard'),left=document.getElementById('qm3aLeft'),
+        stage=document.getElementById('btStage');
+    if(fc&&left&&stage&&!document.getElementById('qm3bRight')){
+      var right=document.createElement('div');right.id='qm3bRight';
+      var blog=left.querySelector('.bt-log');
+      var bot=document.createElement('div');bot.id='qm3bLog';
+      if(blog)bot.appendChild(blog);
+      right.appendChild(left);right.appendChild(bot);
+      fc.appendChild(right);
+    }
+  }catch(e){}
+
+  /* ---- 2) 摆摊等按钮：不再依赖「先打开大地图」才绑定 ---- */
+  function bindWorldButtons(){
+    var b=$('#u2Stall');if(b)b.onclick=function(){if(window.u2StallOpen)u2StallOpen();};
+    var k=$('#u2Kill');if(k)k.onclick=function(){if(window.u2KillOpen)u2KillOpen();};
+    var t=$('#bmTravel');if(t&&!t.dataset.qm3b)t.onclick=function(){
+      window.QM3B_TRAVEL=!window.QM3B_TRAVEL;
+      t.textContent='直达：'+(window.QM3B_TRAVEL?'开（点格子）':'关');
+      toast(window.QM3B_TRAVEL?'直达模式：点已探索/已标记格子':'直达模式已关');
+      t.dataset.qm3b='1';
+    };
+  }
+  bindWorldButtons();setTimeout(bindWorldButtons,300);
+
+  /* ---- 3) 聊天面板：世界 / 系统 双页 ---- */
+  window.render3bChat=function(){
+    var box=$('#chatList');if(!box)return;
+    var arr=(window.WORLD_CHAT||[]).slice(-60);
+    var me=window.me;
+    box.innerHTML=arr.map(function(x){
+      var mine=!!(me&&x.from===me.accountId);
+      var fr=!!(me&&(me.friends||[]).indexOf(x.from)>=0);
+      var cls=mine?'mine':(fr?'friend':'stranger');
+      if(mine)return '<div class="cm-row mine"><span class="cm-msg">'+esc(x.text)+
+        '</span><span class="cm-name">'+esc(x.nick)+'</span></div>';
+      return '<div class="cm-row '+cls+'"><span class="cm-name">'+esc(x.nick)+
+        '</span><span class="cm-msg">'+esc(x.text)+'</span></div>';
+    }).join('')||'<div class="cm-row sys">世界频道暂无消息，打个招呼吧</div>';
+    box.scrollTop=box.scrollHeight;
+  };
+  window.qm3bWorldChat=function(x){
+    if(!x)return;
+    window.WORLD_CHAT.push(x);
+    if(window.WORLD_CHAT.length>120)window.WORLD_CHAT.shift();
+    if(window.render3bChat)window.render3bChat();
+  };
+  var tabs=$('#chatTabs');
+  if(tabs)tabs.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button[data-ct]'):null;if(!b)return;
+    var w=b.getAttribute('data-ct')==='world';
+    tabs.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+    var cw=$('#chatWorld'),cs=$('#chatSys');
+    if(cw)cw.style.display=w?'flex':'none';
+    if(cs)cs.style.display=w?'none':'block';
+    if(w&&window.render3bChat)window.render3bChat();
+  });
+  function sendWorld(){
+    var i=$('#chatInput');if(!i)return;
+    var t=(i.value||'').trim().slice(0,120);if(!t){toast('消息不能为空',true);return;}
+    if(window.send)window.send({type:'world_chat',text:t});
+    i.value='';
+  }
+  var cg=$('#chatGo');if(cg)cg.onclick=sendWorld;
+  var ci=$('#chatInput');if(ci)ci.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();sendWorld();}});
+
+  /* ---- 4) 好友请求：对方同意后才互为好友 ---- */
+  window.qm3bFriendReq=function(x){
+    if(!x||!x.from)return;
+    window.FRIEND_REQS=window.FRIEND_REQS.filter(function(r){return r.from!==x.from;});
+    window.FRIEND_REQS.push(x);
+    toast('【'+x.from_nick+'】请求加你好友，点「好友 / 私聊」处理');
+    if(window.openFriends)window.openFriends();
+  };
+  window.qm3bFriendResult=function(x){
+    toast((x&&x.msg)||'好友请求已处理');
+    if(window.openFriends&&$('#fr2Box'))window.openFriends();
+  };
+  /* 覆盖旧 openFriends：两栏（好友/请求 + 私聊），Enter 发送 */
+  window.openFriends=function(focusId,focusNick){
+    var me=window.me||{},fs=me.friends||[],reqs=window.FRIEND_REQS||[],
+        inbox=me.chatInbox||[],recent=window.chatLog||[];
+    var cur=(typeof focusId==='string'&&focusId)?focusId:(fs[0]||'');
+    var h='<div class="fr2" id="fr2Box"><div class="fr2-l"><div class="lb" style="margin-bottom:5px">好友 '+fs.length+' 位</div>';
+    reqs.forEach(function(r){
+      h+='<div class="fr2-item fr2-req">'+esc(r.from_nick)+' 请求加好友<br>'+
+        '<button class="mini" data-fa="'+esc(r.from)+'">同意</button>'+
+        '<button class="mini" data-fr="'+esc(r.from)+'">拒绝</button></div>';
+    });
+    if(inbox.length)h+='<div class="kv" style="color:var(--gold);font-size:10px">离线留言：'+
+      inbox.map(function(x){return '【'+esc(x.from_nick)+'】'+esc(x.text);}).join('　')+'</div>';
+    if(!fs.length&&!reqs.length)h+='<div class="kv" style="font-size:10px">还没有好友 · 点其他玩家面板「加好友」发送请求</div>';
+    fs.forEach(function(f){
+      h+='<div class="fr2-item'+(f===cur?' on':'')+'" data-fp="'+esc(f)+'">'+esc(f)+
+        (f===focusId&&focusNick?'（'+esc(focusNick)+'）':'')+'</div>';
+    });
+    h+='<button class="mini" data-fread="1" style="margin-top:6px">清空离线留言</button></div>';
+    h+='<div class="fr2-r"><div class="lb" style="margin-bottom:4px">私 聊 · '+esc(cur||'—')+'</div>'+
+      '<div class="fr2-msg" id="fr2Msg">'+
+      recent.slice(-20).map(function(x){return '<div class="'+(x.mine?'fr2-me':'fr2-him')+'">'+
+        esc(x.from||'我')+'：'+esc(x.text)+'</div>';}).join('')+
+      (!recent.length?'<div class="lb">暂无消息</div>':'')+'</div>'+
+      '<div class="fr2-i"><input id="fr2Input" placeholder="说点什么…（Enter 发送）">'+
+      '<button class="mini" id="fr2Send">发送</button></div>'+
+      '<div class="note" style="font-size:9px;margin-top:5px">需互为好友；同格可私聊，空窍有传信/直达类蛊可跨距离</div>'+
+      '</div></div>';
+    if(window.modal)window.modal('好 友 / 私 聊',h);
+    var body=$('#mBody');if(!body)return;
+    function say(){
+      var inp=$('#fr2Input');if(!inp||!cur)return;
+      var t=(inp.value||'').trim().slice(0,120);if(!t)return;
+      if(window.send)window.send({type:'chat',to:cur,text:t});
+      window.chatLog=window.chatLog||[];window.chatLog.push({from:'我',text:t,mine:true});
+      inp.value='';window.openFriends(cur,focusNick);
+    }
+    var sd=$('#fr2Send');if(sd)sd.onclick=say;
+    var ii=$('#fr2Input');if(ii)ii.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){e.preventDefault();say();}});
+    body.querySelectorAll('[data-fp]').forEach(function(b){b.onclick=function(){
+      window.openFriends(b.getAttribute('data-fp'),focusNick);};});
+    body.querySelectorAll('[data-fa]').forEach(function(b){b.onclick=function(){
+      var f=b.getAttribute('data-fa');if(window.send)window.send({type:'friend_accept',from:f});
+      window.FRIEND_REQS=window.FRIEND_REQS.filter(function(r){return r.from!==f;});
+      window.openFriends();};});
+    body.querySelectorAll('[data-fr]').forEach(function(b){b.onclick=function(){
+      var f=b.getAttribute('data-fr');if(window.send)window.send({type:'friend_reject',from:f});
+      window.FRIEND_REQS=window.FRIEND_REQS.filter(function(r){return r.from!==f;});
+      window.openFriends();};});
+    var rd=$('[data-fread]');if(rd)rd.onclick=function(){
+      if(window.send)window.send({type:'chat_read'});if(window.closeModal)window.closeModal();};
+  };
+
+  /* ---- 5) 放大地图上的可用传送蛊按钮 ---- */
+  window.render3bTeleGu=function(){
+    var box=$('#bmTeleGu');if(!box)return;
+    var me=window.me,list=(me&&me.teleportGu)||[];
+    if(!list.length){box.innerHTML='';box.style.display='none';return;}
+    box.style.display='flex';
+    box.innerHTML=list.map(function(n){return '<button data-tg="'+esc(n)+'">'+esc(n)+'</button>';}).join('');
+    box.querySelectorAll('[data-tg]').forEach(function(b){b.onclick=function(){
+      window.QM3B_TELE_GU=b.getAttribute('data-tg');
+      window.QM3B_TRAVEL=true;
+      var t=$('#bmTravel');if(t)t.textContent='直达：开（'+window.QM3B_TELE_GU+'）';
+      toast('已选传送蛊【'+window.QM3B_TELE_GU+'】，点已探索/已标记格子直达');};});
+  };
+
+  /* ---- 6) 包裹 render：每次快照刷新聊天/传送蛊/小地图 ---- */
+  try{
+    var oldRender=window.render;
+    if(typeof oldRender==='function'&&!oldRender.__qm3b){
+      window.render=function(){
+        var r=oldRender.apply(this,arguments);
+        try{
+          if(window.me&&window.me.worldChat){
+            window.WORLD_CHAT=window.me.worldChat.slice(-120);
+          }
+          if(window.render3bChat)window.render3bChat();
+          if(window.render3bTeleGu)window.render3bTeleGu();
+          if(typeof drawMini==='function')drawMini();
+        }catch(e){}
+        return r;
+      };
+      window.render.__qm3b=true;
+    }
+  }catch(e){}
+})();
+
+/* ---- 7) 小地图：以玩家为中心 22×22（人物视口 11×11 的两倍） ---- */
+function drawMini(){
+  if(typeof document==='undefined'||typeof document.querySelector!=='function')return;
+  var g=(typeof mmCtx==='function')?mmCtx('#miniMap'):null;if(!g)return;
+  var cv=document.querySelector('#miniMap');if(!cv)return;
+  var S=22,W=cv.width||176,H=cv.height||176,cw=W/S,ch=H/S;
+  var rows=(typeof mmRows==='function')?mmRows():300,cols=(typeof mmCols==='function')?mmCols():400;
+  var t=(typeof tile!=='undefined'&&tile)?tile:(window.tile||{});
+  var cr=Number(t.r)||Math.floor(rows/2),cc=Number(t.c)||Math.floor(cols/2);
+  var r0=cr-Math.floor(S/2),c0=cc-Math.floor(S/2);
+  g.fillStyle='#080b0e';g.fillRect(0,0,W,H);
+  var E2=(typeof E!=='undefined'&&E)?E:(window.E||window.ENGINE||null);
+  for(var dr=0;dr<S;dr++)for(var dc=0;dc<S;dc++){
+    var r=r0+dr,c=c0+dc;
+    if(r<0||c<0||r>=rows||c>=cols)continue;
+    var ex=(typeof mmExplored==='function')?mmExplored(r,c):false;
+    var nm=(E2&&E2.tileWorld)?E2.tileWorld(r,c):'';
+    g.fillStyle=(typeof mmColor==='function')?mmColor(nm,ex):(ex?'#2a3a30':'#10151a');
+    g.fillRect(dc*cw,dr*ch,cw-0.5,ch-0.5);
+  }
+  var me=(window.me||{});
+  (me.marks||[]).forEach(function(m){
+    var dc=m.c-c0,dr=m.r-r0;if(dc<0||dr<0||dc>=S||dr>=S)return;
+    g.fillStyle=(typeof markColor==='function')?markColor(m.kind):'#e8c46a';
+    g.fillRect(dc*cw-1,dr*ch-1,3,3);
+  });
+  var px=(cc-c0+0.5)*cw,py=(cr-r0+0.5)*ch;
+  g.fillStyle='#ffe9a8';g.beginPath();g.arc(px,py,Math.max(3,cw*0.55),0,Math.PI*2);g.fill();
+  g.strokeStyle='#7a5a20';g.lineWidth=1;g.stroke();
+  g.strokeStyle='#b99a5b';g.lineWidth=1;g.strokeRect(.5,.5,W-1,H-1);
+  var lab=document.querySelector('#miniLabel');
+  if(lab)lab.textContent='小地图 · 周围 '+S+'×'+S+' 格 · 点击放大';
+}
+</script>
+
+<!-- 阶段2y/2z 安卓副本结束 -->
+</body>
+</html>
