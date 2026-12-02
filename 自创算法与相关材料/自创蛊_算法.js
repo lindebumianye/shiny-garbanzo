@@ -1,6 +1,7 @@
-/* 蛊仙传 · 自创蛊算法（双端同源，阶段3c）
+/* 蛊仙传 · 自创蛊算法（双端同源，阶段3c-3）
    由 建自创蛊赋值.py 校验与 自创蛊_算法.py 同源；勿手改。
-   浏览器：window.GuCreate；Node：module.exports。 */
+   浏览器：window.GuCreate；Node：module.exports。
+   3c-3：蛊可作炼蛊材料（回炉系数 + 不计入升转闸）；新增合炼双通道判定。 */
 (function (root, factory) {
   var api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -18,10 +19,13 @@
     foreignMaxCompound: 0.30, foreignMaxSingle: 0.50,
     foreignMatchPenalty: 0.60, foreignFailBonus: 0.45,
     failMax: 0.80, failCurve: 1.4,
-    hardDeviationMatch: 0.68, hardDeviationP: 0.92
+    hardDeviationMatch: 0.68, hardDeviationP: 0.92,
+    recycleW: 0.40, refineBonusScale: 0.60,
+    refineBonusCap: 0.20, refineBonusFloor: -0.20,
+    refineFreePenalty: 0.20, refineRateFloor: 0.05
   };
   var NEUTRAL_ELEM_D = 0.55, BLAST_S = 4.5;
-  var ALGO_VERSION = 'v1.0 + 跨转防刷v1.1 + 元素成分闸门/偏差失败率v1.2';
+  var ALGO_VERSION = 'v1.0 + 跨转防刷v1.1 + 元素成分闸门/偏差失败率v1.2 + 蛊回炉/合炼联动v1.3';
 
   function cfgOf(c) {
     var o = {}; for (var k in CFG) o[k] = CFG[k];
@@ -31,20 +35,23 @@
   function weight(m) { return m.T * (1 + m.R * 0.2); }
   function r4(x) { return Math.round(x * 10000) / 10000; }
 
-  function calcPoolVector(items, mats) {
+  function calcPoolVector(items, mats, c) {
+    c = cfgOf(c);
     var totalW = 0, E = {}, F = 0, M = 0, T = 0, R = 0, S = 0, used = [];
     (items || []).forEach(function (it) {
       var name = it['名称'] || it.name;
       var qty = parseInt(it['数量'] || it.qty || 1, 10);
       var m = mats[name];
-      if (!m || qty <= 0) return;
-      var w = weight(m) * qty;
+      if (!m || qty <= 0 || m['可作材料'] === false) return;
+      var kind = m.__kind || '材料';
+      var w = weight(m) * qty * (kind === '蛊' ? c.recycleW : 1.0);
       totalW += w;
       var e = m.E || {};
       for (var el in e) E[el] = (E[el] || 0) + Number(e[el]) * w;
       F += Number(m.F) * w; M += Number(m.M) * w; T += Number(m.T) * w;
       R += Number(m.R) * w; S += Number(m.S) * w;
-      used.push({ '名称': name, '数量': qty, T: m.T, R: m.R, w: w });
+      used.push({ '名称': name, '数量': qty, T: m.T, R: m.R, w: w,
+                  kind: kind, '计入闸': kind !== '蛊' });
     });
     if (totalW <= 0) return null;
     var En = {}; for (var k in E) En[k] = r4(E[k] / totalW);
@@ -59,27 +66,38 @@
 
   function effectiveTurn(V, c, rng) {
     c = cfgOf(c); rng = rng || { random: function () { return 0.5; } };
-    var used = V.used, totalW = V.totalW, tmax = 1;
-    used.forEach(function (x) { if (x.T > tmax) tmax = x.T; });
+    var used = V.used, totalW = V.totalW, tmax = 1, gateW = 0, hasGu = false;
+    var gateUsed = [];
+    used.forEach(function (x) {
+      if (x['计入闸'] === false) { if (x.kind === '蛊') hasGu = true; return; }
+      gateUsed.push(x); gateW += x.w;
+      if (x.T > tmax) tmax = x.T;
+    });
     function share(n) {
-      var s = 0; used.forEach(function (x) { if (x.T >= n) s += x.w; });
-      return totalW ? s / totalW : 0;
+      if (gateW <= 0) return 0;
+      var s = 0; gateUsed.forEach(function (x) { if (x.T >= n) s += x.w; });
+      return s / gateW;
     }
     var L = 1, sh = {};
-    for (var n = 1; n <= 5; n++) { sh[String(n)] = r4(share(n)); if (share(n) >= c.tauShare) L = n; }
+    for (var n = 1; n <= 5; n++) {
+      sh[String(n)] = r4(share(n));
+      if (n >= 2 && share(n) >= c.tauShare) L = n;
+    }
     var rareTriggered = false, rareP = 0;
-    if (L === 1 && tmax === 1) {
-      var hR = 0; used.forEach(function (x) { if (x.R >= 4) hR += x.w; });
-      if (V.R >= c.rareV_R && (hR / totalW) >= c.rareShare) {
+    if (L === 1 && tmax === 1 && !hasGu && gateW > 0) {
+      var hR = 0; gateUsed.forEach(function (x) { if (x.R >= 4) hR += x.w; });
+      if (V.R >= c.rareV_R && (hR / gateW) >= c.rareShare) {
         rareP = Math.min(0.5, c.rareBaseP + c.rarePPerR * (V.R - c.rareV_R));
         if (rng.random() < rareP) { L = c.rareHardCap; rareTriggered = true; }
       }
     }
     L = Math.min(L, Math.min(5, tmax + 1));
     if (rareTriggered) L = Math.min(L, c.rareHardCap);
+    var guN = 0; used.forEach(function (x) { if (x.kind === '蛊') guN++; });
     return {
       L: L, T_max: tmax, share: sh, docRoundVt: Math.floor(V.T + 0.5),
-      rareTriggered: rareTriggered, rareP: r4(rareP), V_T: V.T, V_R: V.R
+      rareTriggered: rareTriggered, rareP: r4(rareP), V_T: V.T, V_R: V.R,
+      '闸权重': r4(gateW), '蛊投料数': guN
     };
   }
 
@@ -238,7 +256,7 @@
   function createGu(items, mats, protos, c, rng, allowHidden) {
     c = cfgOf(c); rng = rng || { random: function () { return 0.5; } };
     if (allowHidden === undefined) allowHidden = true;
-    var V = calcPoolVector(items, mats);
+    var V = calcPoolVector(items, mats, c);
     if (!V) return { '结果': '失败', '原因': '材料池为空或材料名未在向量表登记' };
     var ti = effectiveTurn(V, c, rng), L = ti.L;
     var pmap = {}; protos.forEach(function (p) { pmap[p['名称']] = p; });
@@ -298,12 +316,109 @@
     return res;
   }
 
+  // ---- 3c-3：蛊回炉 / 合炼双通道 ----
+  function recipeInputs(recipe) {
+    var out = [];
+    (recipe['输入蛊虫解析'] || []).forEach(function (x) {
+      if (!x['泛称'] && x.n) out.push({ '名称': x.n, '数量': parseInt(x.q || 1, 10) });
+    });
+    (recipe['输入材料'] || []).forEach(function (m) {
+      if (m) out.push({ '名称': m, '数量': 1 });
+    });
+    return out;
+  }
+
+  function refineVectorCheck(items, targetProto, mats, guMat, c, rng) {
+    c = cfgOf(c); rng = rng || { random: function () { return 0.5; } };
+    var pool = {}, k;
+    for (k in mats) pool[k] = mats[k];
+    if (guMat) for (k in guMat) pool[k] = guMat[k];
+    var V = calcPoolVector(items, pool, c);
+    if (!V || !targetProto) {
+      return { '可自由合炼': false, '原因': '材料池为空或目标蛊未登记',
+               '材料池': V, '缺口': [!V ? '材料池为空' : '目标蛊未登记'],
+               '成功率修正': 0, '匹配度': 0, '有效匹配度': 0, '失败概率': 1 };
+    }
+    var P = targetProto, gate = elementGate(V, P, c);
+    var raw = 1 - vectorDistance(V, P) / D_MAX;
+    var eff = effectiveMatch(raw, gate, c);
+    var ti = effectiveTurn(V, c, rng), L = ti.L;
+    var fp = failureProbability(eff, gate, c), gaps = [];
+    if (!gate['通过']) {
+      gaps.push('元素成分闸门未过（缺 ' + ((gate['缺失元素'] || []).join('、') || '无') +
+                ' / 污染 ' + Number(gate['污染度'] || 0).toFixed(2) + '）');
+    }
+    if (L < Number(P.T)) {
+      gaps.push('转数层级不足：目标 ' + P.T + ' 转，当前 L=' + L +
+                '（需 T≥' + P.T + ' 的材料权重占比≥' + c.tauShare.toFixed(2) +
+                '，当前 ' + Number(ti.share[String(P.T)] || 0).toFixed(2) + '）');
+    }
+    if (eff < c.matchVariant) {
+      gaps.push('有效匹配度 ' + eff.toFixed(4) + ' < ' + c.matchVariant.toFixed(2) + '（投入与库内蛊偏差过大）');
+    }
+    var ok = !!gate['通过'] && L >= Number(P.T) && eff >= c.matchVariant;
+    var bonus = 0;
+    if (ok) bonus = Math.max(c.refineBonusFloor,
+      Math.min(c.refineBonusCap, (eff - c.matchVariant) * c.refineBonusScale));
+    return {
+      '可自由合炼': ok, '目标': P['名称'], '目标转数': Number(P.T),
+      '材料池': V, '转数闸': ti, '元素闸门': gate,
+      '匹配度': r4(raw), '有效匹配度': r4(eff),
+      '失败概率': fp.p, '失败判定依据': fp.reason,
+      '成功率修正': r4(bonus), '缺口': gaps,
+      '原因': ok ? '达标' : (gaps.join('；') || '不达标')
+    };
+  }
+
+  function refineDecision(recipe, items, mats, guMat, targetProto, c, rng) {
+    c = cfgOf(c); rng = rng || { random: function () { return 0.5; } };
+    var have = {};
+    (items || []).forEach(function (it) {
+      var n = it['名称'] || it.name;
+      if (n) have[n] = (have[n] || 0) + parseInt(it['数量'] || it.qty || 1, 10);
+    });
+    var missing = [];
+    (recipe['输入蛊虫解析'] || []).forEach(function (x) {
+      if (x['泛称']) { missing.push(String(x.n || '泛称蛊') + '（泛称，需指定）'); return; }
+      var q = parseInt(x.q || 1, 10);
+      if ((have[x.n] || 0) < q) missing.push(x.n + (q > 1 ? '×' + q : ''));
+    });
+    (recipe['输入材料'] || []).forEach(function (m) {
+      if ((have[m] || 0) < 1) missing.push(m);
+    });
+    var fixedOk = !!recipe['可合炼'] && missing.length === 0;
+    var vec = refineVectorCheck(items, targetProto, mats, guMat, c, rng);
+    var base = Number(recipe['成功率'] || 0), path, rate, reason;
+    if (fixedOk) {
+      path = '配方'; rate = Math.min(1, base);
+      reason = '固定配方输入齐备，走既有 refineCheck / refineRoll';
+    } else if (vec['可自由合炼']) {
+      path = '自由向量';
+      rate = Math.max(c.refineRateFloor,
+        Math.min(1, base + vec['成功率修正'] - c.refineFreePenalty));
+      reason = '未凑齐固定配方，但投入向量与目标蛊足够相关（成功率低于配方路径）';
+    } else {
+      path = '不可合炼'; rate = 0;
+      reason = '固定配方缺：' + (missing.join('、') || '无') + '；自由路径：' + vec['原因'];
+    }
+    return {
+      '配方编号': recipe['编号'], '配方名': recipe['配方名'],
+      '目标蛊': recipe['输出蛊虫'], '路径': path,
+      '可合炼': path !== '不可合炼', '成功率': r4(rate),
+      '配方成功率': r4(base), '成功率修正': vec['成功率修正'],
+      '自由路径惩罚': c.refineFreePenalty,
+      '固定路径缺口': missing, '自由路径': vec, '说明': reason
+    };
+  }
+
   return {
-    VERSION: '3c-2', ALGO_VERSION: ALGO_VERSION, W: W, D_MAX: D_MAX, CFG: CFG,
+    VERSION: '3c-3', ALGO_VERSION: ALGO_VERSION, W: W, D_MAX: D_MAX, CFG: CFG,
     calcPoolVector: calcPoolVector, effectiveTurn: effectiveTurn,
     vectorDistance: vectorDistance, elementGate: elementGate,
     effectiveMatch: effectiveMatch, failureProbability: failureProbability,
     matchPrototype: matchPrototype, pickVariant: pickVariant,
-    calcFinalValues: calcFinalValues, createGu: createGu
+    calcFinalValues: calcFinalValues, createGu: createGu,
+    recipeInputs: recipeInputs, refineVectorCheck: refineVectorCheck,
+    refineDecision: refineDecision
   };
 });

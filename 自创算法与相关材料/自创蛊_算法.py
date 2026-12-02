@@ -7,8 +7,8 @@
 import math
 import random
 
-VERSION = '3c-2'
-ALGO_VERSION = 'v1.0 + 跨转防刷v1.1 + 元素成分闸门/偏差失败率v1.2'
+VERSION = '3c-3'
+ALGO_VERSION = 'v1.0 + 跨转防刷v1.1 + 元素成分闸门/偏差失败率v1.2 + 蛊回炉/合炼联动v1.3'
 
 # ---- 文档 §4.1 权重（保持原值，不做改动；跨转防刷靠独立转数闸实现） ----
 W = {'E': 2.0, 'F': 2.0, 'M': 1.0, 'T': 1.5, 'R': 0.5, 'S': 1.0}
@@ -45,6 +45,17 @@ FAIL_CURVE = 1.4           # 曲线陡度：>1 表示越接近下限失败率涨
 HARD_DEVIATION_MATCH = 0.68  # 低于此有效匹配度视为「投入与库内蛊偏差极大」
 HARD_DEVIATION_P = 0.92      # 偏差极大时的保底失败率（仍留极小成可能）
 
+# ---- 3c-3：蛊作为炼蛊材料（回炉）+ 合炼双通道联动 ----
+# 用户裁定：「让蛊也参与进去，可以与合炼联动」。
+# 设计口子：蛊提供向量方向（E/F/M/S），材料提供转数层级（T）；
+# 因此蛊的权重打折、且完全不计入升转闸，避免「两只二转蛊互喂刷出三转」。
+RECYCLE_W = 0.40            # 蛊回炉系数：单份权重 = T×(1+R×0.2)×RECYCLE_W
+REFINE_BONUS_SCALE = 0.60   # 有效匹配度 → 合炼成功率修正：(eff − 0.60) × 0.60
+REFINE_BONUS_CAP = 0.20     # 修正上限
+REFINE_BONUS_FLOOR = -0.20  # 修正下限
+REFINE_FREE_PENALTY = 0.20  # 未按固定配方的额外风险：自由路径成功率 = 配方率 + 修正 − 惩罚
+REFINE_RATE_FLOOR = 0.05    # 自由路径成功率下限（配方成功率 + 修正 − 惩罚后）
+
 CFG_DEFAULT = {
     'tauShare': TAU_SHARE, 'rareV_R': RARE_T_V, 'rareShare': RARE_T_SHARE,
     'rareBaseP': RARE_T_BASE_P, 'rarePPerR': RARE_T_P_PER_R,
@@ -57,6 +68,10 @@ CFG_DEFAULT = {
     'foreignFailBonus': FOREIGN_FAIL_BONUS,
     'failMax': FAIL_MAX, 'failCurve': FAIL_CURVE,
     'hardDeviationMatch': HARD_DEVIATION_MATCH, 'hardDeviationP': HARD_DEVIATION_P,
+    'recycleW': RECYCLE_W, 'refineBonusScale': REFINE_BONUS_SCALE,
+    'refineBonusCap': REFINE_BONUS_CAP, 'refineBonusFloor': REFINE_BONUS_FLOOR,
+    'refineFreePenalty': REFINE_FREE_PENALTY,
+    'refineRateFloor': REFINE_RATE_FLOOR,
 }
 
 
@@ -65,10 +80,15 @@ def material_weight(m):
     return m['T'] * (1.0 + m['R'] * 0.2)
 
 
-def calc_pool_vector(items, mats):
+def calc_pool_vector(items, mats, cfg=None):
     """items: [{'名称':名,'数量':n}] → 材料池总向量 V（文档 §二 + 伪代码 calc_pool_vector）
     V['E'] 保留全部元素稀疏向量（文档只留主元素，这里额外保留以便判定元素偏移/变体方向）。
+
+    3c-3：`mats` 可以是「187 材料 + 蛊投料视图」的合并字典。条目若带
+    `__kind='蛊'` → 权重乘 `recycleW`、`计入升转闸=False`；`可作材料=False` 一律跳过
+    （不可使用向蛊 / 服务端标记的本命蛊）。蛊的 6 维与材料完全同构，故直接参与所有公式。
     """
+    c = dict(CFG_DEFAULT); c.update(cfg or {})
     total_w = 0.0
     E_sum, F_sum, M_sum, T_sum, R_sum, S_sum = {}, 0.0, 0.0, 0.0, 0.0, 0.0
     used = []
@@ -76,10 +96,11 @@ def calc_pool_vector(items, mats):
         name = it.get('名称') or it.get('name')
         qty = int(it.get('数量') or it.get('qty') or 1)
         m = mats.get(name)
-        if not m or qty <= 0:
+        if not m or qty <= 0 or m.get('可作材料') is False:
             continue
-        # 数量按「每份」计入：w 是单份权重，qty 份即 qty 个相同材料
-        w = material_weight(m) * qty
+        kind = m.get('__kind') or '材料'
+        # 数量按「每份」计入：w 是单份权重，qty 份即 qty 个相同投料物
+        w = material_weight(m) * qty * (c['recycleW'] if kind == '蛊' else 1.0)
         total_w += w
         for el, val in (m.get('E') or {}).items():
             E_sum[el] = E_sum.get(el, 0.0) + float(val) * w
@@ -88,7 +109,8 @@ def calc_pool_vector(items, mats):
         T_sum += float(m['T']) * w
         R_sum += float(m['R']) * w
         S_sum += float(m['S']) * w
-        used.append({'名称': name, '数量': qty, 'T': m['T'], 'R': m['R'], 'w': w})
+        used.append({'名称': name, '数量': qty, 'T': m['T'], 'R': m['R'],
+                     'w': w, 'kind': kind, '计入闸': kind != '蛊'})
     if total_w <= 0:
         return None
     E = {k: round(v / total_w, 4) for k, v in E_sum.items()}
@@ -110,21 +132,28 @@ def effective_turn(V, cfg=None, rng=None):
     c = dict(CFG_DEFAULT); c.update(cfg or {})
     rng = rng or random.Random(0)
     used, total_w = V['used'], V['totalW']
-    tmax = max(x['T'] for x in used)
+    # 3c-3：蛊提供向量方向、材料提供转数层级。蛊完全不参与升转闸（不抬 tmax、不摊薄 share）。
+    gate_used = [x for x in used if x.get('计入闸', True)]
+    gate_w = sum(x['w'] for x in gate_used)
+    tmax = max((x['T'] for x in gate_used), default=1)
 
     def share(n):
-        return sum(x['w'] for x in used if x['T'] >= n) / total_w
+        if gate_w <= 0:
+            return 0.0
+        return sum(x['w'] for x in gate_used if x['T'] >= n) / gate_w
 
-    # 基础 L：满足占比闸的最高转数（share(1)=1 恒成立，故 L>=1）
+    # 基础 L：满足占比闸的最高转数（L>=1 恒成立；share(1) 在纯材料池恒为 1）
     L = 1
-    for n in range(1, 6):
+    for n in range(2, 6):
         if share(n) >= c['tauShare']:
             L = n
     rare_triggered = False
     rare_p = 0.0
-    # 例外：完全无 T>=2 材料时，高稀有一转材料允许「有可能」升一次到二转
-    if L == 1 and tmax == 1:
-        highR_share = sum(x['w'] for x in used if x['R'] >= 4) / total_w
+    # 例外：纯材料池、完全无 T>=2 材料时，高稀有一转材料允许「有可能」升一次到二转。
+    # 蛊回炉不触发此例外，避免用蛊的 R 刷稀有升转。
+    has_gu = any(x.get('kind') == '蛊' for x in used)
+    if L == 1 and tmax == 1 and not has_gu and gate_w > 0:
+        highR_share = sum(x['w'] for x in gate_used if x['R'] >= 4) / gate_w
         if V['R'] >= c['rareV_R'] and highR_share >= c['rareShare']:
             rare_p = min(0.5, c['rareBaseP'] + c['rarePPerR'] * (V['R'] - c['rareV_R']))
             if rng.random() < rare_p:
@@ -139,6 +168,7 @@ def effective_turn(V, cfg=None, rng=None):
         'docRoundVt': int(math.floor(V['T'] + 0.5)),  # 文档原式结果，用于对比展示
         'rareTriggered': rare_triggered, 'rareP': round(rare_p, 4),
         'V_T': V['T'], 'V_R': V['R'],
+        '闸权重': round(gate_w, 4), '蛊投料数': sum(1 for x in used if x.get('kind') == '蛊'),
     }
 
 
@@ -352,7 +382,7 @@ def create_gu(items, mats, protos, cfg=None, rng=None, allow_hidden=True):
     """主流程（文档 §九 create_gu 的完整实现 + 跨转防刷 + §7 失败/隐藏原型）"""
     c = dict(CFG_DEFAULT); c.update(cfg or {})
     rng = rng or random.Random(0)
-    V = calc_pool_vector(items, mats)
+    V = calc_pool_vector(items, mats, c)
     if V is None:
         return {'结果': '失败', '原因': '材料池为空或材料名未在向量表登记'}
     ti = effective_turn(V, c, rng)
@@ -432,6 +462,119 @@ def create_gu(items, mats, protos, cfg=None, rng=None, allow_hidden=True):
                 '产物类别': P.get('产物类别'), '变体类型': typ,
                 '变体判定': vinfo, '计算': fv})
     return res
+
+
+# ============================================================
+# 3c-3 · 蛊回炉 / 合炼双通道联动
+# ============================================================
+
+def recipe_inputs(recipe):
+    """把合炼配方的固定输入转成投料清单，供 UI 预填 / 推演算法使用。
+    泛称输入（「四转人道蛊」之类）不产出具体条目，由调用方指定。"""
+    out = []
+    for x in (recipe.get('输入蛊虫解析') or []):
+        if not x.get('泛称') and x.get('n'):
+            out.append({'名称': x['n'], '数量': int(x.get('q') or 1)})
+    for m in (recipe.get('输入材料') or []):
+        if m:
+            out.append({'名称': m, '数量': 1})
+    return out
+
+
+def refine_vector_check(items, target_proto, mats, gu_mat=None, cfg=None, rng=None):
+    """自由向量路径：固定配方之外，判断「投入的蛊 + 材料」是否足够相关到可炼出目标蛊。
+
+    三道闸沿用自创算法：元素成分闸门 → 跨转闸（L≥目标转数）→ 偏差失败率。
+    蛊的值参与投料（6 维同构），但不计入升转闸 —— 必须「加够相关值的材料」才能跨转。
+    """
+    c = dict(CFG_DEFAULT); c.update(cfg or {})
+    rng = rng or random.Random(0)
+    pool = dict(mats)
+    pool.update(gu_mat or {})
+    V = calc_pool_vector(items, pool, c)
+    if V is None or not target_proto:
+        return {'可自由合炼': False, '原因': '材料池为空或目标蛊未登记',
+                '材料池': V, '缺口': ['材料池为空' if V is None else '目标蛊未登记'],
+                '成功率修正': 0.0, '匹配度': 0.0, '有效匹配度': 0.0, '失败概率': 1.0}
+    P = target_proto
+    gate = element_gate(V, P, c)
+    raw = 1.0 - vector_distance(V, P) / D_MAX
+    eff = effective_match(raw, gate, c)
+    ti = effective_turn(V, c, rng)
+    L = ti['L']
+    p_fail, fail_reason = failure_probability(eff, gate, c)
+    gaps = []
+    if not gate['通过']:
+        gaps.append('元素成分闸门未过（缺 %s / 污染 %.2f）' %
+                    ('、'.join(gate.get('缺失元素') or []) or '无', float(gate.get('污染度') or 0)))
+    if L < int(P['T']):
+        gaps.append('转数层级不足：目标 %d 转，当前 L=%d（需 T≥%d 的材料权重占比≥%.2f，当前 %.2f）' %
+                    (int(P['T']), L, int(P['T']), c['tauShare'],
+                     float(ti['share'].get(str(int(P['T'])), 0.0))))
+    if eff < c['matchVariant']:
+        gaps.append('有效匹配度 %.4f < %.2f（投入与库内蛊偏差过大）' % (eff, c['matchVariant']))
+    ok = bool(gate['通过']) and L >= int(P['T']) and eff >= c['matchVariant']
+    bonus = 0.0
+    if ok:
+        bonus = max(c['refineBonusFloor'],
+                    min(c['refineBonusCap'], (eff - c['matchVariant']) * c['refineBonusScale']))
+    return {
+        '可自由合炼': ok, '目标': P['名称'], '目标转数': int(P['T']),
+        '材料池': V, '转数闸': ti, '元素闸门': gate,
+        '匹配度': round(raw, 4), '有效匹配度': round(eff, 4),
+        '失败概率': p_fail, '失败判定依据': fail_reason,
+        '成功率修正': round(bonus, 4), '缺口': gaps,
+        '原因': '达标' if ok else ('；'.join(gaps) or '不达标'),
+    }
+
+
+def refine_decision(recipe, items, mats, gu_mat, target_proto, cfg=None, rng=None):
+    """合炼双通道总入口：① 固定配方路径（按输入蛊 + 材料名称数量核对，优先）；
+    ② 自由向量路径（没凑齐配方，但加够相关值的材料/蛊也能合炼）。
+
+    固定路径沿用既有引擎的字符串核对口径，不受向量表覆盖限制；
+    自由路径才需要投料物在向量表 / 蛊投料视图中登记。
+    """
+    c = dict(CFG_DEFAULT); c.update(cfg or {})
+    rng = rng or random.Random(0)
+    have = {}
+    for it in items:
+        n = it.get('名称') or it.get('name')
+        if n:
+            have[n] = have.get(n, 0) + int(it.get('数量') or it.get('qty') or 1)
+    missing = []
+    for x in (recipe.get('输入蛊虫解析') or []):
+        if x.get('泛称'):
+            missing.append(str(x.get('n') or '泛称蛊') + '（泛称，需指定）')
+            continue
+        n, q = x.get('n'), int(x.get('q') or 1)
+        if have.get(n, 0) < q:
+            missing.append(n + ('×%d' % q if q > 1 else ''))
+    for m in (recipe.get('输入材料') or []):
+        if have.get(m, 0) < 1:
+            missing.append(m)
+    fixed_ok = bool(recipe.get('可合炼')) and not missing
+    vec = refine_vector_check(items, target_proto, mats, gu_mat, c, rng)
+    base_rate = float(recipe.get('成功率') or 0)
+    if fixed_ok:
+        path, rate = '配方', min(1.0, base_rate)
+        reason = '固定配方输入齐备，走既有 refineCheck / refineRoll'
+    elif vec['可自由合炼']:
+        path = '自由向量'
+        rate = max(c['refineRateFloor'],
+                   min(1.0, base_rate + vec['成功率修正'] - c['refineFreePenalty']))
+        reason = '未凑齐固定配方，但投入向量与目标蛊足够相关（成功率低于配方路径）'
+    else:
+        path, rate = '不可合炼', 0.0
+        reason = '固定配方缺：%s；自由路径：%s' % ('、'.join(missing) or '无', vec['原因'])
+    return {
+        '配方编号': recipe.get('编号'), '配方名': recipe.get('配方名'),
+        '目标蛊': recipe.get('输出蛊虫'), '路径': path,
+        '可合炼': path != '不可合炼', '成功率': round(rate, 4),
+        '配方成功率': round(base_rate, 4), '成功率修正': vec['成功率修正'],
+        '自由路径惩罚': c['refineFreePenalty'],
+        '固定路径缺口': missing, '自由路径': vec, '说明': reason,
+    }
 
 
 if __name__ == '__main__':
