@@ -1,0 +1,248 @@
+《蛊真人》AI 生图提示词 v2 · 一转 · 第 01 组（共 5 组）｜册内序号 001–010
+首只 三星在天蛊 ｜ 末只 光栅蛊 ｜ 本组 10 只
+交付状态：10 张 1:1 原图，已清除右下角角标（局部像素修复，主体/笔触/配色零改动）；本包即干净版。
+体系说明：按「重新开始」指令，严格逐字套用新文档 一转_第01组.txt（v2）；上一版自拼提示词产物已归档、作废。
+seed：固定 7（按文档「固定 checkpoint / 风格锚 / seed」建议，全组一致，便于跨批复现）。
+
+================================================================================
+【全局正向常量 A】逐字固定（{name} 为唯一代入位）
+================================================================================
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated {name}, centered icon composition,
+
+plain dark background, strong contrast, minimal fine details, readable as small icon
+
+================================================================================
+【全局负面常量 B】逐字固定
+================================================================================
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+================================================================================
+【三套模板固定句】按形态类别选用，逐字固定
+================================================================================
+模板1 虫形        ：organic texture, chitin or membrane, natural asymmetry,
+模板2 器形矿物形  ：crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+模板3 抽象自然形  ：non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+
+眼部 L1 原文      ：eye glow: faint rim light in the iris, subtle eye highlight,
+无眼条目：整行省略 eye glow，不写任何眼部词。
+
+================================================================================
+【本组执行适配记录】（不改变量、不跨条拼接、不直译中文参考）
+================================================================================
+1) 出图接口无独立负面词通道：B 以 "Exclude: " + 原文逐字附于每条正向提示词末尾，未增删一词。
+   文档要求每条附完整 [负面提示词]，本文件下方逐条同时列出正向与负面原文。
+2) 中文外观描述、活性标记、依据摘要、形态类别、等级均为参考，未并入英文提示词；
+   仅保留文档自带的 isolated {蛊名}。
+3) 模板分化：模板1×1（010）、模板2×5（001–004、008）、模板3×4（005、006、007、009）。
+   与上一版「10 条全用抽象自然形」不同，本版按文档清单逐条套用各自模板固定句。
+4) 眼部：010 为 L1，写入 eye glow: faint rim light in the iris, subtle eye highlight,；
+   其余 9 条 eye_glow=none，整行省略。B 中 full glowing eyes / blinding eye glow 同步压制，
+   已单独出「00c_010眼部过曝抽检.png」按文档要求抽检。
+5) 画幅 1:1；原图下载后按文档做 300px 缩略验收（00b_300px缩略验收.png），另附 64px 更严参考。
+6) 未挂参考图，纯文生图；未使用 img2img 差分（文档为建议项，本组为首组基准，后续组可挂母版做差分）。
+7) 负面词虽含 watermark / logo / text，出图侧仍叠右下角角标，故落盘后统一清理，交付即无水印。
+
+================================================================================
+【变量表快照】本组真正变化的字段（照源文档，未改写）
+================================================================================
+格式：序号 蛊名｜流派｜形态/模板/等级｜shape / silhouette / 三档颜色 / material / surface / light_effect / 眼部
+
+001 三星在天蛊｜星道｜器形矿物形·模板2·low｜star-like core / pointed radial outline / dark indigo + midnight indigo + star silver / carved stone or metal / matte engraved / cold starlight speckles, faint blue rim / 无眼
+002 二星辉映蛊｜星道｜器形矿物形·模板2·low｜floating light orb / soft round halo outline / dark indigo + midnight indigo + star silver / carved stone or metal / matte engraved / cold starlight speckles, faint blue rim / 无眼
+003 星镖蛊｜星道｜器形矿物形·模板2·low｜hooked dart / dart-like angular outline / dark indigo + midnight indigo + star silver / tarnished metal / matte scratched / cold starlight speckles, faint blue rim / 无眼
+004 流星蛊｜星道｜器形矿物形·模板2·low｜liquid ribbon / flowing curved outline / dark indigo + midnight indigo + star silver / carved stone or metal / matte engraved / cold starlight speckles, faint blue rim / 无眼
+005 伤风蛊｜风道｜抽象自然形·模板3·low｜vortex coil / spiral outline / deep teal + pale celadon green + mist white / translucent air / misty swirl / soft wind-swirl rim light / 无眼
+006 旋风蛊｜风道｜抽象自然形·模板3·low｜vortex coil / spiral outline / deep teal + pale celadon green + mist white / translucent air / misty swirl / soft wind-swirl rim light / 无眼
+007 清风轮蛊｜风道｜抽象自然形·模板3·low｜vortex coil / spiral outline / deep teal + pale celadon green + mist white / translucent air / misty swirl / soft wind-swirl rim light / 无眼
+008 碧风轮蛊｜风道｜器形矿物形·模板2·medium｜paired arm rings / twin circular outline / deep teal + pale celadon green + mist white / polished jade / glossy smooth / soft wind-swirl rim light / 无眼
+009 风花蛊｜风道｜抽象自然形·模板3·low｜vortex coil / spiral outline / deep teal + pale celadon green + mist white / translucent air / misty swirl / soft wind-swirl rim light / 无眼
+010 光栅蛊｜光道｜虫形·模板1·low｜floating light orb / soft round halo outline / dark indigo + pale gold + white-gold / chitin shell / glossy carapace / soft radiant halo, clean edge light / L1
+
+================================================================================
+【较上一版的改进：结构性重复已部分消解】
+================================================================================
+003 星镖蛊 由 star-like core 改为 hooked dart / dart-like angular outline（与 001 分开）；
+008 碧风轮蛊 由 vortex coil 改为 paired arm rings / twin circular outline + polished jade（medium 真实外形）；
+001–004 材质统一为 carved stone or metal / matte engraved，004 不再是 translucent water；
+010 由抽象光球改为 虫形模板1 + chitin shell + L1 眼。
+→ 上一版「10 条只有 4 套配方」已明显改善，本版实际约 8 套可辨形态。
+
+【仍存在的同配方】（源文档变量逐字一致，本组未擅自改写）
+005 伤风蛊 / 006 旋风蛊 / 007 清风轮蛊 / 009 风花蛊 —— 四条全部变量逐字一致（仅蛊名不同）。
+固定 seed 后，差异只能来自 isolated {蛊名} 的 token 变化；预计高度相似。
+若要求这四只彼此可辨，需在描述文件里补差异变量（silhouette / accent / 光效方向 / 轮辐数等）。
+另：002 与 010 同为 floating light orb / soft round halo outline，但模板、材质、颜色、眼部均不同，
+     属「同形不同质」，可辨性高于上述四条。
+
+================================================================================
+【逐条完整提示词】（正向逐字 + 负面 B 逐字）
+================================================================================
+◆ 001 三星在天蛊｜一转｜星道｜器形矿物形｜low｜模板2｜文件 001_星道_三星在天蛊.png｜出图 http://yb.woa.com/If4RLMjO9pC
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 三星在天蛊, centered icon composition,
+shape: star-like core, silhouette: pointed radial outline,
+main color: dark indigo, secondary color: midnight indigo, accent color: star silver,
+material: carved stone or metal, surface: matte engraved,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: cold starlight speckles, faint blue rim,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 002 二星辉映蛊｜一转｜星道｜器形矿物形｜low｜模板2｜文件 002_星道_二星辉映蛊.png｜出图 http://yb.woa.com/9yB5AO7bY2d
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 二星辉映蛊, centered icon composition,
+shape: floating light orb, silhouette: soft round halo outline,
+main color: dark indigo, secondary color: midnight indigo, accent color: star silver,
+material: carved stone or metal, surface: matte engraved,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: cold starlight speckles, faint blue rim,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 003 星镖蛊｜一转｜星道｜器形矿物形｜low｜模板2｜文件 003_星道_星镖蛊.png｜出图 http://yb.woa.com/AHAhOF75xxx
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 星镖蛊, centered icon composition,
+shape: hooked dart, silhouette: dart-like angular outline,
+main color: dark indigo, secondary color: midnight indigo, accent color: star silver,
+material: tarnished metal, surface: matte scratched,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: cold starlight speckles, faint blue rim,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 004 流星蛊｜一转｜星道｜器形矿物形｜low｜模板2｜文件 004_星道_流星蛊.png｜出图 http://yb.woa.com/Hx287dJuMjT
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 流星蛊, centered icon composition,
+shape: liquid ribbon, silhouette: flowing curved outline,
+main color: dark indigo, secondary color: midnight indigo, accent color: star silver,
+material: carved stone or metal, surface: matte engraved,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: cold starlight speckles, faint blue rim,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 005 伤风蛊｜一转｜风道｜抽象自然形｜low｜模板3｜文件 005_风道_伤风蛊.png｜出图 http://yb.woa.com/3aaK3IJNzDx
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 伤风蛊, centered icon composition,
+shape: vortex coil, silhouette: spiral outline,
+main color: deep teal, secondary color: pale celadon green, accent color: mist white,
+material: translucent air, surface: misty swirl,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: soft wind-swirl rim light,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 006 旋风蛊｜一转｜风道｜抽象自然形｜low｜模板3｜文件 006_风道_旋风蛊.png｜出图 http://yb.woa.com/KWt9PSU3aJX
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 旋风蛊, centered icon composition,
+shape: vortex coil, silhouette: spiral outline,
+main color: deep teal, secondary color: pale celadon green, accent color: mist white,
+material: translucent air, surface: misty swirl,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: soft wind-swirl rim light,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 007 清风轮蛊｜一转｜风道｜抽象自然形｜low｜模板3｜文件 007_风道_清风轮蛊.png｜出图 http://yb.woa.com/I80WaqwbdEA
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 清风轮蛊, centered icon composition,
+shape: vortex coil, silhouette: spiral outline,
+main color: deep teal, secondary color: pale celadon green, accent color: mist white,
+material: translucent air, surface: misty swirl,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: soft wind-swirl rim light,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 008 碧风轮蛊｜一转｜风道｜器形矿物形｜medium｜模板2｜文件 008_风道_碧风轮蛊.png｜出图 http://yb.woa.com/IBToChk68JQ
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 碧风轮蛊, centered icon composition,
+shape: paired arm rings, silhouette: twin circular outline,
+main color: deep teal, secondary color: pale celadon green, accent color: mist white,
+material: polished jade, surface: glossy smooth,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: soft wind-swirl rim light,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 009 风花蛊｜一转｜风道｜抽象自然形｜low｜模板3｜文件 009_风道_风花蛊.png｜出图 http://yb.woa.com/2oVYJv1U5j3
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 风花蛊, centered icon composition,
+shape: vortex coil, silhouette: spiral outline,
+main color: deep teal, secondary color: pale celadon green, accent color: mist white,
+material: translucent air, surface: misty swirl,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: soft wind-swirl rim light,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 010 光栅蛊｜一转｜光道｜虫形｜low｜模板1｜文件 010_光道_光栅蛊.png｜出图 http://yb.woa.com/7dMqxZbOimI
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 光栅蛊, centered icon composition,
+shape: floating light orb, silhouette: soft round halo outline,
+main color: dark indigo, secondary color: pale gold, accent color: white-gold,
+material: chitin shell, surface: glossy carapace,
+organic texture, chitin or membrane, natural asymmetry,
+light effect: soft radiant halo, clean edge light,
+eye glow: faint rim light in the iris, subtle eye highlight,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+================================================================================
+【下一组接续】第 02–05 组沿用本文件顶部常量 A / B 与三套模板固定句，只替换变量表；
+seed 继续固定 7 以便跨批复现；交付前统一执行右下角去水印；
+每组合并时按文档抽检：剪影 / 眼部是否过曝 / 缩到 300px 是否认得出。
+共 5 组 → 48 只，册内序号 001–048（第 05 组仅 8 只）。
+【更正】上一版此处误写为 50 只 / 001–050；按第 05 组抬头「本组 8 只｜册内序号 041–048」，
+        全套实际为 48 只，已按 48 只计。此前四册旧体系亦为 48 只，两套口径巧合一致。
+================================================================================
+【本组验收观察】（生成后抽检，非提示词字段，供第 02–05 组参考）
+================================================================================
+1) 300px 缩略验收：通过。10 张剪影均一眼可辨，003 钩镖 / 008 双环玉 / 010 虫形带眼
+   三处模板分化在 300px 下成立；64px 阵列附于包内，十张轮廓仍可读。
+
+2) 眼部过曝抽检（文档要求项）：本组仅 010 光栅蛊有眼（L1）。
+   中心区放大见「00c_010眼部过曝抽检.png」：两粒眼点偏亮近白，但仍是独立两点、
+   未连成光斑、未出现 full glowing eyes / blinding eye glow；64px 还原后仍是两点。
+   结论：L1 原文 + B 负面词共同压制生效，判定未过曝，可随组交付。
+   后续组若有 L2 / 更高等级眼部，需同样单张抽检。
+
+3) 背景分化（仍需留意，较上一版更明显）：
+   001 / 002 / 010 为纯暗底 + 发光主体；003–009 共 7 张为浅灰或灰褐方底 + 深色主体。
+   明度关系几乎相反，拼成同套图标时底色不统一。
+   根因：模板2 的 faint internal luminescence 与模板3 的 contained glow，
+   叠加各条 light effect 后，模型把「内敛的光」解成整底提亮；
+   常量 A 尾部 plain dark background 未能压住。属模板结构冲突，不改 A 无法根治。
+   可选解法（均未擅自执行，待确认）：
+     a) 挂 001 或 010 作风格锚 / img2img 差分，把纯暗底锁进后续组；
+     b) 在描述文件里为浅底条目补一条纯暗底硬约束（会改动常量 A，需你授权）；
+     c) 后期统一压暗背景（不改主体），本轮未做，因会偏离「逐字套用」指令。
+
+4) 同配方残留：005 / 006 / 007 / 009 四条变量逐字一致，固定 seed 下仅靠蛊名 token
+   产生有限差异——005 尾迹拖长、006 圆涡、007 更收紧、009 较松散，可辨但不显著。
+   若要这四只真正分开，需在描述文件补差异变量。本组按「未改写」执行。
+
+5) 去水印：10 张全部清理，修复像素 3006–3054，主体轮廓未进入右下角留白区。
+   挑右下角最亮的 009 风花蛊（浅灰褐底）做前后对比，见「00d_去水印前后对比.png」，
+   亮底上补后无痕。负面词含 watermark / logo / text 仍无法阻止出图侧叠角标，
+   故「落盘即清」继续作为每组合并前的固定工序。

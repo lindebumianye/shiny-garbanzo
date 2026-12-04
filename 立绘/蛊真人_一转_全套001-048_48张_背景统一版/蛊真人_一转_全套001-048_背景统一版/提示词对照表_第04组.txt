@@ -1,0 +1,370 @@
+《蛊真人》AI 生图提示词 v2 · 一转 · 第 04 组（共 5 组）｜册内序号 031–040
+首只 臭屁肥虫 ｜ 末只 骨枪蛊 ｜ 本组 10 只
+分步进度：第 3 步 / 共 4 步（第02组→第03组→第04组→第05组）
+交付状态：10 张 1:1 原图，已清除右下角角标（局部像素修复，主体/笔触/配色零改动）；本包即干净版。
+源文件：/data/inputs/一转_第04组.txt —— 程序逐字解析源文档，零手工转抄。
+seed：固定 7，与第 01/02 组一致（便于跨组复现）；未挂参考图，纯文生图，常量 A 未改动。
+全套实际 48 只（001–048），第 05 组仅 8 只。
+
+================================================================================
+【全局正向常量 A】逐字固定（{name} 为唯一代入位）
+================================================================================
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated {name}, centered icon composition,
+
+plain dark background, strong contrast, minimal fine details, readable as small icon
+
+================================================================================
+【全局负面常量 B】逐字固定
+================================================================================
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+================================================================================
+【三套模板固定句】按形态类别选用，逐字固定
+================================================================================
+模板1 虫形        ：organic texture, chitin or membrane, natural asymmetry,
+模板2 器形矿物形  ：crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+模板3 抽象自然形  ：non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+
+眼部 L1 原文      ：eye glow: faint rim light in the iris, subtle eye highlight,
+无眼条目：整行省略 eye glow，不写任何眼部词。
+
+================================================================================
+【本组执行适配记录】
+================================================================================
+1) 提示词直接由源文档 [正向提示词] / [负面提示词] 两段逐字读出并校验：
+   每条均以常量 A 开头、以 A 尾句收束，含所属模板固定句，负面段与 B 完全一致。
+2) 出图接口无独立负面词通道：B 以 "Exclude: " + 原文逐字附于每条正向提示词末尾，未增删一词。
+3) 中文外观描述、活性标记、依据摘要、形态类别、等级均为参考，未并入英文提示词；
+   仅保留文档自带的 isolated {蛊名}。
+4) 模板分布：模板1×4、模板2×4、模板3×2。
+5) 眼部：4 条 L1（031、036、038、039）写入眼部原文；其余 6 条整行省略。
+   B 中 full glowing eyes / blinding eye glow 同步压制，已出「00c_L1眼部过曝抽检.png」逐只抽检。
+6) 画幅 1:1；先落 1024px 级原图，再按文档做 300px 缩略验收，另附 64px 更严参考。
+7) 负面词虽含 watermark / logo / text，出图侧仍叠右下角角标，故「落盘即清」为固定工序。
+
+================================================================================
+【变量表快照】本组真正变化的字段（照源文档，未改写）
+================================================================================
+序号 蛊名｜流派｜形态·模板·等级｜shape / silhouette / 三档颜色 / material / surface / light_effect / 眼部
+
+031 臭屁肥虫｜毒道｜虫形·模板1·low｜segmented coiled insect / compact multi-legged outline / deep teal, secondary color: dark violet-black, accent color: venom green / chitin shell / glossy carapace / venom-green inner glow along segments / L1
+032 臭屁蛊｜毒道｜抽象自然形·模板3·low｜drifting contained mist cluster / irregular soft outline / deep teal, secondary color: dark violet-black, accent color: venom green / semi-translucent light and vapor / soft diffuse / venom-green inner glow along segments / 无眼
+033 三步芳草蛊｜木道｜器形矿物形·模板2·low｜three-leaf sprig / leafy sprig outline / deep teal, secondary color: moss green, accent color: leaf jade / plant fiber / matte leafy / faint verdant bioluminescence / 无眼
+034 伞莲蛊｜木道｜器形矿物形·模板2·medium｜umbellate bloom / domed petal outline / deep teal, secondary color: moss green, accent color: leaf jade / waxy petal / matte waxy / faint verdant bioluminescence / 无眼
+035 草人蛊｜木道｜器形矿物形·模板2·low｜three-leaf sprig / leafy sprig outline / deep teal, secondary color: moss green, accent color: leaf jade / plant fiber / matte leafy / faint verdant bioluminescence / 无眼
+036 草傀蛊｜奴道｜虫形·模板1·original_completion｜straw effigy / compact humanoid outline / charcoal gray, secondary color: ash gray, accent color: dark gold / dried reed / matte woven fiber / faint collar-rune glow / L1
+037 衍化蛊｜律道｜抽象自然形·模板3·low｜drifting contained mist cluster / irregular soft outline / ink black, secondary color: ash gray, accent color: seal vermilion / semi-translucent light and vapor / soft diffuse / faint rule-line glow along edges / 无眼
+038 酒虫｜食道｜虫形·模板1·medium｜plump silkworm larva / rounded worm outline / brown-black, secondary color: warm honey amber, accent color: cream / soft pearl-white membrane / glossy smooth / faint warm digestive glow / L1
+039 阵心蛊｜阵道｜虫形·模板1·low｜rounded organ lump / lobed rounded outline / charcoal gray, secondary color: dark slate, accent color: compass gold / chitin shell / glossy carapace / faint array-line glow in concentric rings / L1
+040 骨枪蛊｜骨道｜器形矿物形·模板2·low｜spearhead / jagged angular outline / charcoal gray, secondary color: matte bone white, accent color: ash gray / cold metal / honed smooth / chalky pale rim light / 无眼
+
+================================================================================
+【本组结构性问题（源文档推导所致，按逐字套用执行，未擅自改写）】
+================================================================================
+A) 【本组最突出】033 三步芳草蛊 与 035 草人蛊 变量逐字一致：
+   three-leaf sprig / leafy sprig outline / 同三档颜色 / plant fiber / matte leafy /
+   faint verdant bioluminescence / 同为模板2、同为无眼。固定 seed 7 下仅靠 isolated {蛊名}
+   的 token 区分，预计两张高度相似——与第03组 024/026 完全同类。
+   更关键：035「草人蛊」按蛊名字面意象本应是人形草偶，却拿到与 033 一样的三叶草枝 shape，
+   字面意象推导落空。若要修，需改描述文件为 035 单独给 humanoid / bound reed 类 shape，
+   本组按「未改写、未跨条拼接」逐字执行。
+B) 032 臭屁蛊 与 037 衍化蛊 同为 drifting contained mist cluster / irregular soft outline /
+   semi-translucent light and vapor / soft diffuse（模板3），仅三档颜色与光效不同：
+   毒绿内光 vs 朱红规则线光。属「同形不同色」，比 A 项可辨性高。
+C) 036 草傀蛊：形态类别判为「虫形」→ 套模板1 + 固定句 organic texture, chitin or membrane,
+   natural asymmetry；但 shape/material 是 straw effigy / compact humanoid outline /
+   dried reed / matte woven fiber。「草扎人偶」与「几丁质膜」语义拉扯，
+   同第02组 016/017/020、第03组 030 那一类「形态类别→模板」与「字面意象→shape」
+   两条推导链未对齐问题。视觉仍成立，未擅自改写。
+D) 038 酒虫 字段内部明暗冲突：main color 是 brown-black，material 却是
+   soft pearl-white membrane / glossy smooth。深色主体词与亮白膜质并存，
+   出图结果需看实际偏向；本组按逐字执行。
+E) 木道三只（033/034/035）三档颜色与光效完全一致，是本组最大同色簇；
+   034 伞莲蛊 靠 umbellate bloom / domed petal outline 与 033/035 拉开，但 033/035 彼此撞车。
+F) 模板分布：模板1×4（031/036/038/039）、模板2×4（033/034/035/040）、模板3×2（032/037）。
+
+================================================================================
+【跨组同配方与口径预告】
+================================================================================
+012 匿息蛊（第02组）、032 臭屁蛊、037 衍化蛊 三只跨组同用
+  drifting contained mist cluster / irregular soft outline / semi-translucent light and vapor，
+  仅配色与光效不同。上一步已预告，本轮照实标注、未改写。
+031 臭屁肥虫 的 segmented coiled insect / compact multi-legged outline 与
+  第03组 023 泥蛊、029 黑鬃蛊 的 segmented compact gu insect 同属模板1 虫形家族，
+  但配色（毒绿 / 土褐 / 冷青）与光效不同，可辨。
+027 画意蛊（第03组）的 resonant ring / concentric line outline 会与
+  第05组 041 忆念蛊 同配方（仅三档颜色与光效不同）；第 4 步验证。
+045–048 人道四只（第05组）中 046/047/048 三条变量逐字一致，将于第 4 步标注。
+全套实际 48 只（001–048），第 05 组仅 8 只；非 50 只。
+
+================================================================================
+【逐条完整提示词】（正向逐字 + 负面 B 逐字）
+================================================================================
+◆ 031 臭屁肥虫｜一转｜毒道｜虫形｜low｜模板1｜L1｜文件 031_毒道_臭屁肥虫.png｜出图 http://yb.woa.com/F6qYjFVMDDO
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 臭屁肥虫, centered icon composition,
+shape: segmented coiled insect, silhouette: compact multi-legged outline,
+main color: deep teal, secondary color: dark violet-black, accent color: venom green,
+material: chitin shell, surface: glossy carapace,
+organic texture, chitin or membrane, natural asymmetry,
+light effect: venom-green inner glow along segments,
+eye glow: faint rim light in the iris, subtle eye highlight,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 032 臭屁蛊｜一转｜毒道｜抽象自然形｜low｜模板3｜无眼｜文件 032_毒道_臭屁蛊.png｜出图 http://yb.woa.com/6wMhyDxJLKW
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 臭屁蛊, centered icon composition,
+shape: drifting contained mist cluster, silhouette: irregular soft outline,
+main color: deep teal, secondary color: dark violet-black, accent color: venom green,
+material: semi-translucent light and vapor, surface: soft diffuse,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: venom-green inner glow along segments,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 033 三步芳草蛊｜一转｜木道｜器形矿物形｜low｜模板2｜无眼｜文件 033_木道_三步芳草蛊.png｜出图 http://yb.woa.com/AxwUQ03vysr
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 三步芳草蛊, centered icon composition,
+shape: three-leaf sprig, silhouette: leafy sprig outline,
+main color: deep teal, secondary color: moss green, accent color: leaf jade,
+material: plant fiber, surface: matte leafy,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: faint verdant bioluminescence,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 034 伞莲蛊｜一转｜木道｜器形矿物形｜medium｜模板2｜无眼｜文件 034_木道_伞莲蛊.png｜出图 http://yb.woa.com/JP4B9w5KD62
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 伞莲蛊, centered icon composition,
+shape: umbellate bloom, silhouette: domed petal outline,
+main color: deep teal, secondary color: moss green, accent color: leaf jade,
+material: waxy petal, surface: matte waxy,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: faint verdant bioluminescence,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 035 草人蛊｜一转｜木道｜器形矿物形｜low｜模板2｜无眼｜文件 035_木道_草人蛊.png｜出图 http://yb.woa.com/E46FEl4oi5n
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 草人蛊, centered icon composition,
+shape: three-leaf sprig, silhouette: leafy sprig outline,
+main color: deep teal, secondary color: moss green, accent color: leaf jade,
+material: plant fiber, surface: matte leafy,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: faint verdant bioluminescence,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 036 草傀蛊｜一转｜奴道｜虫形｜original_completion｜模板1｜L1｜文件 036_奴道_草傀蛊.png｜出图 http://yb.woa.com/AaCoN0HEtxo
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 草傀蛊, centered icon composition,
+shape: straw effigy, silhouette: compact humanoid outline,
+main color: charcoal gray, secondary color: ash gray, accent color: dark gold,
+material: dried reed, surface: matte woven fiber,
+organic texture, chitin or membrane, natural asymmetry,
+light effect: faint collar-rune glow,
+eye glow: faint rim light in the iris, subtle eye highlight,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 037 衍化蛊｜一转｜律道｜抽象自然形｜low｜模板3｜无眼｜文件 037_律道_衍化蛊.png｜出图 http://yb.woa.com/8bf6KzJHn4F
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 衍化蛊, centered icon composition,
+shape: drifting contained mist cluster, silhouette: irregular soft outline,
+main color: ink black, secondary color: ash gray, accent color: seal vermilion,
+material: semi-translucent light and vapor, surface: soft diffuse,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: faint rule-line glow along edges,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 038 酒虫｜一转｜食道｜虫形｜medium｜模板1｜L1｜文件 038_食道_酒虫.png｜出图 http://yb.woa.com/Lr8oEixIzHa
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 酒虫, centered icon composition,
+shape: plump silkworm larva, silhouette: rounded worm outline,
+main color: brown-black, secondary color: warm honey amber, accent color: cream,
+material: soft pearl-white membrane, surface: glossy smooth,
+organic texture, chitin or membrane, natural asymmetry,
+light effect: faint warm digestive glow,
+eye glow: faint rim light in the iris, subtle eye highlight,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 039 阵心蛊｜一转｜阵道｜虫形｜low｜模板1｜L1｜文件 039_阵道_阵心蛊.png｜出图 http://yb.woa.com/2eOWJLe7Kuo
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 阵心蛊, centered icon composition,
+shape: rounded organ lump, silhouette: lobed rounded outline,
+main color: charcoal gray, secondary color: dark slate, accent color: compass gold,
+material: chitin shell, surface: glossy carapace,
+organic texture, chitin or membrane, natural asymmetry,
+light effect: faint array-line glow in concentric rings,
+eye glow: faint rim light in the iris, subtle eye highlight,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 040 骨枪蛊｜一转｜骨道｜器形矿物形｜low｜模板2｜无眼｜文件 040_骨道_骨枪蛊.png｜出图 http://yb.woa.com/6qLeEJTIC9j
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 骨枪蛊, centered icon composition,
+shape: spearhead, silhouette: jagged angular outline,
+main color: charcoal gray, secondary color: matte bone white, accent color: ash gray,
+material: cold metal, surface: honed smooth,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: chalky pale rim light,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+================================================================================
+【验收观察】
+1) 300px 缩略验收：10 张剪影均可一眼读出；64px 阵列附于包内。
+2) 眼部过曝抽检：4 只 L1 逐只放大 + 64px 还原，见「00c_L1眼部过曝抽检.png」。
+3) 去水印：全部清理，挑右下角最亮的一张做前后对比，见「00d_去水印前后对比.png」。
+4) 背景分化：沿用第01/02组观察——模板2 的 faint internal luminescence 与模板3 的 contained glow
+   叠加各条 light effect 后，部分条目会整底提亮；常量 A 尾部 plain dark background 未改动，
+   故本组仍按「逐字套用」执行、不自行补硬约束。全套 48 张收齐后可统一处理。
+
+================================================================================
+【下一组接续】第 05 组（041–048，8 只），随后出 001–048 全套合集 沿用同一构建器，只换 group_config.json；
+seed 继续固定 7；交付前统一执行右下角去水印；
+每组合并时按文档抽检：剪影 / 眼部是否过曝 / 缩到 300px 是否认得出。
+================================================================================
+【生成后实锤观察】（对上面「结构性问题」的实际验证）
+================================================================================
+1) 033 三步芳草蛊 / 035 草人蛊 变量逐字一致，但这次出图**没有**像第03组 024/026 那样撞死：
+   033 落成「暗底青绿四瓣花」，035 落成「浅灰底绿三叶带茎」，形态与底色都分开了。
+   说明固定 seed 下 isolated {蛊名} 的 token 有时能拉开差异、有时不能（024/026 就没拉开），
+   属不稳定行为，不能当作可靠的差异化手段。035「草人」字面意象仍落空——出来是草枝不是人偶。
+
+2) 032 臭屁蛊 / 037 衍化蛊 同形不同色已验证：032 是青绿毒烟带、037 是灰白雾团带一点朱红。
+   037 是十张里剪影最弱的一张，64px 下接近一团灰雾，接近「认不出」边界，如实记录。
+
+3) 036 草傀蛊 是本组最出戏的一张：出来是具象的蒙面黑衣稻草人，带明显项圈与两颗亮青眼，
+   远比其他九张「图标化」程度低。眼部也是四只 L1 里最亮的——两颗独立光点、未连成光斑、
+   64px 下没糊成白团，勉强判定未过曝，但已接近 L1 压制上限。
+   根因就是 C 项那条：虫形模板1 + straw effigy / compact humanoid outline 的推导链错位。
+
+4) 038 酒虫 的 D 项明暗冲突有结果了：soft pearl-white membrane 压过了 brown-black，
+   出来是黑白相间的蚕蛹，暖琥珀只留在中段一块内光。视觉成立，但与「酒虫」的暖色预期不符。
+
+5) 040 骨枪蛊 是本组最干净的一张：纯暗底 + 白色锯齿矛头，剪影极强、64px 下仍锐利。
+   031 臭屁肥虫 的毒绿节段内光与两粒绿眼也收得住。
+
+6) 背景分化：6 张浅灰/灰褐底（031/034/035/036/037/038），4 张纯暗底（032/033/039/040）。
+   300px 验收图里依旧交错，是全套收齐后统一处理的主要对象。
+
+7) 300px 缩略验收通过；64px 阵列里最弱的是 037 衍化蛊（雾团）与 039 阵心蛊（同心环缩成灰点），
+   其余八张轮廓可读。
+
+8) 去水印：10 张全清，修复像素 2995–3052。取样 034 伞莲蛊（本组最亮浅灰底）——
+   对比图左侧「元宝 AI生成」角标完整、右侧补后文字消失，浅灰底上仅留极轻微明度过渡，
+   主体轮廓未进入右下角留白区。
+
+================================================================================
+【局部重做记录】031 臭屁肥虫 / 038 酒虫（用户反馈后重做，源文档变量未改）
+================================================================================
+触发：用户反馈「臭屁肥虫太瘦了，稍微肥一点；酒虫太诡异难看了」，要求这两只重做，
+      并声明「要是还不行我再换提示词」——故本轮**不换整份提示词、不改动源文档任何变量字段**，
+      改走「挂原图做局部重绘」：以第04组已交付的干净原图为基准做图生图，seed 仍锁 7。
+
+◆ 031 臭屁肥虫｜原问题：虫体偏瘦、盘绕显得细长
+  修改指令：体节更圆鼓饱满、宽度明显增加、轮廓臃肿短粗，短足收拢贴身；
+            不增加体节数、不拉长虫身、不改成别的东西；
+            深青紫黑主色、毒绿节段内光、两粒克制眼点、纯暗底、水墨笔法全部保留。
+  前后对比见「00e_031_038重做前后对比.png」第一行。
+
+◆ 038 酒虫｜原问题：plain 的 brown-black 与 soft pearl-white membrane 撞出黑白硬斑，
+          加上 glossy smooth 亮膜，观感诡异
+  修改指令：去掉黑白强对比硬壳感，主体转温润暖琥珀 + 奶油调，膜质柔和半透，
+            不出现惨白亮块与黑色硬斑；暖消化内光从体内均匀透出、柔和不刺眼；
+            保留 plump silkworm larva / rounded worm outline、L1 两粒微眼、
+            1:1 居中、纯暗底、水墨笔法；仍是暗调仙侠蛊虫图标，不是写实照片/卡通。
+  前后对比见「00e_031_038重做前后对比.png」第二行。
+
+【执行口径】
+- 图生图 prompt 已显式要求去除输入图右下角的「元宝 AI 生成」水印；落盘后仍按统一流程
+  再做一次右下角局部像素修复兜底，两张均无角标残留。
+- 替换后已重做：十宫格预览 / 300px 缩略验收 / 64px 验收 / L1 眼部过曝抽检（4 只全刷新）。
+- 源文档 一转_第04组.txt 中 031、038 的 [正向提示词] / [负面提示词] 一字未动；
+  对照表上方「逐条完整提示词」仍是原始文档原文，本段仅记录视觉微调，不冒充文档字段。
+- 若用户对重做仍不满意，下一步按其所述「换提示词」：那时才改 shape / material / surface
+  等变量字段（例如 038 把 soft pearl-white membrane 换成 warm amber membrane），需重新出图。
+
+================================================================================
+【二次重做记录】031 臭屁肥虫 / 038 酒虫（用户进一步反馈）
+================================================================================
+触发：用户反馈「臭屁肥虫再短一点肥一点」，并为 038 酒虫提供了一整段**全新提示词**。
+      → 本轮 031 走图生图局部重绘；038 按用户所述「换提示词」执行，走文生图重出。
+      上一段「局部重做记录」中 038 的暖琥珀柔膜方案由此作废，以本段为准。
+
+◆ 031 臭屁肥虫｜第二次调整
+  输入：上一轮重做版（已加肥）作基准；seed 仍锁 7。
+  修改：在现有基础上再压低高度、再加宽体节，收成更短更臃肿的一团，短足完全贴身；
+        不增体节数、不拉长、不改配色光效、不改背景。
+  源文档 031 的 [正向提示词] / [负面提示词] 仍一字未动。
+
+◆ 038 酒虫｜改用用户新提示词（本组唯一一处字段级变更）
+  设计思路（用户原文）：保留蚕形与憨态，换成白玉雕件、逗号形收束剪影，
+        去掉长条肉身和黏膜；暖白 + 极细琥珀边光，干净不脏，适合偏 Q 版图标。
+  [正向提示词]（用户逐字提供）
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 酒虫, centered icon composition,
+shape: small jade-white silkworm curled into a comma, silhouette: smooth compact comma outline,
+main color: charcoal gray, secondary color: bone white, accent color: pale amber,
+material: polished white jade, surface: smooth glossy,
+organic texture, chitin or membrane, natural asymmetry,
+light effect: soft inner pearl glow, faint wine-amber rim light,
+polished jade surface, two tiny dark sesame-like eyes without glow, clean silhouette,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+  [负面提示词]（用户逐字提供，与全局常量 B 一致）
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+  出图侧无独立负面词通道：以 "Exclude: " + 原文逐字附于正向末尾。
+
+  【与源文档的差异，逐条列明】
+  - shape/silhouette：plump silkworm larva / rounded worm outline
+                     → small jade-white silkworm curled into a comma / smooth compact comma outline
+  - 三档颜色：brown-black + warm honey amber + cream → charcoal gray + bone white + pale amber
+  - material/surface：soft pearl-white membrane / glossy smooth → polished white jade / smooth glossy
+  - light effect：faint warm digestive glow → soft inner pearl glow, faint wine-amber rim light
+  - 眼部：L1「eye glow: faint rim light in the iris, subtle eye highlight,」
+        → two tiny dark sesame-like eyes without glow（**无发光眼**）
+  - 新增两句：polished jade surface / clean silhouette 收束
+  - 常量 A 头尾、模板1 固定句「organic texture, chitin or membrane, natural asymmetry,」、
+    负面常量 B 均保留。
+
+  【一处需要你留意的内在拉扯】
+  新词思路写的是「白玉雕件、去掉黏膜」，但正文仍保留了模板1 固定句
+  「organic texture, chitin or membrane, natural asymmetry,」——这几丁质/黏膜语义与
+  polished white jade 是冲突的。我按「逐字套用」没有删它；若出图仍泛肉膜感，
+  删掉这一行即可（那会改动模板固定句，需你明确授权）。
+
+  【验收口径变更】
+  038 不再属于 L1 发光眼条目。本组 L1 抽检集合由 4 只（031/036/038/039）
+  改为 3 只（031/036/039），「00c_L1眼部过曝抽检.png」已按 3 只重做。
+  038 改按「无发光眼 / 两粒暗芝麻眼」单独目检，不纳入过曝抽检。
+
+【本轮执行口径】
+- 031 图生图 prompt 已显式要求去除输入图右下角的「元宝 AI 生成」水印；
+  两张落盘后仍统一做一次右下角局部像素修复兜底，均无角标残留。
+- 替换后已重做：十宫格 / 300px / 64px / L1 眼部抽检；三版前后对照见
+  「00f_031_038二次重做三版对比.png」。
+- 源文档 一转_第04组.txt 中除 038 外的 9 条字段一字未动；
+  上方「逐条完整提示词」仍为源文档原文，本段单独记录 038 的用户替换版，不混入原文。
