@@ -1,0 +1,273 @@
+《蛊真人》AI 生图提示词 v2 · 三转 · 第 09 组（共 16 组）｜册内序号 081–090
+首只 鹰翼蛊 ｜ 末只 水蛛蛊 ｜ 本组 10 只
+分步进度：三转第 9 步 / 分段整合（本轮 07–09 组补完，出 001–090 完整合集）
+交付状态：10 张 1:1 原图，已清除右下角角标 + 背景统一（同一纯暗底）；本包即干净对齐版。
+源文件：/data/inputs/三转_第09组.txt —— 用户本次贴出的 v3 正确文件，程序逐字解析，零手工转抄。
+seed 固定 7 全组一致（无例外）；1:1 方图；纯文生图、未挂参考图；常量 A 全程未改动。
+背景参数与一转最终版完全一致：T=(20,22,24)、t0=12/t1=50、只压暗不提亮、主体零改动。
+
+================================================================================
+【全局正向常量 A】逐字固定（{name} 为唯一代入位）
+================================================================================
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated {name}, centered icon composition,
+
+plain dark background, strong contrast, minimal fine details, readable as small icon
+
+================================================================================
+【负面段】全局常量 B 原文 + 本组单条追加后缀（逐字）
+================================================================================
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+  说明：v3 新规则在 B 原文后逐字追加禁人形 6 项 + 禁字 8 项；全局常量 B 本身一字未改。
+
+================================================================================
+【三套模板固定句】按形态类别选用，逐字固定
+================================================================================
+模板1 虫形        ：organic texture, chitin or membrane, natural asymmetry,
+模板2 器形矿物形  ：crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+模板3 抽象自然形  ：non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+
+眼部 L1 原文      ：eye glow: faint rim light in the iris, subtle eye highlight,
+无眼条目：整行省略 eye glow，不写任何眼部词。
+小暗眼条目（v3 新增）：写 two tiny dark eyes without glow，不发光、不纳入 L1 过曝抽检。
+
+================================================================================
+【本组执行适配记录】
+================================================================================
+1) 提示词由源文档 [正向提示词] / [负面提示词] 两段逐字读出并校验：
+   每条以常量 A 开头、以 A 尾句收束，含所属模板固定句；负面段以 B 原文开头且全组逐字一致。
+2) 出图接口无独立负面词通道：负面段以 "Exclude: " + 原文逐字附于每条正向末尾，未增删一词。
+3) 中文外观描述 / 活性标记 / 依据摘要 / 形态类别 / 等级均为参考，不并入英文提示词；
+   仅保留文档自带的 isolated {蛊名}。
+4) 模板分布：模板1×2、模板2×5、模板3×3。
+5) 眼部：L1×2（081、090）写入眼部原文并逐只抽检；小暗眼×0、无眼×8。
+   眼部分类一律以 [正向提示词] 正文为准：有 eye glow 原文判 L1、
+   有 eyes without glow 判小暗眼、两者皆无判无眼；清单列与正文不一致时按正文执行。
+6) 文件名流派字段的全角斜杠「／」替换为「·」，避免与路径分隔符冲突；对照表内保留原样。
+7) 处理顺序：原始带角标 → 去角标 → 背景统一 → 交付。先去角标再统一，
+   避免亮字被当作背景压暗后残留暗痕。
+8) 背景区间 14.7–22.0（全部 <22 极暗区）；主体最大改动 0.162 灰阶，判定零改动。
+
+================================================================================
+【变量表快照】本组真正变化的字段（照源文档，未改写）
+================================================================================
+序号 蛊名｜流派｜形态·模板·等级｜shape / silhouette / 三档颜色 / material / surface / light_effect / 眼部
+
+081 鹰翼蛊｜变化道｜虫形·模板1·low｜raptor form / spread-wing outline / deep teal, secondary color: muted blue-gray, accent color: cold violet / feathered membrane / layered matte / shifting iridescent rim light / L1
+082 土墙蛊｜土道｜器形矿物形·模板2·low｜upright earthen wall slab / broad rectangular outline / brown-black, secondary color: ochre brown, accent color: sandstone gold / packed earth and stone / rough gritty / warm mineral glow from cracks / 无眼
+083 璞玉蛊｜土道｜器形矿物形·模板2·low｜polished jade plate / smooth rounded outline / brown-black, secondary color: ochre brown, accent color: sandstone gold / polished jade / glossy smooth / warm mineral glow from cracks / 无眼
+084 石窍蛊｜土道｜器形矿物形·模板2·high｜dice-like cube / compact cubic outline / brown-black, secondary color: ochre brown, accent color: sandstone gold / carved stone / matte engraved / warm mineral glow from cracks / 无眼
+085 领土蛊｜土道｜抽象自然形·模板3·original_completion｜drifting contained mist cluster / irregular soft outline / brown-black, secondary color: ochre brown, accent color: sandstone gold / semi-translucent light and vapor / soft diffuse / warm mineral glow from cracks / 无眼
+086 天蓬蛊｜水道｜器形矿物形·模板2·low｜carved compact vessel-like solid / angular compact outline / dark indigo, secondary color: deep ocean blue, accent color: pale cyan / carved stone or metal / matte engraved / cold blue rim light, liquid caustic shimmer / 无眼
+087 水源蛊｜水道｜抽象自然形·模板3·low｜liquid ribbon / flowing curved outline / dark indigo, secondary color: deep ocean blue, accent color: pale cyan / translucent water / glossy liquid / cold blue rim light, liquid caustic shimmer / 无眼
+088 水牢蛊｜水道｜器形矿物形·模板2·low｜liquid ribbon / flowing curved outline / dark indigo, secondary color: deep ocean blue, accent color: pale cyan / carved stone or metal / matte engraved / cold blue rim light, liquid caustic shimmer / 无眼
+089 水罩蛊｜水道｜抽象自然形·模板3·low｜liquid ribbon / flowing curved outline / dark indigo, secondary color: deep ocean blue, accent color: pale cyan / translucent water / glossy liquid / cold blue rim light, liquid caustic shimmer / 无眼
+090 水蛛蛊｜水道｜虫形·模板1·low｜eight-legged spider / radial leg outline / dark indigo, secondary color: deep ocean blue, accent color: pale cyan / chitin shell / glossy carapace / cold blue rim light, liquid caustic shimmer / L1
+
+================================================================================
+【本组结构性问题 / v3 变化说明（按逐字套用执行，未擅自改写）】
+================================================================================
+【第09组】081–090：变化道×1 + 土道×5 + 水道×4。模板2×5、模板3×3、模板1×2，L1 为 081/090。
+081 鹰翼蛊 raptor form / spread-wing outline 是兽形/鸟形字面，按 C 保持逐字；
+082 土墙 / 083 璞玉 / 084 石窍 三只土道器形；085 领土蛊 雾团（与 036/046/049 同 ×3 雾团簇已收齐）；
+086 天蓬 器形，087/088/089 三只 liquid ribbon ×3 簇（087/089 逐字一致、088 套模板2 不同材质）；
+090 水蛛蛊 eight-legged spider 是本组收尾虫形、也是三转已提供 90 条的最后一只。
+土道段 brown-black/ochre brown/sandstone gold + warm mineral glow 是暖色，
+水道段 dark indigo/deep ocean blue/pale cyan 是冷色，组内又切两段。
+
+================================================================================
+【跨组 / 跨大类同配方与总口径预告】
+================================================================================
+【分段交付说明】本轮补完第 07–09 组（061–090），与 01–06 组合并出 001–090 九组完整合集。
+  只交 1 个包，不再逐组摊验收图。
+【源状态】/data/inputs 仅三转第01–09组 9 份（90 条，001–090 连续）；头部标注共 16 组 / 160 只。
+  第 10–16 组（091–160）尚未提供，不臆造补齐；001–090 是已提供部分的完整合集。
+【口径】seed 7 / 1:1 / 纯文生图不挂参考图；去角标→背景统一→外围羽化→三模式文字扫描；
+  300px/64px 双验收、L1 抽检、10 张中央放大人工目检、逐条提示词对照表，按组独立互不覆盖。
+【兽形口径】009 / 060 / 072 / 074 / 077 / 081 按逐字保留（默认 C），等用户一句话统一处理；
+  003 熊豪蛊 是三转唯一变量修正（沿用二转 092 已确认口径换虫形），源 txt 未回写。
+一转 48 只、二转 104 只及其合集原样保留，序号各自独立不混编。
+
+================================================================================
+【逐条完整提示词】（正向逐字 + 负面段逐字）
+================================================================================
+◆ 081 鹰翼蛊｜三转｜变化道｜虫形｜low｜模板1｜L1｜文件 081_变化道_鹰翼蛊.png｜出图 http://yb.woa.com/1gAsBm3Pvmg
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 鹰翼蛊, centered icon composition,
+shape: raptor form, silhouette: spread-wing outline,
+main color: deep teal, secondary color: muted blue-gray, accent color: cold violet,
+material: feathered membrane, surface: layered matte,
+organic texture, chitin or membrane, natural asymmetry,
+light effect: shifting iridescent rim light,
+eye glow: faint rim light in the iris, subtle eye highlight,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 082 土墙蛊｜三转｜土道｜器形矿物形｜low｜模板2｜无眼｜文件 082_土道_土墙蛊.png｜出图 http://yb.woa.com/KPhdOYrroRd
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 土墙蛊, centered icon composition,
+shape: upright earthen wall slab, silhouette: broad rectangular outline,
+main color: brown-black, secondary color: ochre brown, accent color: sandstone gold,
+material: packed earth and stone, surface: rough gritty,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: warm mineral glow from cracks,
+abstract non-linguistic dao-mark swirls, purely abstract line pattern, clean unmarked surface,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 083 璞玉蛊｜三转｜土道｜器形矿物形｜low｜模板2｜无眼｜文件 083_土道_璞玉蛊.png｜出图 http://yb.woa.com/IaQYMAYMzqy
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 璞玉蛊, centered icon composition,
+shape: polished jade plate, silhouette: smooth rounded outline,
+main color: brown-black, secondary color: ochre brown, accent color: sandstone gold,
+material: polished jade, surface: glossy smooth,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: warm mineral glow from cracks,
+abstract non-linguistic dao-mark swirls, purely abstract line pattern, clean unmarked surface,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 084 石窍蛊｜三转｜土道｜器形矿物形｜high｜模板2｜无眼｜文件 084_土道_石窍蛊.png｜出图 http://yb.woa.com/3dY4r7npVuX
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 石窍蛊, centered icon composition,
+shape: dice-like cube, silhouette: compact cubic outline,
+main color: brown-black, secondary color: ochre brown, accent color: sandstone gold,
+material: carved stone, surface: matte engraved,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: warm mineral glow from cracks,
+abstract non-linguistic dao-mark swirls, purely abstract line pattern, clean unmarked surface,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 085 领土蛊｜三转｜土道｜抽象自然形｜original_completion｜模板3｜无眼｜文件 085_土道_领土蛊.png｜出图 http://yb.woa.com/DwjvVk1knX4
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 领土蛊, centered icon composition,
+shape: drifting contained mist cluster, silhouette: irregular soft outline,
+main color: brown-black, secondary color: ochre brown, accent color: sandstone gold,
+material: semi-translucent light and vapor, surface: soft diffuse,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: warm mineral glow from cracks,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 086 天蓬蛊｜三转｜水道｜器形矿物形｜low｜模板2｜无眼｜文件 086_水道_天蓬蛊.png｜出图 http://yb.woa.com/24BvBxcMFlo
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 天蓬蛊, centered icon composition,
+shape: carved compact vessel-like solid, silhouette: angular compact outline,
+main color: dark indigo, secondary color: deep ocean blue, accent color: pale cyan,
+material: carved stone or metal, surface: matte engraved,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: cold blue rim light, liquid caustic shimmer,
+abstract non-linguistic dao-mark swirls, purely abstract line pattern, clean unmarked surface,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 087 水源蛊｜三转｜水道｜抽象自然形｜low｜模板3｜无眼｜文件 087_水道_水源蛊.png｜出图 http://yb.woa.com/34ZbWeVPESw
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 水源蛊, centered icon composition,
+shape: liquid ribbon, silhouette: flowing curved outline,
+main color: dark indigo, secondary color: deep ocean blue, accent color: pale cyan,
+material: translucent water, surface: glossy liquid,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: cold blue rim light, liquid caustic shimmer,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 088 水牢蛊｜三转｜水道｜器形矿物形｜low｜模板2｜无眼｜文件 088_水道_水牢蛊.png｜出图 http://yb.woa.com/1a3jD5pRz07
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 水牢蛊, centered icon composition,
+shape: liquid ribbon, silhouette: flowing curved outline,
+main color: dark indigo, secondary color: deep ocean blue, accent color: pale cyan,
+material: carved stone or metal, surface: matte engraved,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: cold blue rim light, liquid caustic shimmer,
+abstract non-linguistic dao-mark swirls, purely abstract line pattern, clean unmarked surface,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 089 水罩蛊｜三转｜水道｜抽象自然形｜low｜模板3｜无眼｜文件 089_水道_水罩蛊.png｜出图 http://yb.woa.com/CxHX5n5uiRM
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 水罩蛊, centered icon composition,
+shape: liquid ribbon, silhouette: flowing curved outline,
+main color: dark indigo, secondary color: deep ocean blue, accent color: pale cyan,
+material: translucent water, surface: glossy liquid,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: cold blue rim light, liquid caustic shimmer,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 090 水蛛蛊｜三转｜水道｜虫形｜low｜模板1｜L1｜文件 090_水道_水蛛蛊.png｜出图 http://yb.woa.com/13MfKlnlbeV
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 水蛛蛊, centered icon composition,
+shape: eight-legged spider, silhouette: radial leg outline,
+main color: dark indigo, secondary color: deep ocean blue, accent color: pale cyan,
+material: chitin shell, surface: glossy carapace,
+organic texture, chitin or membrane, natural asymmetry,
+light effect: cold blue rim light, liquid caustic shimmer,
+eye glow: faint rim light in the iris, subtle eye highlight,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+================================================================================
+【验收观察】
+1) 300px 缩略验收：10 张剪影均可一眼读出；64px 阵列附于包内。
+2) 眼部过曝抽检：2 只 L1 逐只放大 + 64px 还原；小暗眼与无眼条目不纳入。
+3) 去角标：全部清理，挑右下角最亮的一张做前后对比，见「00d_去角标前后对比.png」。
+4) 背景统一：10 张全部对齐到同一纯暗底，典型对比见「00e_背景统一前后对比.png」。
+   部分图主体自带的径向光晕/暗角仍隐约可见，属画面内容而非背景底色，刻意保留。
+
+================================================================================
+【下一组接续】第 10 组（091–100，源尚未提供） 沿用同一构建器，只换 sanzhuan_config.json；
+seed 继续固定 7；交付前统一执行去角标 + 背景统一；
+每组抽检：剪影 / L1 眼部是否过曝 / 缩到 300px 是否认得出。
+================================================================================
+【v3 正确文件重出 · 生成后记录】
+================================================================================
+1) 权威源：/data/inputs 里 已收到 9 份三转源（第01–09组），文档头部标注全套共 16 组；本组源 /data/inputs/三转_第09组.txt。
+   全量校验（已提供部分）：9 组 / 90 条 / 001–090 连续；常量 A、模板固定句、负面段(B原文+14 项后缀) 逐字通过。
+   第 10–16 组（091–160）尚未提供，不臆造补齐；一转 48 只、二转 104 只及其合集不受影响。
+2) seed 固定 7 全组一致、未挂参考图；10 条负面段逐字一致（457 字符：B 原文 + 14 项后缀）。
+   本组【无任何视觉例外】，全部逐字出图。第01组 003 熊豪蛊是三转唯一变量修正，不延续到本组。
+   v3 的禁人形 / 禁字后缀与模板2 抽象道痕句全组生效，不靠换 seed 规避。
+3) 外围浅灰渐变残留扫描（阈值 0.005）：
+   081_变化道_鹰翼蛊.png  0.0009 → 0.0009
+   082_土道_土墙蛊.png  0.0011 → 0.0011
+   083_土道_璞玉蛊.png  0.0080 → 0.0000  [连通域羽化修复]
+   084_土道_石窍蛊.png  0.0000 → 0.0000
+   085_土道_领土蛊.png  0.0000 → 0.0000
+   086_水道_天蓬蛊.png  0.0008 → 0.0008
+   087_水道_水源蛊.png  0.0000 → 0.0000
+   088_水道_水牢蛊.png  0.0000 → 0.0000
+   089_水道_水罩蛊.png  0.0009 → 0.0009
+   090_水道_水蛛蛊.png  0.0000 → 0.0000
+   修复只作用于外围 12% 带内与浅灰相连的整块区域，中心 30–70% 主体区 bit-exact 未动；
+   替换为目标背景色 T（连色相一起统一，只压亮度会留暖褐轮廓）。
+4) 本组眼部口径：L1×2、小暗眼×0、无眼×8；分类一律以正向正文为准。
+   L1 眼部抽检 2 只：逐只放大 + 64px 还原，眼点均独立、未连成光斑。
+5) 300px 缩略验收 10 张全通过；64px 阵列附于包内。
+6) 去角标 10 张全清；背景统一后全部落在极暗区，主体改动 <0.6 灰阶，判定零改动。
+7) v3 专项复核（无人形 / 无文字 / 形体重修）结果见对照表末段与复核板。
+
+================================================================================
+【本组交付状态】按 v3 正确文件重出的第 09 组，无水印 + 背景统一，10 张齐。
+本包是该组唯一有效版本。
+下一步 第 10 组（091–100，源尚未提供）。
