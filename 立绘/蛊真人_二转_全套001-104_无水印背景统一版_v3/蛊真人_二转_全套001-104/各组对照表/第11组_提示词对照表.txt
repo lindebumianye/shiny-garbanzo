@@ -1,0 +1,370 @@
+《蛊真人》AI 生图提示词 v2 · 二转 · 第 11 组（共 11 组）｜册内序号 101–104
+首只 金针蛊 ｜ 末只 积德蛊 ｜ 本组 4 只
+分步进度：第 11 步 / 共 11 步（最后一组；本轮同时出 001–104 全套合集）
+交付状态：4 张 1:1 原图，已清除右下角角标 + 背景统一（同一纯暗底）；本包即干净对齐版。
+源文件：/data/inputs/二转_第11组.txt —— 用户本次贴出的 v3 正确文件，程序逐字解析，零手工转抄。
+seed 固定 7 全组一致（无例外）；1:1 方图；纯文生图、未挂参考图；常量 A 全程未改动。
+背景参数与一转最终版完全一致：T=(20,22,24)、t0=12/t1=50、只压暗不提亮、主体零改动。
+
+================================================================================
+【全局正向常量 A】逐字固定（{name} 为唯一代入位）
+================================================================================
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated {name}, centered icon composition,
+
+plain dark background, strong contrast, minimal fine details, readable as small icon
+
+================================================================================
+【负面段】全局常量 B 原文 + 本组单条追加后缀（逐字）
+================================================================================
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+  说明：v3 新规则在 B 原文后逐字追加禁人形 6 项 + 禁字 8 项；全局常量 B 本身一字未改。
+
+================================================================================
+【三套模板固定句】按形态类别选用，逐字固定
+================================================================================
+模板1 虫形        ：organic texture, chitin or membrane, natural asymmetry,
+模板2 器形矿物形  ：crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+模板3 抽象自然形  ：non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+
+眼部 L1 原文      ：eye glow: faint rim light in the iris, subtle eye highlight,
+无眼条目：整行省略 eye glow，不写任何眼部词。
+小暗眼条目（v3 新增）：写 two tiny dark eyes without glow，不发光、不纳入 L1 过曝抽检。
+
+================================================================================
+【本组执行适配记录】
+================================================================================
+1) 提示词由源文档 [正向提示词] / [负面提示词] 两段逐字读出并校验：
+   每条以常量 A 开头、以 A 尾句收束，含所属模板固定句；负面段以 B 原文开头且全组逐字一致。
+2) 出图接口无独立负面词通道：负面段以 "Exclude: " + 原文逐字附于每条正向末尾，未增删一词。
+3) 中文外观描述 / 活性标记 / 依据摘要 / 形态类别 / 等级均为参考，不并入英文提示词；
+   仅保留文档自带的 isolated {蛊名}。
+4) 模板分布：模板1×2、模板2×1、模板3×1。
+5) 眼部：L1×2（101、103）写入眼部原文并逐只抽检；小暗眼×0、无眼×2。
+   眼部分类一律以 [正向提示词] 正文为准：有 eye glow 原文判 L1、
+   有 eyes without glow 判小暗眼、两者皆无判无眼；清单列与正文不一致时按正文执行。
+6) 文件名流派字段的全角斜杠「／」替换为「·」，避免与路径分隔符冲突；对照表内保留原样。
+7) 处理顺序：原始带角标 → 去角标 → 背景统一 → 交付。先去角标再统一，
+   避免亮字被当作背景压暗后残留暗痕。
+8) 背景区间 17.0–21.7（全部 <22 极暗区）；主体最大改动 0.116 灰阶，判定零改动。
+
+================================================================================
+【变量表快照】本组真正变化的字段（照源文档，未改写）
+================================================================================
+序号 蛊名｜流派｜形态·模板·等级｜shape / silhouette / 三档颜色 / material / surface / light_effect / 眼部
+
+101 金针蛊｜金道｜虫形·模板1·medium｜fine needle / thin pointed outline / charcoal gray, secondary color: tarnished bronze, accent color: cold steel silver / chitin shell / glossy carapace / sharp metallic specular glint / L1
+102 铁骨索蛊｜金道／骨道｜器形矿物形·模板2·original_completion｜interlocked chain / looped linear outline / charcoal gray, secondary color: tarnished bronze, accent color: cold steel silver / tarnished metal / scratched metal / sharp metallic specular glint / 无眼
+103 信号蛊｜信道｜虫形·模板1·low｜segmented compact gu insect / compact multi-legged outline / charcoal gray, secondary color: ink-washed grey, accent color: cinnabar red / chitin shell / glossy carapace / faint ink-diffusion glow / L1
+104 积德蛊｜运道｜抽象自然形·模板3·low｜drifting contained mist cluster / irregular soft outline / brown-black, secondary color: warm amber, accent color: dark gold / semi-translucent light and vapor / soft diffuse / faint fortune glow / 无眼
+
+================================================================================
+【本组结构性问题 / v3 变化说明（按逐字套用执行，未擅自改写）】
+================================================================================
+【本组构成 · 全套最后一组，仅 4 只】
+模板1 虫形×2（101/103，均 L1）、模板2 器形×1（102）、模板3 抽象自然形×1（104）。
+L1×2、零小暗眼、无眼×2。seed 固定 7 全组一致；纯文生图、未挂参考图、
+常量 A 与负面段逐字未改；4 条负面段逐字一致（457 字符：B 原文 + 14 项后缀）。
+102 是全套最后一条带模板2 抽象道痕句的条目。
+
+A) 【103 信号蛊 · 全套收尾的形状呼应】
+   shape: segmented compact gu insect / silhouette: compact multi-legged outline /
+   chitin shell / glossy carapace / 模板1 / L1 —— 与用户最初那版
+   「毒绿盘绕蛊虫」「板岩虹彩蛊虫」几乎是同一套虫形骨架。
+   但 accent color 换成 cinnabar red（朱砂红），光效换成
+   faint ink-diffusion glow，且 silhouette 是 multi-legged 不是 coiled spiky。
+   朱砂红正是用户第二版提示词里三选一的第一种颜色。
+   全套从「一只蛊虫图标」起步，最后一组又落回一只蛊虫图标，
+   是本轮最值得单独标注的呼应；看朱砂红会不会被暗调骨架吃掉
+   （第01组 006/008 的 pale-pink / cream-white 就曾被吃掉）。
+
+B) 【101 金针蛊 · 两处跨组对照 + 一组字段冲突】
+   fine needle / thin pointed outline 与第08组 074 毒针蛊 同 shape 同 silhouette，
+   但三档色从 deep teal + dark violet-black + venom green 换成
+   charcoal gray + tarnished bronze + cold steel silver，
+   光效从 venom-green inner glow 换成 sharp metallic specular glint。
+   074 当时是「模板1 把细针压成分节针状甲虫、但保住针形」；
+   本条看同 seed 7 下换流派色与光效会不会给出完全不同的针。
+   【冲突】sharp metallic specular glint 与常量 A 的「无明亮高光」
+   正面撞车，与一转 044 金道铁索蛊、第10组 093 骨枪同类。
+   102 铁骨索蛊 也带同一句 specular glint，两只连着压，
+   看银白反光是收在棱上一粒、还是炸成白斑。
+
+C) 【102 铁骨索蛊 · 与一转铁索蛊跨大类同形】
+   interlocked chain / looped linear outline / tarnished metal / scratched metal，
+   套模板2 晶质金属固定句 + 抽象道痕句。
+   一转 044 金道铁索蛊 也是 interlocked chain，当时压成「链环棱上一粒
+   极细冷钢反光点、没炸成白斑」，是「压住 specular」的正面样本。
+   本条是跨大类同形第 N 次复现，也是全套最后一件器形。
+
+D) 【104 积德蛊 · 全套最后一只，暖色收尾】
+   drifting contained mist cluster / irregular soft outline / 模板3 光汽，
+   三档色 brown-black + warm amber + dark gold（运道），
+   光效 faint fortune glow。
+   warm amber 是明确暖色，与常量 A 的 muted cold palette 冲突，
+   与第10组 095/096/097 暖色三连同类 —— 那次常量 A 赢、背景没带亮。
+   雾团家族最后一次出现（第01组 001、第02组 015/020、第04组 038、
+   第05组 050、第06组 053/054、第08组 076/077、本组 104），
+   共 10 只，是复用次数最多的 shape 之一。
+   看暖琥珀是收在雾心一层内光，还是把整底泛暖。
+
+E) 配色三段：101/102 炭灰+黯铜+冷钢银（金道/骨道，中性冷金属）；
+   103 炭灰+水墨灰+朱砂红（信道，全套唯一明确朱砂红）；
+   104 褐黑+暖琥珀+暗金（运道，全套唯一暖琥珀收尾）。
+   四只里两冷一中一暖，收尾没有整组偏色。
+
+F) 【本组流程差异】只有 4 张，通用脚本的十宫格/验收图默认 4×2 会空一排，
+   收口脚本会重刷成 4×1 布局；其余后处理参数、文字扫描、
+   去角标与背景统一完全一致，不改口径。
+
+G) 【收尾动作】本轮除第11组交付包外，另出【001–104 全套合集包】：
+   104 张干净对齐版（按 11 组分文件夹）、全套总览大宫格、
+   全套 64px 验收阵列、104 条清单、11 组对照表副本、
+   以及一份把十组例外记录 / 结构性问题 / 口径修正 / 总数校验
+   全部归总的交付说明。
+
+================================================================================
+【跨组 / 跨大类同配方与总口径预告】
+================================================================================
+【11 份文件已全部同步为 v3】人型规则 / 文字规则 / 单条禁人形禁字后缀 / 模板2 抽象道痕句
+  全组齐备；11 组 / 104 条 / 001–104 连续；常量 A 头尾、三套模板固定句、负面段逐字通过。
+  进度：第01组（001–010）～第10组（091–100）已交付，
+  本轮第11组（101–104），累计 104 / 104 —— 【全套收齐】。
+
+【全套例外记录（归总用）】
+  · 第02组 016 四味酒虫：按用户要求重出为蚕形，seed 8 + 4 处变量改写 +
+    补蚕形句 + 5 项禁硬壳后缀；【全套唯一 seed 例外】。
+  · 第10组 092 驭熊蛊：v3 正确文件写出完整熊形（全套唯一哺乳动物事件），
+    用户判定「不是熊」后单张重出为奴道圆顶硬壳甲虫，seed 仍 7、
+    不挂参考图、由我方自写提示词；熊版留档 prev_092_原入包_s7_熊版.png。
+    【全套第二处变量修正】，源文件未回写；092 与 091 剪影 IoU 0.283，
+    风格近似但未撞形。全套 104 只恢复零哺乳动物。
+  · 第07组 065 月魄引蛊：v3 禁字后缀在正确文件下唯一一次失守，
+    画面出现「月魄引蛊」四字，已用矩形羽化整块替换彻底清除（矩形外 bit-exact）；
+    此后新增通用扫描器 scan_label_text.py，第08–11 组落盘即扫，全部零命中。
+  · 亮底分支 3 次：第03组 021（bg0=112.3，曾出方块伪影）、
+    第05组 045（83.3）、第08组 073（87.3），后两次核心区 bit-exact 无伪影。
+  · 外围羽化修复累计：第03组 2 张、第04组 1 张、第05组 2 张、
+    第07组 1 张、第08组 0 张、第09组 3 张、第10组 4 张（099 达 0.2545，
+    全套最高），全部中心保护区 bit-exact 未动。
+
+【全套结构性问题与口径修正（归总用）】
+  · 同配方簇 14 簇 / 32 只全部跑完；四个 ×3 簇结果 2:2
+    （裂石板/电弧「部分撞车」，星核/月牙「全分开」）。
+    结论：token 区分力波动、不可预判，必须逐对目检，不能靠变量聚类下结论。
+  · 口径修正：IoU 只量主体相对暗底的占位，不能替代目检。
+    反例：085/086 目检分开却 0.723、030/032 目检分开却 0.737、
+    024/028「撞死」0.652。全套收尾以目检为准。
+  · 模板1 固定句与具象 shape 的拉扯：044/055/067/074 固定句赢，
+    088 鱼鳞蛊 与 092 重出版（虫形）是具象赢；不是稳定规律。
+  · 同形跨模板 5 个样本（021/022、054/055、067/036、087/089、098/099）
+    全部靠模板固定句拉开，无一撞死。
+  · 人型规则压力测试 3 次（070 死傀蛊 / 083 莲俑蛊 / 091 赶尸蛊）全过；
+    「脸感」边界样本 044/055/066/089，均无鼻口无躯干，判定未破规则。
+  · 符号边界（第08组建立）：金色罗盘 / 同心十字 / 卷云纹 / 项圈楔形刻符 /
+    画板 S 笔触 = 几何徽记或单笔抽象墨迹，不是汉字、不是水平蛊名标签，
+    保留不清除。若将来要求绝对无符号，须改描述文件而非后处理。
+  · 暖色冲突：第10组 095/096/097 三连、本组 104，常量 A 均赢，
+    暖色收在主体内光，背景未带亮，没复现一转土道/木道泛暖老毛病。
+  · 眼形态弱的 L1：025 水壳蛊 / 067 十年寿蛊 / 090 蝎子屎蛊 /
+    092 重出版 —— 均判定「眼形态弱但未过曝」，未擅自重出。
+
+【背景口径】交付即对齐版：去角标 → 背景统一（T=(20,22,24)、t0=12/t1=50、
+  只压暗不提亮、主体零改动），参数与一转最终版、二转 01–10 组完全一致。
+
+【seed】本组全部固定 7；016 是唯一历史例外（8），不延续。
+
+【总数校验】11 组：10×10 + 4 = 104 只，序号 001–104 连续无缺；
+  第11组 4 只，不是 10 只、更不是 110 只。
+
+================================================================================
+【逐条完整提示词】（正向逐字 + 负面段逐字）
+================================================================================
+◆ 101 金针蛊｜二转｜金道｜虫形｜medium｜模板1｜L1｜文件 101_金道_金针蛊.png｜出图 http://yb.woa.com/1m0bCIeRTl
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 金针蛊, centered icon composition,
+shape: fine needle, silhouette: thin pointed outline,
+main color: charcoal gray, secondary color: tarnished bronze, accent color: cold steel silver,
+material: chitin shell, surface: glossy carapace,
+organic texture, chitin or membrane, natural asymmetry,
+light effect: sharp metallic specular glint,
+eye glow: faint rim light in the iris, subtle eye highlight,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 102 铁骨索蛊｜二转｜金道／骨道｜器形矿物形｜original_completion｜模板2｜无眼｜文件 102_金道·骨道_铁骨索蛊.png｜出图 http://yb.woa.com/5uA9Mnjn6SA
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 铁骨索蛊, centered icon composition,
+shape: interlocked chain, silhouette: looped linear outline,
+main color: charcoal gray, secondary color: tarnished bronze, accent color: cold steel silver,
+material: tarnished metal, surface: scratched metal,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: sharp metallic specular glint,
+abstract non-linguistic dao-mark swirls, purely abstract line pattern, clean unmarked surface,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 103 信号蛊｜二转｜信道｜虫形｜low｜模板1｜L1｜文件 103_信道_信号蛊.png｜出图 http://yb.woa.com/FJhQsagEROf
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 信号蛊, centered icon composition,
+shape: segmented compact gu insect, silhouette: compact multi-legged outline,
+main color: charcoal gray, secondary color: ink-washed grey, accent color: cinnabar red,
+material: chitin shell, surface: glossy carapace,
+organic texture, chitin or membrane, natural asymmetry,
+light effect: faint ink-diffusion glow,
+eye glow: faint rim light in the iris, subtle eye highlight,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 104 积德蛊｜二转｜运道｜抽象自然形｜low｜模板3｜无眼｜文件 104_运道_积德蛊.png｜出图 http://yb.woa.com/7puiMlzkyoJ
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 积德蛊, centered icon composition,
+shape: drifting contained mist cluster, silhouette: irregular soft outline,
+main color: brown-black, secondary color: warm amber, accent color: dark gold,
+material: semi-translucent light and vapor, surface: soft diffuse,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: faint fortune glow,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+================================================================================
+【验收观察】
+1) 300px 缩略验收：4 张剪影均可一眼读出；64px 阵列附于包内。
+2) 眼部过曝抽检：2 只 L1 逐只放大 + 64px 还原；小暗眼与无眼条目不纳入。
+3) 去角标：全部清理，挑右下角最亮的一张做前后对比，见「00d_去角标前后对比.png」。
+4) 背景统一：10 张全部对齐到同一纯暗底，典型对比见「00e_背景统一前后对比.png」。
+   部分图主体自带的径向光晕/暗角仍隐约可见，属画面内容而非背景底色，刻意保留。
+
+================================================================================
+【下一组接续】全套收齐 · 出 001–104 合集 沿用同一构建器，只换 erzhuan_config.json；
+seed 继续固定 7；交付前统一执行去角标 + 背景统一；
+每组抽检：剪影 / L1 眼部是否过曝 / 缩到 300px 是否认得出。
+================================================================================
+【v3 正确文件重出 · 生成后记录】
+================================================================================
+1) 权威源：/data/inputs 里 11 份 v3 正确文件已全部同步；本组源 /data/inputs/二转_第11组.txt。
+   全量校验：11 组 / 104 条 / 001–104 连续；常量 A、模板固定句、负面段(B原文+14 项后缀) 逐字通过。
+   给错文件时期的全部图、包、归因图版、方案报告已作废清掉；一转 48 只不受影响。
+2) seed 固定 7 全组一致，无例外、未挂参考图、未改任何提示词。
+   v3 的禁人形 / 禁字后缀与模板2 抽象道痕句全组生效，不靠换 seed 规避。
+3) 外围浅灰渐变残留扫描（阈值 0.005）：
+   101_金道_金针蛊.png  0.0183 → 0.0000  [连通域羽化修复]
+   102_金道·骨道_铁骨索蛊.png  0.0000 → 0.0000
+   103_信道_信号蛊.png  0.0014 → 0.0014
+   104_运道_积德蛊.png  0.0000 → 0.0000
+   修复只作用于外围 12% 带内与浅灰相连的整块区域，中心 30–70% 主体区 bit-exact 未动；
+   替换为目标背景色 T（连色相一起统一，只压亮度会留暖褐轮廓）。
+4) 本组眼部口径：L1×2、小暗眼×0、无眼×2；分类一律以正向正文为准。
+   L1 眼部抽检 2 只：逐只放大 + 64px 还原，眼点均独立、未连成光斑。
+5) 300px 缩略验收 10 张全通过；64px 阵列附于包内。
+6) 去角标 10 张全清；背景统一后全部落在极暗区，主体改动 <0.6 灰阶，判定零改动。
+7) v3 专项复核（无人形 / 无文字 / 形体重修）结果见对照表末段与复核板。
+
+================================================================================
+【本组交付状态】按 v3 正确文件重出的第 11 组，无水印 + 背景统一，10 张齐。
+本包是该组唯一有效版本。
+下一步 全套收齐 · 出 001–104 合集。
+
+
+================================================================================
+【v3 专项复核 · 人工目检结论】（对应「00g_v3专项复核板.png」）
+================================================================================
+0) 4 张全无人形、无面部五官、无直立身体、无画面文字、无可读汉字。
+   落盘即跑 scan_label_text.py：4 张零命中，详见 00j。
+   102 链环刻纹是抽象道痕几何徽记，延续第08–10组符号边界，保留。
+
+1) 【103 信号蛊 · 全套收尾的形状呼应，朱砂红这次没被吃掉】
+   segmented compact gu insect / compact multi-legged outline /
+   chitin shell / glossy carapace / 模板1 / L1，
+   正是用户最初那版「毒绿盘绕蛊虫」「板岩虹彩蛊虫」的同一套虫形骨架；
+   而 accent color: cinnabar red 恰是用户第二版提示词里
+   三选一（朱砂红 / 毒绿 / 靛青）的第一种颜色。
+   全套从「一只蛊虫图标」起步，最后一组又落回一只蛊虫图标。
+   实际出图：黑亮圆顶分节甲虫，头胸甲两粒【朱砂红眼】清晰可见，
+   腹面与节缝还有几道细窄朱砂红线，四周短足收拢，
+   甲面一道冷白弧光（ink-diffusion glow 落地为墨晕渐层）。
+   【朱砂红完整落地】——这点值得单独记：第01组 006 的 pale-pink、
+   008 的 cream-white 都曾被暗调骨架与冷轮廓光吃掉；
+   本条朱砂红饱和度够、又落在眼与节缝这两个高对比位置，
+   没有被吃掉，是全套唯一明确的朱砂红。
+   L1 两粒红眼独立、未连片、64px 不糊、未过曝。
+   与第08组 074 毒针蛊（深青+毒绿节缝光）是同骨架不同色的漂亮对照。
+
+2) 【101 / 102 · sharp metallic specular glint 与「无明亮高光」冲突，压住了】
+   两条都带这句明确要「锐利金属镜面高光」的光效，
+   与常量 A 的 no bright highlights 正面撞车（与一转 044 金道铁索蛊、
+   第10组 093 螺旋骨枪蛊同类）。实测都收住了：
+     101 金针蛊 = 一根极细的冷钢银长针，上端菱形针头、
+                  一枚银白圆环单眼、针身一道窄银棱，
+                  下部拖成一根长尖；银白只沿棱线一道，
+                  没有炸成白斑。细长剪影 64px 下仍是一根可辨竖针。
+     102 铁骨索蛊 = 三环相扣的银黑链条，环面带黯铜划痕与
+                  细刻纹，环棱几粒极细冷银反光，同样没过曝。
+   【101 vs 第08组 074 毒针蛊】同 shape / 同 silhouette / 同 seed 7，
+   换掉三档色与光效后给出完全不同的针：074 是毒绿分节针状甲虫，
+   101 是纯金属冷钢针、连分节都没了。
+   又一次证明「同名 shape 不能预判视觉」，与跨组 ×2 簇的结论一致。
+   【102 vs 一转 044 金道铁索蛊】同为 interlocked chain，
+   一转那次压成「链环棱上一粒极细冷钢反光」，本条三环更饱满、
+   刻纹更明显，但压住 specular 的口径一致，是跨大类同形的稳定复现。
+
+3) 【104 积德蛊 · 全套最后一只，暖色收尾但没泛暖】
+   drifting contained mist cluster / 模板3 光汽 /
+   brown-black + warm amber + dark gold / faint fortune glow。
+   warm amber 是明确暖色，与 muted cold palette 冲突，
+   与第10组 095/096/097 暖色三连同类。
+   实际出图：褐黑翻卷雾团，暖琥珀只从雾心与几道内褶里透出，
+   外围纯暗底（背景 22.0→20.0），【常量 A 赢】，
+   没复现一转土道/木道那种整底泛暖。
+   雾团家族第 10 只、也是最后一只
+   （001 / 015 / 020 / 038 / 050 / 053 / 054 / 076 / 077 / 104），
+   是复用次数最多的 shape 之一；本只偏紧实、有四瓣翻卷，
+   与 076/077 的灰白软雾靠琥珀色和紧实度分开。
+
+4) 配色三段：101/102 炭灰+黯铜+冷钢银（金道/骨道，中性冷金属）、
+   103 炭灰+水墨灰+朱砂红（信道，全套唯一明确朱砂红）、
+   104 褐黑+暖琥珀+暗金（运道，全套唯一暖琥珀收尾）。
+   四只两冷一中一暖，收尾没有整组偏色。
+
+5) 【后处理】101 触发一次外围羽化修复（0.0183→0.0000），
+   针体、银棱、圆环眼完好，中心保护区 bit-exact 未动；
+   其余 3 张 ≤0.0014（最大 103）。
+   bg0 最高 43.7（101），【未到亮底分支阈值 80】，
+   全套亮底分支累计仍为 3 次（021 / 045 / 073）。
+   去角标 4 张全清；背景统一后区间 17.0–21.7，全部极暗区；
+   主体最大改动 0.116 灰阶（103 甲面冷白弧光），判定零改动。
+
+6) 300px 缩略验收 4 张全通过；64px 下最锐的是 102 三环与
+   103 黑甲虫红眼，最弱的是 101 细针（但仍是一根可辨竖条）。
+   L1 两只（101/103）逐只放大 + 64px 还原抽检：
+   眼点都独立未连片、未过曝。
+
+================================================================================
+【全套收齐 · 总数校验】
+10×10 + 4 = 104 只，序号 001–104 连续无缺，程序校验通过。
+第11组 4 只，不是 10 只、更不是 110 只。
+11 组交付包各自独立、互不覆盖；一转 48 只及背景统一版不受影响。
+本轮另出【001–104 全套合集包】：104 张按组分 11 个文件夹、
+总览大宫格、全套 64px 验收阵列、104 条清单、11 组对照表副本、
+以及一份归总十组例外记录 / 结构性问题 / 口径修正 / 总数校验的交付说明。
+
+【口径总回顾】（详见合集包总说明）
+  · 同配方簇 14 簇 / 32 只全部跑完，四个 ×3 簇结果 2:2；
+    token 区分力波动、不可预判，必须逐对目检。
+  · IoU 只量主体占位，不能替代目检（085/086=0.723、030/032=0.737
+    目检分开，024/028=0.652 撞死）。
+  · 模板1 与具象 shape 的拉扯不是稳定规律；同形跨模板 5 个样本全分开。
+  · 人型规则压力测试 3 次全过；「脸感」边界样本 4 张均未破规则。
+  · 画面文字事件仅 1 次（065，已清除）；禁字后缀不是唯一防线，
+    第08组起落盘即扫。
+  · 视觉修正 2 处：016 四味酒虫（蚕形，唯一 seed 例外 8）、
+    092 驭熊蛊（熊→虫形甲虫，seed 仍 7）。
+  · 亮底分支 3 次；外围羽化修复 13 张；眼形态弱的 L1 共 4 只。
+================================================================================

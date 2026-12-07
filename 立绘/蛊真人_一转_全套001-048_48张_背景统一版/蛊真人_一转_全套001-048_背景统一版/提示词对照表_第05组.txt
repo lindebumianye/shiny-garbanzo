@@ -1,0 +1,266 @@
+《蛊真人》AI 生图提示词 v2 · 一转 · 第 05 组（共 5 组）｜册内序号 041–048
+首只 忆念蛊 ｜ 末只 死胎蛊 ｜ 本组 8 只
+分步进度：第 4 步 / 共 4 步（第02组→第03组→第04组→第05组）—— 本组完成后全套 48 只收齐
+交付状态：8 张 1:1 原图，已清除右下角角标（局部像素修复，主体/笔触/配色零改动）；本包即干净版。
+源文件：/data/inputs/一转_第05组.txt —— 程序逐字解析源文档，零手工转抄。
+seed：固定 7，与第 01/02 组一致（便于跨组复现）；未挂参考图，纯文生图，常量 A 未改动。
+全套实际 48 只（001–048），第 05 组仅 8 只。
+
+================================================================================
+【全局正向常量 A】逐字固定（{name} 为唯一代入位）
+================================================================================
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated {name}, centered icon composition,
+
+plain dark background, strong contrast, minimal fine details, readable as small icon
+
+================================================================================
+【全局负面常量 B】逐字固定
+================================================================================
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+================================================================================
+【三套模板固定句】按形态类别选用，逐字固定
+================================================================================
+模板1 虫形        ：organic texture, chitin or membrane, natural asymmetry,
+模板2 器形矿物形  ：crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+模板3 抽象自然形  ：non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+
+眼部 L1 原文      ：eye glow: faint rim light in the iris, subtle eye highlight,
+无眼条目：整行省略 eye glow，不写任何眼部词。
+
+================================================================================
+【本组执行适配记录】
+================================================================================
+1) 提示词直接由源文档 [正向提示词] / [负面提示词] 两段逐字读出并校验：
+   每条均以常量 A 开头、以 A 尾句收束，含所属模板固定句，负面段与 B 完全一致。
+2) 出图接口无独立负面词通道：B 以 "Exclude: " + 原文逐字附于每条正向提示词末尾，未增删一词。
+3) 中文外观描述、活性标记、依据摘要、形态类别、等级均为参考，未并入英文提示词；
+   仅保留文档自带的 isolated {蛊名}。
+4) 模板分布：模板1×1、模板2×2、模板3×5。
+5) 眼部：1 条 L1（045）写入眼部原文；其余 7 条整行省略。
+   B 中 full glowing eyes / blinding eye glow 同步压制，已出「00c_L1眼部过曝抽检.png」逐只抽检。
+6) 画幅 1:1；先落 1024px 级原图，再按文档做 300px 缩略验收，另附 64px 更严参考。
+7) 负面词虽含 watermark / logo / text，出图侧仍叠右下角角标，故「落盘即清」为固定工序。
+
+================================================================================
+【变量表快照】本组真正变化的字段（照源文档，未改写）
+================================================================================
+序号 蛊名｜流派｜形态·模板·等级｜shape / silhouette / 三档颜色 / material / surface / light_effect / 眼部
+
+041 忆念蛊｜智道｜抽象自然形·模板3·original_completion｜resonant ring / concentric line outline / dark indigo, secondary color: muted blue-gray, accent color: cold white / contained light / faint vibration / faint thought-spark glow / 无眼
+042 改良蛊｜炼道｜器形矿物形·模板2·original_completion｜carved compact vessel-like solid / angular compact outline / ink black, secondary color: soot black, accent color: furnace orange / carved stone or metal / matte engraved / furnace inner glow through vents / 无眼
+043 血瑰蛊｜血道｜抽象自然形·模板3·low｜tangled crimson threads / thin spiky thread outline / ink black, secondary color: dark oxblood, accent color: fresh crimson / semi-translucent blood fluid / wet thread-like / faint red vein light / 无眼
+044 镇魔铁索蛊｜金道｜器形矿物形·模板2·low｜interlocked chain / looped linear outline / charcoal gray, secondary color: tarnished bronze, accent color: cold steel silver / tarnished metal / scratched metal / sharp metallic specular glint / 无眼
+045 一胎蛊｜人道｜虫形·模板1·low｜rounded cocoon / smooth oval outline / brown-black, secondary color: dark leather brown, accent color: amber / chitin shell / glossy carapace / faint lantern-warm inner glow / L1
+046 多胎蛊｜人道｜抽象自然形·模板3·original_completion｜rounded cocoon / smooth oval outline / brown-black, secondary color: dark leather brown, accent color: amber / semi-translucent light and vapor / soft diffuse / faint lantern-warm inner glow / 无眼
+047 安胎蛊｜人道｜抽象自然形·模板3·original_completion｜rounded cocoon / smooth oval outline / brown-black, secondary color: dark leather brown, accent color: amber / semi-translucent light and vapor / soft diffuse / faint lantern-warm inner glow / 无眼
+048 死胎蛊｜人道｜抽象自然形·模板3·original_completion｜rounded cocoon / smooth oval outline / brown-black, secondary color: dark leather brown, accent color: amber / semi-translucent light and vapor / soft diffuse / faint lantern-warm inner glow / 无眼
+
+================================================================================
+【本组结构性问题（源文档推导所致，按逐字套用执行，未擅自改写）】
+================================================================================
+A) 【本组最突出，也是全套最后一个大簇】046 多胎蛊 / 047 安胎蛊 / 048 死胎蛊
+   三条变量逐字一致：rounded cocoon / smooth oval outline / brown-black + dark leather brown
+   + amber / semi-translucent light and vapor / soft diffuse / faint lantern-warm inner glow /
+   模板3 / 无眼。固定 seed 7 下仅靠 isolated {蛊名} 的 token 区分，预计三张高度相似。
+   与第03组 024/026（撞死）、第04组 033/035（没撞死）构成完整对照，
+   再次印证「靠蛊名拉差异」是不稳定手段。若要三只各自成立，
+   需在描述文件给 046/047/048 补差异变量（如 046 多卵并列、047 环护、048 裂壳），
+   本组按「未改写、未跨条拼接」逐字执行。
+B) 045 一胎蛊 与 046–048 是「同形不同质」：同为 rounded cocoon / smooth oval outline /
+   同三档颜色 / 同光效，但 045 走模板1（chitin shell / glossy carapace / L1 眼），
+   046–048 走模板3（半透光雾 / 无眼）。可辨性高于 A 项三只彼此之间。
+   045 是本组唯一 L1 发光眼条目。
+C) 044 镇魔铁索蛊 的 light effect 为 sharp metallic specular glint，
+   与常量 A 的 muted cold palette / minimal fine details 及整体暗调骨架存在张力；
+   负面常量 B 中并无 no bright highlights 一类词可压制。
+   出图需看是否炸出白斑；本组按逐字执行，不补负面词。
+D) 041 忆念蛊 的 resonant ring / concentric line outline 与第03组 027 画意蛊 同配方，
+   仅三档颜色（dark indigo / muted blue-gray / cold white vs charcoal gray / ink-washed grey /
+   cinnabar red）与光效（thought-spark vs ink-diffusion）不同。跨组同形，上一步已预告。
+E) 043 血瑰蛊 的 tangled crimson threads / thin spiky thread outline 是全套少见的
+   「细线型」剪影，64px 下最容易糊，需单独目检。
+F) 模板分布：本组 8 只 = 模板1×1（045 一胎蛊）、模板2×2（042 改良蛊、044 镇魔铁索蛊）、
+   模板3×5（041 忆念蛊、043 血瑰蛊、046 多胎蛊、047 安胎蛊、048 死胎蛊）。
+
+================================================================================
+【跨组同配方与口径预告】
+================================================================================
+全套 5 组 → 48 只（001–048），第 05 组仅 8 只；非 50 只。
+此前四册旧体系共 40 张已归档作废，不并入 001–048 序列。
+【全套已知同配方簇汇总（源文档变量逐字一致，均未擅自改写）】
+  第01组 005/006/007/009 风道四涡（v2 版为 005/006/007/009 四条 vortex coil）
+  第02组 018/019 月牙近亲（同色同光效，仅 silhouette/material/模板不同）
+  第03组 024/026 玉皮·石皮（实测几乎双胞胎，靠背景明度分开）
+  第04组 033/035 三叶草枝（实测未撞死）、032/037 雾团（同形不同色）
+  第05组 046/047/048 三枚茧（本轮验证）
+  跨组：020 水箭蛊 ↔ 021 溪流蛊（liquid ribbon）；012/032/037（mist cluster）；
+         027 画意蛊 ↔ 041 忆念蛊（resonant ring）
+【全套待办】背景明度分化（纯暗底 vs 浅灰/灰褐底）贯穿五组，
+  根因为模板2 faint internal luminescence 与模板3 contained glow 叠加各条 light effect
+  后被解成整底提亮，常量 A 尾部 plain dark background 未改动、未补硬约束。
+  可选统一方案：挂 001 或 010 作风格锚走 img2img 差分 / 描述文件补纯暗底硬约束
+  （会改动常量 A，需用户授权）/ 后期只压暗背景不动主体。
+【局部重做】第04组 031 臭屁肥虫（两次加肥）、038 酒虫（先柔膜后按用户新提示词
+  重出为白玉逗号蚕）已替换入第04组包；源文档其余字段一字未动。
+
+================================================================================
+【逐条完整提示词】（正向逐字 + 负面 B 逐字）
+================================================================================
+◆ 041 忆念蛊｜一转｜智道｜抽象自然形｜original_completion｜模板3｜无眼｜文件 041_智道_忆念蛊.png｜出图 http://yb.woa.com/1mbUL7bH7LW
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 忆念蛊, centered icon composition,
+shape: resonant ring, silhouette: concentric line outline,
+main color: dark indigo, secondary color: muted blue-gray, accent color: cold white,
+material: contained light, surface: faint vibration,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: faint thought-spark glow,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 042 改良蛊｜一转｜炼道｜器形矿物形｜original_completion｜模板2｜无眼｜文件 042_炼道_改良蛊.png｜出图 http://yb.woa.com/5FFHpMk58Ez
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 改良蛊, centered icon composition,
+shape: carved compact vessel-like solid, silhouette: angular compact outline,
+main color: ink black, secondary color: soot black, accent color: furnace orange,
+material: carved stone or metal, surface: matte engraved,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: furnace inner glow through vents,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 043 血瑰蛊｜一转｜血道｜抽象自然形｜low｜模板3｜无眼｜文件 043_血道_血瑰蛊.png｜出图 http://yb.woa.com/1AGElPxqmq4
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 血瑰蛊, centered icon composition,
+shape: tangled crimson threads, silhouette: thin spiky thread outline,
+main color: ink black, secondary color: dark oxblood, accent color: fresh crimson,
+material: semi-translucent blood fluid, surface: wet thread-like,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: faint red vein light,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 044 镇魔铁索蛊｜一转｜金道｜器形矿物形｜low｜模板2｜无眼｜文件 044_金道_镇魔铁索蛊.png｜出图 http://yb.woa.com/IOES6CvM8mH
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 镇魔铁索蛊, centered icon composition,
+shape: interlocked chain, silhouette: looped linear outline,
+main color: charcoal gray, secondary color: tarnished bronze, accent color: cold steel silver,
+material: tarnished metal, surface: scratched metal,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: sharp metallic specular glint,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 045 一胎蛊｜一转｜人道｜虫形｜low｜模板1｜L1｜文件 045_人道_一胎蛊.png｜出图 http://yb.woa.com/5X1ukYGHY7c
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 一胎蛊, centered icon composition,
+shape: rounded cocoon, silhouette: smooth oval outline,
+main color: brown-black, secondary color: dark leather brown, accent color: amber,
+material: chitin shell, surface: glossy carapace,
+organic texture, chitin or membrane, natural asymmetry,
+light effect: faint lantern-warm inner glow,
+eye glow: faint rim light in the iris, subtle eye highlight,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 046 多胎蛊｜一转｜人道｜抽象自然形｜original_completion｜模板3｜无眼｜文件 046_人道_多胎蛊.png｜出图 http://yb.woa.com/9Man5EYxO43
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 多胎蛊, centered icon composition,
+shape: rounded cocoon, silhouette: smooth oval outline,
+main color: brown-black, secondary color: dark leather brown, accent color: amber,
+material: semi-translucent light and vapor, surface: soft diffuse,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: faint lantern-warm inner glow,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 047 安胎蛊｜一转｜人道｜抽象自然形｜original_completion｜模板3｜无眼｜文件 047_人道_安胎蛊.png｜出图 http://yb.woa.com/6J4G2PZcQq5
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 安胎蛊, centered icon composition,
+shape: rounded cocoon, silhouette: smooth oval outline,
+main color: brown-black, secondary color: dark leather brown, accent color: amber,
+material: semi-translucent light and vapor, surface: soft diffuse,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: faint lantern-warm inner glow,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+◆ 048 死胎蛊｜一转｜人道｜抽象自然形｜original_completion｜模板3｜无眼｜文件 048_人道_死胎蛊.png｜出图 http://yb.woa.com/1tMzImj72qt
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 死胎蛊, centered icon composition,
+shape: rounded cocoon, silhouette: smooth oval outline,
+main color: brown-black, secondary color: dark leather brown, accent color: amber,
+material: semi-translucent light and vapor, surface: soft diffuse,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: faint lantern-warm inner glow,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns
+
+================================================================================
+【验收观察】
+1) 300px 缩略验收：8 张剪影均可一眼读出；64px 阵列附于包内。
+2) 眼部过曝抽检：1 只 L1 逐只放大 + 64px 还原，见「00c_L1眼部过曝抽检.png」。
+3) 去水印：全部清理，挑右下角最亮的一张做前后对比，见「00d_去水印前后对比.png」。
+4) 背景分化：沿用第01/02组观察——模板2 的 faint internal luminescence 与模板3 的 contained glow
+   叠加各条 light effect 后，部分条目会整底提亮；常量 A 尾部 plain dark background 未改动，
+   故本组仍按「逐字套用」执行、不自行补硬约束。全套 48 张收齐后可统一处理。
+
+================================================================================
+【下一组接续】全套 48 只收齐，下一步出 001–048 合集包（含总览大宫格与五组对照表归总） 沿用同一构建器，只换 group_config.json；
+seed 继续固定 7；交付前统一执行右下角去水印；
+每组合并时按文档抽检：剪影 / 眼部是否过曝 / 缩到 300px 是否认得出。
+================================================================================
+【生成后实锤观察】（对上面「结构性问题」的实际验证）
+================================================================================
+1) 046 / 047 / 048 三条变量逐字一致，实测结果**部分撞车**：
+   046 多胎蛊 —— 浅灰褐底 + 画面占比极大的深色椭圆环，琥珀内光在环心；
+   047 安胎蛊、048 死胎蛊 —— 均为纯暗底 + 深色椭圆茧 + 中部琥珀内光，
+   两张几乎双胞胎，仅内光形状与茧面褶皱略有差别。
+   也就是说三只里 047/048 撞死、046 因「背景明度 + 主体占比」被意外拉开。
+   与第03组 024/026（靠底色分开）、第04组 033/035（靠蛊名 token 分开）合起来看，
+   全套已完整证明：固定 seed 下靠 isolated {蛊名} 拉差异**不可靠**，三种结果都出现过。
+   045 一胎蛊 因走模板1 + L1 琥珀眼，与三只雾茧明显可分。
+
+2) 044 镇魔铁索蛊 的 sharp metallic specular glint 没有炸成白斑：
+   链环棱上有银白反光点，但收在窄边里，整体仍是暗调，判定未过曝。
+   C 项担心的「无负面词可压制」在本轮未翻车。
+
+3) 043 血瑰蛊 是全套少见的细线型剪影，300px 下红脉可辨、64px 下缩成一枚暗红尖刺团，
+   仍能读出「有个带刺的东西」，未糊成噪点，E 项通过。
+
+4) 041 忆念蛊 与第03组 027 画意蛊 同配方已验证：都是同心环，
+   但 041 是冷蓝白双层环、027 是墨灰环带一点朱红，属「同形不同色」，可辨。
+
+5) 背景分化：本组 6 张纯暗底（041/042/043/044/045/047）、
+   2 张浅灰/灰褐底（046/048）。是五组里暗底占比最高的一组。
+
+6) 300px 缩略验收 8 张全通过；64px 阵列里最弱的是 041 忆念蛊（同心环缩成灰点）
+   与 043 血瑰蛊（细线簇），但仍可辨轮廓。
+
+7) 045 一胎蛊 是本组唯一 L1：单粒琥珀色眼、独立不连片、64px 还原后不抢主体，
+   「00c_L1眼部过曝抽检.png」按 1 只重做，判定未过曝。
+
+8) 去水印：8 张全清，修复像素 3020–3059。取样 046 多胎蛊（本组最亮浅灰褐底）——
+   对比图左侧「元宝 AI生成」角标完整、右侧文字消失；该图右下角恰有主体大椭圆的弧形边界
+   穿过留白区，清理只针对亮字、弧形边界原样保留，无补痕。
+
+================================================================================
+【收尾状态】本组完成后 001–048 全套 48 只收齐，合集包已同步生成，
+           见 /data/workspace/蛊真人_一转_全套001-048_48张_无水印.zip。
+           上方「下一组接续」所指的合集步骤至此已完成。

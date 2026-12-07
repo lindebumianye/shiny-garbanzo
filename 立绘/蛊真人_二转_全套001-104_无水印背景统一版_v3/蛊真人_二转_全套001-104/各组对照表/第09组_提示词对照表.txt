@@ -1,0 +1,524 @@
+《蛊真人》AI 生图提示词 v2 · 二转 · 第 09 组（共 11 组）｜册内序号 081–090
+首只 花苞蛊 ｜ 末只 蝎子屎蛊 ｜ 本组 10 只
+分步进度：第 9 步 / 共 11 步（第01–08组已交付；本轮第09组）
+交付状态：10 张 1:1 原图，已清除右下角角标 + 背景统一（同一纯暗底）；本包即干净对齐版。
+源文件：/data/inputs/二转_第09组.txt —— 用户本次贴出的 v3 正确文件，程序逐字解析，零手工转抄。
+seed 固定 7 全组一致（无例外）；1:1 方图；纯文生图、未挂参考图；常量 A 全程未改动。
+背景参数与一转最终版完全一致：T=(20,22,24)、t0=12/t1=50、只压暗不提亮、主体零改动。
+
+================================================================================
+【全局正向常量 A】逐字固定（{name} 为唯一代入位）
+================================================================================
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated {name}, centered icon composition,
+
+plain dark background, strong contrast, minimal fine details, readable as small icon
+
+================================================================================
+【负面段】全局常量 B 原文 + 本组单条追加后缀（逐字）
+================================================================================
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+  说明：v3 新规则在 B 原文后逐字追加禁人形 6 项 + 禁字 8 项；全局常量 B 本身一字未改。
+
+================================================================================
+【三套模板固定句】按形态类别选用，逐字固定
+================================================================================
+模板1 虫形        ：organic texture, chitin or membrane, natural asymmetry,
+模板2 器形矿物形  ：crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+模板3 抽象自然形  ：non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+
+眼部 L1 原文      ：eye glow: faint rim light in the iris, subtle eye highlight,
+无眼条目：整行省略 eye glow，不写任何眼部词。
+小暗眼条目（v3 新增）：写 two tiny dark eyes without glow，不发光、不纳入 L1 过曝抽检。
+
+================================================================================
+【本组执行适配记录】
+================================================================================
+1) 提示词由源文档 [正向提示词] / [负面提示词] 两段逐字读出并校验：
+   每条以常量 A 开头、以 A 尾句收束，含所属模板固定句；负面段以 B 原文开头且全组逐字一致。
+2) 出图接口无独立负面词通道：负面段以 "Exclude: " + 原文逐字附于每条正向末尾，未增删一词。
+3) 中文外观描述 / 活性标记 / 依据摘要 / 形态类别 / 等级均为参考，不并入英文提示词；
+   仅保留文档自带的 isolated {蛊名}。
+4) 模板分布：模板1×4、模板2×4、模板3×2。
+5) 眼部：L1×4（083、088、089、090）写入眼部原文并逐只抽检；小暗眼×0、无眼×6。
+   眼部分类一律以 [正向提示词] 正文为准：有 eye glow 原文判 L1、
+   有 eyes without glow 判小暗眼、两者皆无判无眼；清单列与正文不一致时按正文执行。
+6) 文件名流派字段的全角斜杠「／」替换为「·」，避免与路径分隔符冲突；对照表内保留原样。
+7) 处理顺序：原始带角标 → 去角标 → 背景统一 → 交付。先去角标再统一，
+   避免亮字被当作背景压暗后残留暗痕。
+8) 背景区间 15.3–21.3（全部 <22 极暗区）；主体最大改动 0.109 灰阶，判定零改动。
+
+================================================================================
+【变量表快照】本组真正变化的字段（照源文档，未改写）
+================================================================================
+序号 蛊名｜流派｜形态·模板·等级｜shape / silhouette / 三档颜色 / material / surface / light_effect / 眼部
+
+081 花苞蛊｜木道｜器形矿物形·模板2·medium｜closed flower bud / smooth oval outline / deep teal, secondary color: moss green, accent color: leaf jade / waxy petal / matte waxy / faint verdant bioluminescence / 无眼
+082 芳沙泥蛊｜木道／土道｜抽象自然形·模板3·original_completion｜piled grit cone / low conical outline / deep teal, secondary color: moss green, accent color: leaf jade / semi-translucent light and vapor / soft diffuse / faint verdant bioluminescence / 无眼
+083 莲俑蛊｜木道｜虫形·模板1·original_completion｜small glazed ceramic beetle / compact domed outline / deep teal, secondary color: moss green, accent color: leaf jade / glazed ceramic shell / matte glazed / faint verdant bioluminescence / L1
+084 蛇信蛊｜变化道｜抽象自然形·模板3·low｜coiled serpent / long coiled outline / deep teal, secondary color: muted blue-gray, accent color: cold violet / semi-translucent light and vapor / soft diffuse / shifting iridescent rim light / 无眼
+085 青鬃蛊｜变化道｜器形矿物形·模板2·original_completion｜carved compact vessel-like solid / angular compact outline / deep teal, secondary color: muted blue-gray, accent color: cold violet / carved stone or metal / matte engraved / shifting iridescent rim light / 无眼
+086 鬃泥蛊｜变化道／土道｜器形矿物形·模板2·original_completion｜carved compact vessel-like solid / angular compact outline / deep teal, secondary color: muted blue-gray, accent color: cold violet / carved stone or metal / matte engraved / shifting iridescent rim light / 无眼
+087 鬃甲蛊｜变化道｜器形矿物形·模板2·original_completion｜domed carapace plate / domed plated outline / deep teal, secondary color: muted blue-gray, accent color: cold violet / chitin shell / glossy carapace / shifting iridescent rim light / 无眼
+088 鱼鳞蛊｜变化道｜虫形·模板1·medium｜streamlined fish / tapered finned outline / deep teal, secondary color: muted blue-gray, accent color: cold violet / scale and slime / wet glossy / shifting iridescent rim light / L1
+089 鳞甲蛊｜变化道｜虫形·模板1·low｜domed carapace plate / domed plated outline / deep teal, secondary color: muted blue-gray, accent color: cold violet / chitin shell / glossy carapace / shifting iridescent rim light / L1
+090 蝎子屎蛊｜奴道｜虫形·模板1·low｜segmented scorpion / curled-tail outline / charcoal gray, secondary color: ash gray, accent color: dark gold / chitin shell / glossy carapace / faint collar-rune glow / L1
+
+================================================================================
+【本组结构性问题 / v3 变化说明（按逐字套用执行，未擅自改写）】
+================================================================================
+【本组构成】模板1 虫形×4（083/088/089/090，全部 L1）、
+模板2 器形×4（081/085/086/087）、模板3 抽象自然形×2（082/084）。
+L1×4、零小暗眼、无眼×6。seed 固定 7 全组一致；纯文生图、未挂参考图、
+常量 A 与负面段逐字未改；10 条负面段逐字一致（457 字符：B 原文 + 14 项后缀）。
+081/085/086/087 四条模板2 带抽象道痕句，与第05组（5 条）并列文字规则重点组。
+
+A) 【085 / 086 雕件 · 上一轮口误更正后的本组复核，×2 簇】
+   两条变量逐字完全一致：carved compact vessel-like solid /
+   angular compact outline / deep teal + muted blue-gray + cold violet /
+   carved stone or metal / matte engraved / 模板2 /
+   shifting iridescent rim light / 抽象道痕句 / 无眼 / seed 7。
+   唯一差异是 isolated {蛊名}：青鬃蛊、鬃泥蛊（086 流派写变化道／土道，
+   但三档颜色未含土色）。
+   【上一轮更正】第08组交付说明曾误把这簇写成「跨组」，
+   实际 085/086 都在第09组内，是同组 ×2 簇。
+   carved compact vessel-like solid 骨架已出现 7 次：
+   037 臭酒蛊 / 039 酒屁蛊 / 040 土堆蛊 / 042 岳引蛊 / 069 归元引蛊 /
+   075 炼阵蛊 / 085 青鬃蛊 + 086 鬃泥蛊。前五只各自可辨，
+   本组两只同变量同 seed，看能否延续「同骨架异辨识」还是撞死。
+
+B) 【087 / 089 同 shape 跨模板 · 本组最干净的一组对照】
+   两只 shape/silhouette/三档颜色/材质/表面/光效逐字一致：
+     domed carapace plate / domed plated outline /
+     deep teal + muted blue-gray + cold violet /
+     chitin shell / glossy carapace / shifting iridescent rim light。
+   差别只在模板与眼：
+     087 鬃甲蛊 = 模板2 → crystalline or metallic surface,
+       dao-mark engraving, faint internal luminescence, still but alive,
+       + 抽象道痕句，无眼；
+     089 鳞甲蛊 = 模板1 → organic texture, chitin or membrane,
+       natural asymmetry, + L1 眼部原文。
+   与第03组 021/022、第06组 054/055、第07组 067/036 同类，
+   是「同形跨模板」第 4 个样本；重点看模板固定句能否把两只拉开。
+
+C) 【088 鱼鳞蛊 · 上一轮预告的模板1 拉扯】
+   shape: streamlined fish / silhouette: tapered finned outline /
+   material: scale and slime / surface: wet glossy（明确的鱼+湿鳞），
+   却套模板1 虫形固定句 organic texture, chitin or membrane,
+   natural asymmetry + L1 眼部原文。
+   与第05组 044（玉板→甲壳）、第06组 055（影雾→甲壳）、
+   第07组 067（涟漪环→球）、第08组 074（细针→分节针虫）同一机制。
+   看这次是「完整鱼形」还是「被压成甲壳/鳞片团」，
+   以及 `scale and slime / wet glossy` 与常量 A「无明亮高光」会不会打架。
+
+D) 【083 莲俑蛊 · 人型规则第 2 次压力测试】
+   蛊名带「俑」，但 shape 是 small glazed ceramic beetle /
+   compact domed outline / glazed ceramic shell / matte glazed，
+   套模板1 + L1 眼，正向词完全没有 humanoid。
+   第07组 070 死傀蛊 同规格（glazed ceramic beetle）已全过，
+   本条看是否稳定；与第01组 010 三气俑蛊（v3 已修为釉陶甲虫）、
+   一转 036 草傀蛊（旧版蒙面稻草人）同类。
+
+E) 【090 蝎子屎蛊 · 蛊名字面 vs shape】
+   shape: segmented scorpion / silhouette: curled-tail outline，
+   蛊名却带「屎」。三档颜色 charcoal gray + ash gray + dark gold
+   （奴道），光效 faint collar-rune glow（颈环符文光）。
+   看蝎尾卷曲字面能否落地、会不会被蛊名带出污物/颗粒意象；
+   与第08组 078 焦雷土豆蛊（土豆字面）、第05组 046 磐石蛊
+   （蛊名压过光尘）同属「蛊名 vs 字段」观察。
+   curled-tail outline 与一转毒绿蛊虫的 coiled 轮廓有跨大类共鸣。
+
+F) 081 花苞蛊 是【waxy petal / matte waxy 套模板2 crystalline 固定句】
+   的拉扯（软蜡质花瓣 vs 晶质金属表面 + 刻纹）；
+   082 芳沙泥蛊 是 piled grit cone / low conical outline 套模板3 光汽
+   （沙砾堆 vs 半透明光汽）；084 蛇信蛊 是 coiled serpent /
+   long coiled outline 套模板3 光汽（盘蛇 vs 光雾）。
+   三只都是「具象 shape 套抽象模板」，与第08组 071 三叶草
+   （具象赢）、074 细针（模板1 赢但保住针形）并列看归属。
+
+G) 配色三段：081–083 深青+苔绿+叶玉（木道冷绿，faint verdant
+   bioluminescence）；084–089 深青+灰蓝+冷紫（变化道，
+   shifting iridescent rim light 六只共用）；090 炭灰+灰+暗金
+   （奴道，唯一暖金点缀）。全组仍以冷调为主，
+   「shifting iridescent rim light」是继用户最初那版板岩虹彩蛊虫后
+   首次在正式提示词里成段复用，看会不会冒出第二种明确彩色。
+
+H) 【符号边界延续】085/086/087 三条模板2 的 abstract
+   non-linguistic dao-mark swirls 与第08组 075/076/077 同类，
+   出图后按「几何徽记 vs 可读汉字」口径复核，不擅自清除。
+
+================================================================================
+【跨组 / 跨大类同配方与总口径预告】
+================================================================================
+【11 份文件已全部同步为 v3】人型规则 / 文字规则 / 单条禁人形禁字后缀 / 模板2 抽象道痕句
+  全组齐备；11 组 / 104 条 / 001–104 连续；常量 A 头尾、三套模板固定句、负面段逐字通过。
+  进度：第01组（001–010）～第08组（071–080）已交付，
+  本轮第09组（081–090），累计 90 / 104。
+
+【已交付组的例外 · 不带入本组】
+  · 第02组 016 四味酒虫：按用户要求重出为蚕形，seed 8 + 4 处模板变量改写 +
+    补蚕形句 + 5 项禁硬壳后缀；全套 104 只里唯一的变量修正 / 唯一 seed 例外。
+  · 第03组 021 光球蛊（bg0=112.3，曾出方块伪影）、第05组 045 石栅蛊（83.3）、
+    第08组 073 毒莲蛊（87.3）：亮底分支三次触发，核心区 bit-exact、后两次无伪影。
+  · 第04组：全套首个零 L1 组；030/032 跨组活焰同 seed 分开。
+  · 第05组：045/047/048 ×3 簇「部分撞车」；046 磐石蛊 光尘被蛊名压回石块；
+    044 白玉蛊 首张「脸感」边界样本。
+  · 第06组：056/057/058 ×3 簇「全分开」；055 影殇蛊 第二张「脸感」边界；
+    052 魂光蛊 落成「青环暗球」。
+  · 第07组：062/064/065 ×3 簇「全分开」；065 月魄引蛊 出现画面文字
+    —— v3 禁字后缀首次失守，已用矩形羽化整块替换彻底清除；
+    新增通用扫描器 scan_label_text.py；066 二胎蛊 第三张「脸感」边界；
+    070 死傀蛊 人型规则压力测试全过。
+  · 第08组：078/079/080 ×3 簇「部分撞车」，四个 ×3 簇收齐结果 2:2；
+    076/077 雾团 ×2 靠中心阵纹分开（IoU 0.510）；
+    075/076/077 的金色罗盘/同心纹属「几何徽记非汉字」符号边界；
+    本组起落盘即跑文字扫描器（0 命中）；074 毒针蛊 模板1 保住细针形。
+  · 第01组 v3 专项：006/007/008 瓢虫、010 釉陶甲虫，无人形无文字。
+  第09组 10 条全部回到 seed 7 + 定稿逐字，不带入上述修正。
+
+【本组流程不变】落盘即跑 scan_label_text.py 扫画面文字，
+  命中则局部清除并留前后对比图。第08组 10 张零命中。
+
+【全套同配方簇 · 14 簇 / 32 只】本组命中 085/086（雕件 ×2）。
+  ×3：045/047/048 裂石板 ｜ 056/057/058 星核 ｜ 062/064/065 月牙 ｜ 078/079/080 电弧
+  ×2：002/005 涡旋 ｜ 013/014 涡旋 ｜ 024/027 水带 ｜ 026/028 水带雕件 ｜
+      030/032 活焰 ｜ 034/035 共鸣环 ｜ 037/039 雕件 ｜ 040/042 雕件 ｜
+      076/077 雾团 ｜ 085/086 雕件（本组，同组非跨组）
+  至此 14 簇全部跑完（含本组最后一个 ×2 簇）。
+
+【跨大类同形（与一转）】081 花苞 ↔ 一转木道伞莲系；
+  083 釉陶甲虫 ↔ 一转 036 草傀蛊（旧版人偶）；
+  088 鱼 ↔ 一转水道系；089/087 圆顶甲板 ↔ 用户最初那版板岩虹彩蛊虫；
+  090 卷尾蝎 ↔ 一转毒绿盘绕蛊虫。
+
+【背景口径】交付即对齐版：去角标 → 背景统一（T=(20,22,24)、t0=12/t1=50、
+  只压暗不提亮、主体零改动），参数与一转最终版、二转 01–08 组完全一致。
+  亮底分支（bg0>80）自动启用；外围浅灰渐变残留由连通域扫描 + 局部羽化修复处理。
+
+【seed】本组全部固定 7。016 是唯一历史例外，不延续。
+
+【节奏】一轮最多产出 10 张 → 后续第10组（091–100）、第11组（101–104，4 只）
+  各一次「继续」，最后出 001–104 全套合集。
+
+================================================================================
+【逐条完整提示词】（正向逐字 + 负面段逐字）
+================================================================================
+◆ 081 花苞蛊｜二转｜木道｜器形矿物形｜medium｜模板2｜无眼｜文件 081_木道_花苞蛊.png｜出图 http://yb.woa.com/FSjGUMMZogP
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 花苞蛊, centered icon composition,
+shape: closed flower bud, silhouette: smooth oval outline,
+main color: deep teal, secondary color: moss green, accent color: leaf jade,
+material: waxy petal, surface: matte waxy,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: faint verdant bioluminescence,
+abstract non-linguistic dao-mark swirls, purely abstract line pattern, clean unmarked surface,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 082 芳沙泥蛊｜二转｜木道／土道｜抽象自然形｜original_completion｜模板3｜无眼｜文件 082_木道·土道_芳沙泥蛊.png｜出图 http://yb.woa.com/DNCPih8wyy2
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 芳沙泥蛊, centered icon composition,
+shape: piled grit cone, silhouette: low conical outline,
+main color: deep teal, secondary color: moss green, accent color: leaf jade,
+material: semi-translucent light and vapor, surface: soft diffuse,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: faint verdant bioluminescence,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 083 莲俑蛊｜二转｜木道｜虫形｜original_completion｜模板1｜L1｜文件 083_木道_莲俑蛊.png｜出图 http://yb.woa.com/EpeJHUMSvdn
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 莲俑蛊, centered icon composition,
+shape: small glazed ceramic beetle, silhouette: compact domed outline,
+main color: deep teal, secondary color: moss green, accent color: leaf jade,
+material: glazed ceramic shell, surface: matte glazed,
+organic texture, chitin or membrane, natural asymmetry,
+light effect: faint verdant bioluminescence,
+eye glow: faint rim light in the iris, subtle eye highlight,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 084 蛇信蛊｜二转｜变化道｜抽象自然形｜low｜模板3｜无眼｜文件 084_变化道_蛇信蛊.png｜出图 http://yb.woa.com/KVeoj1E0U7N
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 蛇信蛊, centered icon composition,
+shape: coiled serpent, silhouette: long coiled outline,
+main color: deep teal, secondary color: muted blue-gray, accent color: cold violet,
+material: semi-translucent light and vapor, surface: soft diffuse,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: shifting iridescent rim light,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 085 青鬃蛊｜二转｜变化道｜器形矿物形｜original_completion｜模板2｜无眼｜文件 085_变化道_青鬃蛊.png｜出图 http://yb.woa.com/CgyPwj8ao0t
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 青鬃蛊, centered icon composition,
+shape: carved compact vessel-like solid, silhouette: angular compact outline,
+main color: deep teal, secondary color: muted blue-gray, accent color: cold violet,
+material: carved stone or metal, surface: matte engraved,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: shifting iridescent rim light,
+abstract non-linguistic dao-mark swirls, purely abstract line pattern, clean unmarked surface,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 086 鬃泥蛊｜二转｜变化道／土道｜器形矿物形｜original_completion｜模板2｜无眼｜文件 086_变化道·土道_鬃泥蛊.png｜出图 http://yb.woa.com/9SagxPrELqV
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 鬃泥蛊, centered icon composition,
+shape: carved compact vessel-like solid, silhouette: angular compact outline,
+main color: deep teal, secondary color: muted blue-gray, accent color: cold violet,
+material: carved stone or metal, surface: matte engraved,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: shifting iridescent rim light,
+abstract non-linguistic dao-mark swirls, purely abstract line pattern, clean unmarked surface,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 087 鬃甲蛊｜二转｜变化道｜器形矿物形｜original_completion｜模板2｜无眼｜文件 087_变化道_鬃甲蛊.png｜出图 http://yb.woa.com/Ive3R2ATsiZ
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 鬃甲蛊, centered icon composition,
+shape: domed carapace plate, silhouette: domed plated outline,
+main color: deep teal, secondary color: muted blue-gray, accent color: cold violet,
+material: chitin shell, surface: glossy carapace,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: shifting iridescent rim light,
+abstract non-linguistic dao-mark swirls, purely abstract line pattern, clean unmarked surface,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 088 鱼鳞蛊｜二转｜变化道｜虫形｜medium｜模板1｜L1｜文件 088_变化道_鱼鳞蛊.png｜出图 http://yb.woa.com/8KpOKdwudWd
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 鱼鳞蛊, centered icon composition,
+shape: streamlined fish, silhouette: tapered finned outline,
+main color: deep teal, secondary color: muted blue-gray, accent color: cold violet,
+material: scale and slime, surface: wet glossy,
+organic texture, chitin or membrane, natural asymmetry,
+light effect: shifting iridescent rim light,
+eye glow: faint rim light in the iris, subtle eye highlight,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 089 鳞甲蛊｜二转｜变化道｜虫形｜low｜模板1｜L1｜文件 089_变化道_鳞甲蛊.png｜出图 http://yb.woa.com/91196oB8AlQ
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 鳞甲蛊, centered icon composition,
+shape: domed carapace plate, silhouette: domed plated outline,
+main color: deep teal, secondary color: muted blue-gray, accent color: cold violet,
+material: chitin shell, surface: glossy carapace,
+organic texture, chitin or membrane, natural asymmetry,
+light effect: shifting iridescent rim light,
+eye glow: faint rim light in the iris, subtle eye highlight,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 090 蝎子屎蛊｜二转｜奴道｜虫形｜low｜模板1｜L1｜文件 090_奴道_蝎子屎蛊.png｜出图 http://yb.woa.com/41G45UuGfYM
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 蝎子屎蛊, centered icon composition,
+shape: segmented scorpion, silhouette: curled-tail outline,
+main color: charcoal gray, secondary color: ash gray, accent color: dark gold,
+material: chitin shell, surface: glossy carapace,
+organic texture, chitin or membrane, natural asymmetry,
+light effect: faint collar-rune glow,
+eye glow: faint rim light in the iris, subtle eye highlight,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+================================================================================
+【验收观察】
+1) 300px 缩略验收：10 张剪影均可一眼读出；64px 阵列附于包内。
+2) 眼部过曝抽检：4 只 L1 逐只放大 + 64px 还原；小暗眼与无眼条目不纳入。
+3) 去角标：全部清理，挑右下角最亮的一张做前后对比，见「00d_去角标前后对比.png」。
+4) 背景统一：10 张全部对齐到同一纯暗底，典型对比见「00e_背景统一前后对比.png」。
+   部分图主体自带的径向光晕/暗角仍隐约可见，属画面内容而非背景底色，刻意保留。
+
+================================================================================
+【下一组接续】第 10 组（091–100） 沿用同一构建器，只换 erzhuan_config.json；
+seed 继续固定 7；交付前统一执行去角标 + 背景统一；
+每组抽检：剪影 / L1 眼部是否过曝 / 缩到 300px 是否认得出。
+================================================================================
+【v3 正确文件重出 · 生成后记录】
+================================================================================
+1) 权威源：/data/inputs 里 11 份 v3 正确文件已全部同步；本组源 /data/inputs/二转_第09组.txt。
+   全量校验：11 组 / 104 条 / 001–104 连续；常量 A、模板固定句、负面段(B原文+14 项后缀) 逐字通过。
+   给错文件时期的全部图、包、归因图版、方案报告已作废清掉；一转 48 只不受影响。
+2) seed 固定 7 全组一致，无例外、未挂参考图、未改任何提示词。
+   v3 的禁人形 / 禁字后缀与模板2 抽象道痕句全组生效，不靠换 seed 规避。
+3) 外围浅灰渐变残留扫描（阈值 0.005）：
+   081_木道_花苞蛊.png  0.0057 → 0.0000  [连通域羽化修复]
+   082_木道·土道_芳沙泥蛊.png  0.0018 → 0.0018
+   083_木道_莲俑蛊.png  0.0038 → 0.0038
+   084_变化道_蛇信蛊.png  0.0000 → 0.0000
+   085_变化道_青鬃蛊.png  0.0000 → 0.0000
+   086_变化道·土道_鬃泥蛊.png  0.0003 → 0.0003
+   087_变化道_鬃甲蛊.png  0.0004 → 0.0004
+   088_变化道_鱼鳞蛊.png  0.0532 → 0.0000  [连通域羽化修复]
+   089_变化道_鳞甲蛊.png  0.0483 → 0.0000  [连通域羽化修复]
+   090_奴道_蝎子屎蛊.png  0.0004 → 0.0004
+   修复只作用于外围 12% 带内与浅灰相连的整块区域，中心 30–70% 主体区 bit-exact 未动；
+   替换为目标背景色 T（连色相一起统一，只压亮度会留暖褐轮廓）。
+4) 本组眼部口径：L1×4、小暗眼×0、无眼×6；分类一律以正向正文为准。
+   L1 眼部抽检 4 只：逐只放大 + 64px 还原，眼点均独立、未连成光斑。
+5) 300px 缩略验收 10 张全通过；64px 阵列附于包内。
+6) 去角标 10 张全清；背景统一后全部落在极暗区，主体改动 <0.6 灰阶，判定零改动。
+7) v3 专项复核（无人形 / 无文字 / 形体重修）结果见对照表末段与复核板。
+
+================================================================================
+【本组交付状态】按 v3 正确文件重出的第 09 组，无水印 + 背景统一，10 张齐。
+本包是该组唯一有效版本。
+下一步 第 10 组（091–100）。
+
+
+================================================================================
+【v3 专项复核 · 人工目检结论】（对应「00g_v3专项复核板.png」）
+================================================================================
+0) 全组 10 张无人形、无面部五官、无直立身体、无画面文字、无可读汉字。
+   落盘即跑 scan_label_text.py：10 张零命中，逐张候选块 0–2 个，
+   详见「00i_画面文字扫描结果.txt」。
+   【符号边界延续第08组口径】081 瓣面卷纹、085 中心三臂螺旋、
+   086 单螺旋、087 双螺旋都是抽象道痕几何徽记；
+   090 甲壳上两枚金色折线/菱形印记是 faint collar-rune glow 的字面落地
+   （放大见「00h_090金色符文放大.png」）。
+   它们不是汉字、不是水平排列的蛊名标签，属器形/奴道蛊常见符文，
+   视觉上成立，保留不清除。文字扫描器只抓水平字形行，不误伤这些徽记。
+   四条模板2 的 abstract non-linguistic dao-mark swirls 全部落成抽象线，
+   没有一条变成可读字。
+
+1) 【088 鱼鳞蛊 · 本组最重要的反转：模板1 第一次没压住具象 shape】
+   streamlined fish / tapered finned outline / scale and slime / wet glossy
+   套着 organic texture, chitin or membrane, natural asymmetry 固定句，
+   结果出来是【一条完整的鱼】：朝右的鱼头、一粒白色小眼、鳃盖线、
+   背上一排整齐的深青鳞片、一道细长上扬的背鳍、下端一条飘带尾。
+   湿鳞质感落地为深青哑光渐变，没有冒明亮高光，与常量 A 不冲突。
+   此前模板1 固定句已连续压过 044 玉板（→甲壳）、055 影雾（→甲壳）、
+   067 涟漪环（→球）、074 细针（→分节针虫，但保住针形）；
+   088 是第一个【具象名词完全赢、模板1 只贡献了表面有机感】的样本。
+   与第08组 071 三叶草（模板3 光汽被压）并列为「具象赢」的两端。
+   L1 单眼独立、未连片、64px 不糊、未过曝。本组最漂亮、最好认的一张。
+
+2) 【085 / 086 雕件 ×2 簇 · 目检分开，但 IoU 是全套同组 ×2 最高】
+   两条变量逐字一致、seed 同为 7，唯一差异是蛊名：
+     085 青鬃蛊 = 封闭的六角多面瓶，平口、肩线硬折，
+                  中心一枚【三臂螺旋】（近似三勾玉/巴纹）暗紫刻纹；
+     086 鬃泥蛊 = 开口的收腰花瓶，瓶口外撇带青绿亮边，
+                  中心一个【单螺旋】，瓶身有流动的竖向刻线。
+   瓶口开合、肩线、刻纹走向三项都不同，目检一眼可分 —— 这是
+   carved compact vessel-like solid 骨架第 7、8 次出现，延续了
+   「同骨架各自可辨」的记录。
+   【但要如实说量化结果】剪影 IoU = 0.723，是全套同组 ×2 簇里最高的：
+     076/077 雾团 0.510 ｜ 034/035 共鸣环 0.549 ｜
+     037/039 雕件 0.635 ｜ 024/028「撞死」参照 0.652 ｜ 085/086 0.723。
+   原因是 IoU 只量「主体相对暗底的占位」：两只都是居中、
+   面积相近的深色多面瓶，瓶口开合与内部刻纹不进这个指标。
+   更极端的反例是 030/032 活焰跨组 IoU=0.737，而那对目检判定
+   「明显分开」（火滴 vs 细长火舌）。
+   → 【口径修正】IoU 只能当「主体占位重合度」，不能当「像不像」；
+   本组再次证明量化指标 ≠ 目检结论，全套收尾时以目检为准。
+
+3) 【087 / 089 同形跨模板 · 第 4 个样本，模板固定句又救回来了】
+   两只 shape/silhouette/三档色/材质/表面/光效逐字一致
+   （domed carapace plate / domed plated outline / chitin shell /
+   glossy carapace / shifting iridescent rim light）：
+     087 鬃甲蛊（模板2）= 圆顶分瓣甲板，表面是刻上去的双螺旋卷纹，
+                        哑光偏硬、冷青蓝，【无眼】；
+     089 鳞甲蛊（模板1）= 更光滑饱满的圆顶甲壳，虹彩沿甲缘从
+                        冷青→紫→暗绿微漂移，中央一粒紫色大眼，
+                        【L1】，整体更「活」。
+   IoU 0.489，明显低于 085/086。与第03组 021/022、第06组 054/055、
+   第07组 067/036 并列，是「模板固定句把辨识度救回来」的第 4 个正面样本。
+   089 那粒紫眼是继 044/055/066 之后又一张「单眼/脸感」边界：
+   但只有一粒眼、无鼻口、无躯干，判定禁人形规则未被突破。
+
+4) 【083 莲俑蛊 · 人型规则第 2 次压力测试，稳定通过】
+   蛊名带「俑」，结果是标准青绿釉陶甲虫：圆顶头胸、两片对称鞘翅、
+   头顶两粒小眼、两侧隐约六足，无脸、无五官、无躯干、无直立轮廓。
+   与第07组 070 死傀蛊（同 glazed ceramic beetle 规格、褐黑配色）
+   形成稳定复现：v3 人型规则 + 禁人形后缀不是偶然生效。
+   L1 两粒眼独立、未过曝、64px 不糊。
+
+5) 【090 蝎子屎蛊 · 本组最弱的一张，三处如实记】
+   黑色分节碎片状蝎子，卷尾上扬、双钳前伸，颈环与甲缝透暗金，
+   几道纯白高光碎片。
+   a) 蛊名「屎」字面【完全没落地】——没有任何污物/颗粒意象，
+      segmented scorpion / curled-tail outline 赢了，与第08组 078
+      「土豆」字面落空同类。
+   b) faint collar-rune glow 落成甲壳上两枚金色抽象符文
+      （一枚折线近似「卍」的一半、一枚菱形环），已按符号边界保留；
+      放大图见 00h。
+   c) 【L1 眼形态几乎没落地】放大后只剩甲壳上一粒极小的灰白点，
+      眼光被碎片反光与符文吸收。判定未过曝（根本没亮起来），
+      但「眼」这个形态弱到接近没有，是继第03组 025、
+      第07组 067 之后第三只「眼形态弱」的 L1。
+   d) 64px 下碎片过多、对比过硬，是本组可读性最弱的一张，
+      300px 仍能读出卷尾蝎轮廓。按逐字套用如实保留，未擅自重出。
+
+6) 081 / 082 / 084 三只「具象 shape 套抽象模板」，结果各拿一半：
+     081 花苞蛊 = 三片合拢的蜡质花瓣轮廓赢了（closed flower bud），
+                  但瓣面被模板2 的 crystalline / dao-mark 换成
+                  墨色笔触 + 一道黑色螺旋卷纹 + 冷绿内光，
+                  整体更像写意花苞而非晶质金属 —— 与第06组 051 鬼火蛊
+                  同属「三条链各拿一半」；
+     082 芳沙泥蛊 = piled grit cone 的低矮锥轮廓完整落地，
+                  但「沙砾颗粒」被 soft diffuse 光汽抹平，
+                  成了一枚底部透绿光的半透明雾锥；
+     084 蛇信蛊 = coiled serpent 的 S 形盘绕完整落地，
+                  半透明光汽 + 冷紫虹彩边缘非常优雅，
+                  但「蛇信」（分叉舌）与蛇头/鳞片都没出现，
+                  读起来更像一缕盘绕的冷雾。
+   三只都没翻车，是「抽象模板赢质感、具象词赢轮廓」的干净样本。
+
+7) 【shifting iridescent rim light 六只共用，没冒第二种明确彩色】
+   084–089 六只全部带这一句（继用户最初那版「板岩虹彩蛊虫」之后
+   首次在正式提示词里成段复用）。实测虹彩都收在甲缘/雾缘一道
+   极窄的冷青→灰蓝→冷紫微漂移，不成块、不鲜艳、没有暖色、
+   没有出现第二种明确彩色 —— 与最初压住 iridescent 的口径一致。
+   这是本组能保持「一整套暗调图标」而不花掉的关键。
+
+8) 配色三段：081–083 深青+苔绿+叶玉（木道冷绿）、
+   084–089 深青+灰蓝+冷紫（变化道虹彩六只）、
+   090 炭灰+灰+暗金（奴道，唯一暖金点缀）。全组仍冷调为主。
+
+9) 【后处理】三张触发外围浅灰渐变羽化修复，均已降到 0.0000：
+   081（0.0057）、088（0.0532）、089（0.0483），
+   前后对比见「00f_外围楔形修复前后对比.png」，
+   花苞瓣面、鱼鳞与背鳍、甲壳虹彩边完好，主体中心区 bit-exact 未动。
+   其余 7 张 ≤0.0038（最大 083）。
+   本组 bg0 在 15.7–72.0，【无一张达到亮底分支阈值 80】
+   （090 的 72.0 是全套第五亮，仍走常规分支），
+   亮底分支累计仍为 3 次（021 / 045 / 073），无方块伪影。
+   去角标 10 张全清；背景统一后区间 15.3–21.3，全部极暗区；
+   主体最大改动 0.109 灰阶（083 甲虫高光），判定零改动。
+
+10) 300px 缩略验收 10 张全通过；64px 阵列里最锐的是 088 鱼、
+    085/086 两只瓶、083 甲虫，最弱的是 090（碎片化）。
+    L1 四只（083/088/089/090）逐只放大 + 64px 还原抽检：
+    眼点都独立未连片、未过曝；090 判定「眼形态弱但未过曝」。
+
+================================================================================
+【全套簇进度】14 个同配方簇 / 32 只至此【全部跑完】，
+本组 085/086 是最后一个 ×2 簇。四个 ×3 簇结果 2:2（部分撞车 2 / 全分开 2），
+十个 ×2 簇从「撞死」到「全分开」到「靠纹样分开」都出现过。
+总口径不变：token 区分力波动、不可预判，必须逐对目检；
+IoU 只量主体占位，不能替代目检（本组第 2 条给出反例）。
+
+【最终交付状态】
+按 v3 正确文件重出的第 09 组（081–090）：10 张 1:1，无水印 + 背景统一
++ 落盘画面文字扫描（0 命中）+ 三张外围羽化修复。
+第01–08 组交付包原样保留，互不覆盖；一转 48 只及背景统一版不受影响。
+累计进度 90 / 104。下一步第 10 组（091–100）。

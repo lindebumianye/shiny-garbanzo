@@ -1,0 +1,464 @@
+《蛊真人》AI 生图提示词 v2 · 三转 · 第 02 组（共 16 组）｜册内序号 011–020
+首只 七香酒虫 ｜ 末只 熔岩炸裂蛊 ｜ 本组 10 只
+分步进度：三转第 2 步 / 全套共 16 组（已提供 9 组；本轮第02组）
+交付状态：10 张 1:1 原图，已清除右下角角标 + 背景统一（同一纯暗底）；本包即干净对齐版。
+源文件：/data/inputs/三转_第02组.txt —— 用户本次贴出的 v3 正确文件，程序逐字解析，零手工转抄。
+seed 固定 7 全组一致（无例外）；1:1 方图；纯文生图、未挂参考图；常量 A 全程未改动。
+背景参数与一转最终版完全一致：T=(20,22,24)、t0=12/t1=50、只压暗不提亮、主体零改动。
+
+================================================================================
+【全局正向常量 A】逐字固定（{name} 为唯一代入位）
+================================================================================
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated {name}, centered icon composition,
+
+plain dark background, strong contrast, minimal fine details, readable as small icon
+
+================================================================================
+【负面段】全局常量 B 原文 + 本组单条追加后缀（逐字）
+================================================================================
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+  说明：v3 新规则在 B 原文后逐字追加禁人形 6 项 + 禁字 8 项；全局常量 B 本身一字未改。
+
+================================================================================
+【三套模板固定句】按形态类别选用，逐字固定
+================================================================================
+模板1 虫形        ：organic texture, chitin or membrane, natural asymmetry,
+模板2 器形矿物形  ：crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+模板3 抽象自然形  ：non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+
+眼部 L1 原文      ：eye glow: faint rim light in the iris, subtle eye highlight,
+无眼条目：整行省略 eye glow，不写任何眼部词。
+小暗眼条目（v3 新增）：写 two tiny dark eyes without glow，不发光、不纳入 L1 过曝抽检。
+
+================================================================================
+【本组执行适配记录】
+================================================================================
+1) 提示词由源文档 [正向提示词] / [负面提示词] 两段逐字读出并校验：
+   每条以常量 A 开头、以 A 尾句收束，含所属模板固定句；负面段以 B 原文开头且全组逐字一致。
+2) 出图接口无独立负面词通道：负面段以 "Exclude: " + 原文逐字附于每条正向末尾，未增删一词。
+3) 中文外观描述 / 活性标记 / 依据摘要 / 形态类别 / 等级均为参考，不并入英文提示词；
+   仅保留文档自带的 isolated {蛊名}。
+4) 模板分布：模板1×4、模板2×1、模板3×5。
+5) 眼部：L1×4（011、012、014、017）写入眼部原文并逐只抽检；小暗眼×0、无眼×6。
+   眼部分类一律以 [正向提示词] 正文为准：有 eye glow 原文判 L1、
+   有 eyes without glow 判小暗眼、两者皆无判无眼；清单列与正文不一致时按正文执行。
+6) 文件名流派字段的全角斜杠「／」替换为「·」，避免与路径分隔符冲突；对照表内保留原样。
+7) 处理顺序：原始带角标 → 去角标 → 背景统一 → 交付。先去角标再统一，
+   避免亮字被当作背景压暗后残留暗痕。
+8) 背景区间 13.3–21.7（全部 <22 极暗区）；主体最大改动 0.250 灰阶，判定零改动。
+
+================================================================================
+【变量表快照】本组真正变化的字段（照源文档，未改写）
+================================================================================
+序号 蛊名｜流派｜形态·模板·等级｜shape / silhouette / 三档颜色 / material / surface / light_effect / 眼部
+
+011 七香酒虫｜食道｜虫形·模板1·low｜segmented coiled insect / compact coiled outline / brown-black, secondary color: warm honey amber, accent color: cream / glossy chitin shell / wet carapace / faint warm digestive glow / L1
+012 醉俑蛊｜食道／木道｜虫形·模板1·original_completion｜small glazed ceramic beetle / compact domed outline / brown-black, secondary color: warm honey amber, accent color: cream / glazed ceramic shell / matte glazed / faint warm digestive glow / L1
+013 风酒吼蛊｜食道／音道｜抽象自然形·模板3·original_completion｜vortex coil / spiral outline / brown-black, secondary color: warm honey amber, accent color: cream / translucent air / misty swirl / faint warm digestive glow / 无眼
+014 三窍火屋蛊｜火道｜虫形·模板1·low｜living flame / flickering tapered outline / ink black, secondary color: deep crimson red, accent color: ember orange / chitin shell / glossy carapace / inner ember glow, faint flame rim / L1
+015 火光烛天蛊｜火道｜抽象自然形·模板3·low｜floating light orb / soft round halo outline / ink black, secondary color: deep crimson red, accent color: ember orange / contained luminescence / diffuse glow / inner ember glow, faint flame rim / 无眼
+016 火眼蛊｜火道｜抽象自然形·模板3·low｜living flame / flickering tapered outline / ink black, secondary color: deep crimson red, accent color: ember orange / ember light / shimmering / inner ember glow, faint flame rim / 无眼
+017 炎心蛊｜火道｜虫形·模板1·medium｜miniature volcano cone / low conical outline / ink black, secondary color: deep crimson red, accent color: ember orange / charred stone / rough cracked / inner ember glow, faint flame rim / L1
+018 炎胄蛊｜火道｜抽象自然形·模板3·low｜living flame / flickering tapered outline / ink black, secondary color: deep crimson red, accent color: ember orange / ember light / shimmering / inner ember glow, faint flame rim / 无眼
+019 焚身蛊｜火道｜抽象自然形·模板3·low｜drifting contained mist cluster / irregular soft outline / ink black, secondary color: deep crimson red, accent color: ember orange / semi-translucent light and vapor / soft diffuse / inner ember glow, faint flame rim / 无眼
+020 熔岩炸裂蛊｜火道｜器形矿物形·模板2·low｜cracked stone slab / jagged angular outline / ink black, secondary color: deep crimson red, accent color: ember orange / rough stone / cracked gritty / inner ember glow, faint flame rim / 无眼
+
+================================================================================
+【本组结构性问题 / v3 变化说明（按逐字套用执行，未擅自改写）】
+================================================================================
+【本组构成】模板1 虫形×4（011/012/014/017，全部 L1）、模板3 抽象自然形×5
+（013/015/016/018/019）、模板2 器形×1（020）。L1×4、无眼×6。
+seed 固定 7 全组一致；纯文生图、未挂参考图；10 条负面段逐字一致
+（457 字符：B 原文 + 14 项后缀），常量 A 头尾、三套模板固定句、L1 眼部原文逐字未改。
+本组【无任何视觉例外】，全部逐字出图，与第01组 003 的主动换虫形不同。
+
+A) 【配色两段 · 三转第一次组内换色】
+  011–013 食道：brown-black / warm honey amber / cream，光效 faint warm digestive glow；
+  014–020 火道七连：ink black / deep crimson red / ember orange，光效
+  inner ember glow, faint flame rim。
+  第01组 10 只共享一套棕黑＋琥珀，本组首次在一组里切成两段，
+  与二转每组常有 2–4 套配色的节奏更接近。
+  warm honey amber 与 deep crimson / ember orange 都是明确暖色，
+  与常量 A 的 muted cold palette 正面冲突；二转 095/096/097/104 四次都是
+  「暖色收在主体内光、背景不带亮」，本组是暖色最密集的一次压力测试。
+
+B) 【016 火眼蛊 / 018 炎胄蛊 · 本组 ×2 同配方簇，逐字完全一致】
+  living flame / flickering tapered outline / ember light / shimmering /
+  模板3 / 同三档色 / 同光效 / 同 seed 7，唯一差异是蛊名。
+  二转 016/018 类 ×2 簇多靠纹样或剪影分开，本组看火眼与炎胄能否各自成立。
+  另外 014 三窍火屋蛊 也是 living flame + 同轮廓，但套模板1 虫形固定句、
+  带 L1 眼，是「同 shape 跨模板」样本 —— 二转 5 个跨模板样本全部分开，
+  本组看 014 会不会被压成甲虫、与 016/018 拉开。
+
+C) 【017 炎心蛊 · medium 真实外形套模板1 虫形固定句】
+  miniature volcano cone / low conical outline / charred stone / rough cracked，
+  却配 organic texture, chitin or membrane + glossy 同族固定句 + L1 眼。
+  与二转 088 鱼鳞蛊（具象赢）、044/055/067/074（模板1 赢）同类拉扯。
+  二转结论是「不是稳定规律」，本组是三转第一次复现，看火山锥会不会被解成甲虫。
+
+D) 【012 醉俑蛊 · 人型规则第 4 次压力测试】
+  small glazed ceramic beetle / compact domed outline，蛊名带「俑」。
+  二转 070 死傀蛊 / 083 莲俑蛊 / 091 赶尸蛊 三次全过（都是标准甲虫、无脸无直立身体）。
+  本条 shape 本身就写死 beetle，风险更低；看 glazed ceramic 会不会带出人俑脸。
+
+E) 【011 七香酒虫 · 跨大类「酒虫」同名字样】
+  一转 038 酒虫（用户换过提示词，白玉逗号蚕）、二转 016 四味酒虫
+  （用户要求重出为蚕形，全套唯一 seed 例外 8）都叫「酒虫」。
+  本条是 segmented coiled insect / glossy chitin / wet carapace，
+  刻意不是蚕形；看三只同名蛊在跨大类下会不会撞形。
+
+F) 【020 熔岩炸裂蛊 · 本组唯一模板2，文字规则压力点】
+  cracked stone slab / jagged angular outline / rough stone / cracked gritty，
+  带 dao-mark engraving + abstract non-linguistic dao-mark swirls。
+  三转第01组 001 刚出现过主体中央画面文字失守（已清除、扫描器升级双模式），
+  本条看抽象道痕是否落成纯线条、无可读字；落盘即跑双模式扫描。
+  另外 cracked stone slab 与第01组 005 石龟负力蛊、第03组 020 同形跨组，
+  是三转复用率较高的器形骨架之一。
+
+================================================================================
+【跨组 / 跨大类同配方与总口径预告】
+================================================================================
+【源状态 · 沿用上一轮，未变】/data/inputs 目前只有三转第01–09组共 9 份
+  （90 条，001–090 连续）。9 份头部均写「共 16 组」→ 全套应为 16 组 / 160 只。
+  第 10–16 组（091–160）尚未提供，本轮不臆造、不补齐、不按 160 只打包。
+  本轮第02组（011–020），累计 20 / 160（按头部 16 组口径）；已提供部分 20 / 90。
+
+【上一轮遗留的待定夺项 · 本轮未擅自处理】
+  第01组 009 驰马骏力蛊 出了一匹四足雾状奔马，用户未回 A/B/C，
+  本轮按「继续」默认保持现状（C），未回写、未重出。
+  第06组 060 蓝鸟冰棺蛊、第08组 072/077 狼皮蛊（fur and hide，与 092 同源）、
+  074 玄龟背甲蛊、081 鹰翼蛊 仍会踩同一口径，跑到第 06 / 08 组前建议定下来。
+  本组 012 醉俑蛊 虽带「俑」但 shape 写死 beetle，不是兽形，不受该口径影响。
+
+【口径沿用】seed 7 / 1:1 / 纯文生图不挂参考图；交付即去右下角标 →
+  背景统一（T=(20,22,24)、只压暗不提亮、主体零改动）→ 外围浅灰连通域羽化
+  → 双模式画面文字扫描（中央下方标签区 + 主体中央暖金字形行）；
+  300px / 64px 双验收、L1 抽检、逐条提示词对照表、按组独立打包互不覆盖。
+  IoU 只量主体占位不能替代目检；符号边界（几何徽记/符文/单笔墨迹 ≠ 汉字）保留；
+  暖色收在主体内光、背景不泛暖。
+  一转 48 只、二转 104 只及其合集、三转第01组包 原样保留，序号各自独立不混编。
+
+【文字扫描器状态】第01组 001 事件后已升级为双模式：
+  模式一 y 66%–82% 细高笔画水平行；模式二 y 30%–62% 暖金实心字形行
+  （面积≥700、相对尺寸够大、y 标准差 < 0.03H，避开飞白与琥珀内光）。
+  第01组交付版 10 张双模式终扫 0 命中；本组落盘即跑同版扫描器。
+
+【同配方簇 · 已提供 90 条内 10 簇 / 35 只】本组命中 016/018 ×2。
+  后续最大压力仍是 ×8（056/057/058/059/061/062/063/064 冰晶簇）与
+  ×7（025/026/028/030/033/034/035 骨片簇），跑到第 03 / 06 / 07 组重点目检。
+
+【下一步】第 03 组（021–030）：燎萤蛊 / 爆炉蛊 / 积灰蛊 / 骨道六连。
+  第03组将首次撞上 ×7 骨片簇里的一半（025/026/028/030），
+  且 021/023/024/029 四只 L1、模板2 器形×6，是三转器形最密的一组。
+
+================================================================================
+【逐条完整提示词】（正向逐字 + 负面段逐字）
+================================================================================
+◆ 011 七香酒虫｜三转｜食道｜虫形｜low｜模板1｜L1｜文件 011_食道_七香酒虫.png｜出图 http://yb.woa.com/IUvyjc0PG85
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 七香酒虫, centered icon composition,
+shape: segmented coiled insect, silhouette: compact coiled outline,
+main color: brown-black, secondary color: warm honey amber, accent color: cream,
+material: glossy chitin shell, surface: wet carapace,
+organic texture, chitin or membrane, natural asymmetry,
+light effect: faint warm digestive glow,
+eye glow: faint rim light in the iris, subtle eye highlight,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 012 醉俑蛊｜三转｜食道／木道｜虫形｜original_completion｜模板1｜L1｜文件 012_食道·木道_醉俑蛊.png｜出图 http://yb.woa.com/1vLt4ZJeK5u
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 醉俑蛊, centered icon composition,
+shape: small glazed ceramic beetle, silhouette: compact domed outline,
+main color: brown-black, secondary color: warm honey amber, accent color: cream,
+material: glazed ceramic shell, surface: matte glazed,
+organic texture, chitin or membrane, natural asymmetry,
+light effect: faint warm digestive glow,
+eye glow: faint rim light in the iris, subtle eye highlight,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 013 风酒吼蛊｜三转｜食道／音道｜抽象自然形｜original_completion｜模板3｜无眼｜文件 013_食道·音道_风酒吼蛊.png｜出图 http://yb.woa.com/Dx3dQM2K78V
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 风酒吼蛊, centered icon composition,
+shape: vortex coil, silhouette: spiral outline,
+main color: brown-black, secondary color: warm honey amber, accent color: cream,
+material: translucent air, surface: misty swirl,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: faint warm digestive glow,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 014 三窍火屋蛊｜三转｜火道｜虫形｜low｜模板1｜L1｜文件 014_火道_三窍火屋蛊.png｜出图 http://yb.woa.com/E7cDKYfcE7r
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 三窍火屋蛊, centered icon composition,
+shape: living flame, silhouette: flickering tapered outline,
+main color: ink black, secondary color: deep crimson red, accent color: ember orange,
+material: chitin shell, surface: glossy carapace,
+organic texture, chitin or membrane, natural asymmetry,
+light effect: inner ember glow, faint flame rim,
+eye glow: faint rim light in the iris, subtle eye highlight,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 015 火光烛天蛊｜三转｜火道｜抽象自然形｜low｜模板3｜无眼｜文件 015_火道_火光烛天蛊.png｜出图 http://yb.woa.com/HroYTNDZjCG
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 火光烛天蛊, centered icon composition,
+shape: floating light orb, silhouette: soft round halo outline,
+main color: ink black, secondary color: deep crimson red, accent color: ember orange,
+material: contained luminescence, surface: diffuse glow,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: inner ember glow, faint flame rim,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 016 火眼蛊｜三转｜火道｜抽象自然形｜low｜模板3｜无眼｜文件 016_火道_火眼蛊.png｜出图 http://yb.woa.com/6C5FnzMgdE3
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 火眼蛊, centered icon composition,
+shape: living flame, silhouette: flickering tapered outline,
+main color: ink black, secondary color: deep crimson red, accent color: ember orange,
+material: ember light, surface: shimmering,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: inner ember glow, faint flame rim,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 017 炎心蛊｜三转｜火道｜虫形｜medium｜模板1｜L1｜文件 017_火道_炎心蛊.png｜出图 http://yb.woa.com/ANJa6XC1pvD
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 炎心蛊, centered icon composition,
+shape: miniature volcano cone, silhouette: low conical outline,
+main color: ink black, secondary color: deep crimson red, accent color: ember orange,
+material: charred stone, surface: rough cracked,
+organic texture, chitin or membrane, natural asymmetry,
+light effect: inner ember glow, faint flame rim,
+eye glow: faint rim light in the iris, subtle eye highlight,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 018 炎胄蛊｜三转｜火道｜抽象自然形｜low｜模板3｜无眼｜文件 018_火道_炎胄蛊.png｜出图 http://yb.woa.com/uugVrd8Wx7
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 炎胄蛊, centered icon composition,
+shape: living flame, silhouette: flickering tapered outline,
+main color: ink black, secondary color: deep crimson red, accent color: ember orange,
+material: ember light, surface: shimmering,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: inner ember glow, faint flame rim,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 019 焚身蛊｜三转｜火道｜抽象自然形｜low｜模板3｜无眼｜文件 019_火道_焚身蛊.png｜出图 http://yb.woa.com/D3Ws3xj5bJ4
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 焚身蛊, centered icon composition,
+shape: drifting contained mist cluster, silhouette: irregular soft outline,
+main color: ink black, secondary color: deep crimson red, accent color: ember orange,
+material: semi-translucent light and vapor, surface: soft diffuse,
+non-organic form, contained glow, subtle vibration or pulse, unnatural presence,
+light effect: inner ember glow, faint flame rim,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+◆ 020 熔岩炸裂蛊｜三转｜火道｜器形矿物形｜low｜模板2｜无眼｜文件 020_火道_熔岩炸裂蛊.png｜出图 http://yb.woa.com/1NH9SIfscqE
+[正向提示词]
+chinese ink wash with selective color, dark xianxia, muted cold palette, strong silhouette, clean shapes, minimal fine details, high contrast, readable at small size, cinematic cold rim light, isolated 熔岩炸裂蛊, centered icon composition,
+shape: cracked stone slab, silhouette: jagged angular outline,
+main color: ink black, secondary color: deep crimson red, accent color: ember orange,
+material: rough stone, surface: cracked gritty,
+crystalline or metallic surface, dao-mark engraving, faint internal luminescence, still but alive,
+light effect: inner ember glow, faint flame rim,
+abstract non-linguistic dao-mark swirls, purely abstract line pattern, clean unmarked surface,
+plain dark background, strong contrast, minimal fine details, readable as small icon
+Exclude: pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+[负面提示词]
+pixel art, blurry, noisy texture, overdetailed, cluttered background, full glowing eyes, blinding eye glow, extra limbs, deformed hands, text, watermark, logo, low contrast, muddy colors, complex patterns, no humanoid silhouette, no human figure, no facial features, no doll, no person-shaped outline, no upright body, no written characters, no carved letters, no Chinese characters, no inscribed words, no readable glyphs, no calligraphy, no text-on-object
+
+================================================================================
+【验收观察】
+1) 300px 缩略验收：10 张剪影均可一眼读出；64px 阵列附于包内。
+2) 眼部过曝抽检：4 只 L1 逐只放大 + 64px 还原；小暗眼与无眼条目不纳入。
+3) 去角标：全部清理，挑右下角最亮的一张做前后对比，见「00d_去角标前后对比.png」。
+4) 背景统一：10 张全部对齐到同一纯暗底，典型对比见「00e_背景统一前后对比.png」。
+   部分图主体自带的径向光晕/暗角仍隐约可见，属画面内容而非背景底色，刻意保留。
+
+================================================================================
+【下一组接续】第 03 组（021–030） 沿用同一构建器，只换 sanzhuan_config.json；
+seed 继续固定 7；交付前统一执行去角标 + 背景统一；
+每组抽检：剪影 / L1 眼部是否过曝 / 缩到 300px 是否认得出。
+================================================================================
+【v3 正确文件重出 · 生成后记录】
+================================================================================
+1) 权威源：/data/inputs 里 已收到 9 份三转源（第01–09组），文档头部标注全套共 16 组；本组源 /data/inputs/三转_第02组.txt。
+   全量校验（已提供部分）：9 组 / 90 条 / 001–090 连续；常量 A、模板固定句、负面段(B原文+14 项后缀) 逐字通过。
+   第 10–16 组（091–160）尚未提供，不臆造补齐；一转 48 只、二转 104 只及其合集不受影响。
+2) seed 固定 7 全组一致、未挂参考图；10 条负面段逐字一致（457 字符：B 原文 + 14 项后缀）。
+   本组【无任何视觉例外】，全部逐字出图。第01组 003 熊豪蛊是三转唯一变量修正，不延续到本组。
+   v3 的禁人形 / 禁字后缀与模板2 抽象道痕句全组生效，不靠换 seed 规避。
+3) 外围浅灰渐变残留扫描（阈值 0.005）：
+   011_食道_七香酒虫.png  0.2984 → 0.0000  [连通域羽化修复]
+   012_食道·木道_醉俑蛊.png  0.0597 → 0.0000  [连通域羽化修复]
+   013_食道·音道_风酒吼蛊.png  0.0007 → 0.0007
+   014_火道_三窍火屋蛊.png  0.0072 → 0.0000  [连通域羽化修复]
+   015_火道_火光烛天蛊.png  0.0009 → 0.0009
+   016_火道_火眼蛊.png  0.0000 → 0.0000
+   017_火道_炎心蛊.png  0.0008 → 0.0008
+   018_火道_炎胄蛊.png  0.0002 → 0.0002
+   019_火道_焚身蛊.png  0.0000 → 0.0000
+   020_火道_熔岩炸裂蛊.png  0.0006 → 0.0006
+   修复只作用于外围 12% 带内与浅灰相连的整块区域，中心 30–70% 主体区 bit-exact 未动；
+   替换为目标背景色 T（连色相一起统一，只压亮度会留暖褐轮廓）。
+4) 本组眼部口径：L1×4、小暗眼×0、无眼×6；分类一律以正向正文为准。
+   L1 眼部抽检 4 只：逐只放大 + 64px 还原，眼点均独立、未连成光斑。
+5) 300px 缩略验收 10 张全通过；64px 阵列附于包内。
+6) 去角标 10 张全清；背景统一后全部落在极暗区，主体改动 <0.6 灰阶，判定零改动。
+7) v3 专项复核（无人形 / 无文字 / 形体重修）结果见对照表末段与复核板。
+
+================================================================================
+【本组交付状态】按 v3 正确文件重出的第 02 组，无水印 + 背景统一，10 张齐。
+本包是该组唯一有效版本。
+下一步 第 03 组（021–030）。
+
+
+================================================================================
+【v3 专项复核 · 人工目检结论】（对应「00h_v3专项复核板.png」）
+================================================================================
+0) 本组【无任何视觉例外】。10 条全部逐字出图、seed 7、未挂参考图，
+   10 条负面段逐字一致（457 字符：B 原文 + 14 项后缀）。
+   与第01组 003 熊豪蛊 的主动换虫形不同，003 的修正不延续到本组。
+   全组无人形、无面部五官、无直立身体、无画面文字、无可读汉字。
+
+1) 【011 外围浅灰残留 0.2984 · 全套新纪录，已修复且严格核验】
+   超过二转第10组 099 的 0.2545，成为一转+二转+三转 154 张里最高的一次。
+   根因是 011 原图带一个很亮的暖琥珀径向光晕/浅灰渐变（bg0=68.0，
+   逼近亮底分支阈值 80 但未触发），去角标与背景统一后外围仍留一大片浅灰楔形。
+   连通域追踪羽化修复后 0.0000，对照见 00f。
+   【独立核验】从原始出图重建「去角标 → 背景统一 → 羽化」全链路：
+     重建修复版 == 交付版         : True（逐像素相等）
+     中心 30–70% 保护区最大差异   : 0.000
+     中心保护区非零像素           : 0
+   即分节盘绕虫、单只大琥珀眼、白色冷轮廓光一个像素没动。
+   另两张修复：012（0.0597→0）、014（0.0072→0），同样中心 bit-exact。
+
+2) 【双模式文字扫描 2 处误报 → 扫描器第 2 次迭代，详见 00m】
+   初扫命中 011 / 020 中央模式，十宫格与 1024px 放大目检确认都不是字：
+     011 是琥珀甲壳高光块排成环形（00i）；
+     020 是橙色抽象螺旋道痕（00j），属模板2 几何徽记，按符号边界保留。
+   收紧 y 标准差阈值 0.03H → 0.02H 后归零，并四样本回溯验证
+   001 带字版仍命中、001 清除后干净、011/020 干净 —— 不损失真实召回。
+   交付版 10 张双模式终扫 0 命中。本组 0 次真实文字失守。
+
+3) 【016 火眼蛊 / 018 炎胄蛊 · ×2 逐字簇，IoU 0.640 但目检全分开】
+   两条变量逐字完全一致、seed 同为 7，唯一差异是蛊名。
+   实测：016 是紧凑火滴、中心一团亮橙核、外围两瓣黑焰收拢；
+        018 是细长 S 形红黑卷焰、上尖下卷、留白更多。
+   剪影 IoU 0.640，已逼近二转「撞死」参照 0.652，但一眼可分。
+   【口径再确认】这是继 085/086（0.723）、030/032（0.737）之后
+   第三个「IoU 高却目检分开」的反例。IoU 只量主体相对暗底的占位，
+   瓶口开合、内部纹样、火焰卷法都不进指标，全套继续以目检为准。
+
+4) 【014 三窍火屋蛊 · 三粒橙红眼，「三窍」字面完整落地】
+   shape 与 016/018 同为 living flame + flickering tapered outline，
+   但套模板1 虫形固定句（chitin shell / glossy carapace）+ L1 眼，
+   出图是黑红火焰形甲壳、三粒独立橙红发光眼、一道青蓝冷边光。
+   跨模板 IoU 0.501 / 0.518（vs 016 / 018），三只各自可辨 ——
+   模板固定句又一次把同 shape 拉开，是「同形跨模板」第 6 个样本，
+   连同二转 5 个样本全部无一撞死。
+   【L1 口径】原文 eye glow: faint rim light in the iris 只管强度、
+   不管数量与形状，模型给了三粒发光眼。继二转 003 单只大金色环眼、
+   010 两道白色面具眼缝之后第三例自由发挥；三粒都独立未连片、
+   未过曝、64px 不糊，判定通过。
+
+5) 【017 炎心蛊 · 具象 shape 完整压过模板1 虫形固定句】
+   miniature volcano cone / low conical outline / charred stone /
+   rough cracked 是 medium 检索到的真实外形，却仍套
+   organic texture, chitin or membrane + L1 眼。
+   出图是黑色火山锥、橙红熔岩裂缝、锥顶两粒白色眼，
+   完全没有甲壳/分节/多足 —— 具象赢。
+   与二转 088 鱼鳞蛊（完整鱼形）同类，和 044/055/067/074
+   （模板1 固定句赢）相反。再次印证「模板1 与具象 shape 的拉扯
+   不是稳定规律」，三转第一次复现。
+
+6) 【012 醉俑蛊 · 人型规则第 4 次压力测试，通过】
+   蛊名带「俑」，shape 写死 small glazed ceramic beetle。
+   出图是黑釉陶圆顶甲虫、两片对称鞘翅、暖琥珀斑、头顶两粒小眼，
+   无脸、无五官、无直立身体、无人俑轮廓。
+   与二转 070 死傀蛊 / 083 莲俑蛊 / 091 赶尸蛊 三次合起来是 4/4 全过，
+   规则稳定生效，不是偶然。
+
+7) 【011 七香酒虫 · 跨大类三只「酒虫」没撞死】
+   实为分节盘绕的软体幼虫、单只大琥珀眼、暖琥珀甲片 + 白色冷轮廓光，
+   与一转 038 酒虫（用户换词后的白玉逗号蚕）、二转 016 四味酒虫
+   （按用户要求重出的蚕形，全套唯一 seed 例外 8）同叫「酒虫」。
+   011 vs 二转 016 剪影 IoU 0.513，但琥珀硬甲片 vs 白玉软体、
+   单只大眼 vs 暗眼，色与质感都不同，可辨。
+   【顺带】011 是「盘绕虫形」，与二转 016 重出前的硬壳珠串、
+   一转 038 旧版的诡异黑白黏膜蚕都分开了。
+
+8) 其余几处：
+   · 013 风酒吼蛊 是暖白/墨黑双色螺旋涡，留白干净，本组最像图标的一张；
+     与三转第01组 008 钧岳蛊 的螺旋道痕属不同骨架（涡 vs 器形刻线）。
+   · 015 火光烛天蛊 是暗圆盘 + 内部橙红月牙弧，与二转第06组 052 魂光蛊
+     （暗球 + 亮青月牙弧）跨大类撞形，IoU 0.387，靠橙/青色温与弧的粗细分开。
+     这是「变量簇 ≠ 视觉簇」第一次以跨大类同 shape-ish 形式出现。
+   · 019 焚身蛊 是黑白灰翻卷雾 + 中心红心，与三转 001 雾团 IoU 0.538，
+     靠红心与冷/暖翻卷方向分开；雾团家族在三转第 2 次复用。
+   · 020 熔岩炸裂蛊 是黑色裂石板 + 橙色螺旋道痕，道痕是纯抽象几何线、
+     非汉字非可读字形（文字规则通过）；与三转 005 石龟负力蛊
+     同 cracked stone slab 跨组 IoU 0.288，完全分开。
+
+9) 【两段配色 · 常量 A 第 5 次赢】
+   011–013 食道：brown-black / warm honey amber / cream + faint warm digestive glow；
+   014–020 火道七连：ink black / deep crimson red / ember orange + inner ember glow。
+   是三转第一次在一组内切成两段（第01组 10 只共享一套棕黑＋琥珀）。
+   暖色密度是全套最高的一次，实测全部收在主体内光/甲片/裂缝里，
+   背景统一后 13.3–21.7 全部极暗区，没有复现一转土道/木道整底泛暖。
+   二转 095/096/097/104 + 三转 001 + 本组，常量 A 已连续 6 段获胜。
+
+10) 【L1 四只全过抽检】011 单只大琥珀眼 / 012 两粒小暗眼 /
+    014 三粒橙红眼 / 017 两粒白眼，逐只放大 + 64px 还原：
+    眼点都独立未连片、未过曝、不糊。000 无「眼形态弱」样本，
+    比第01组 003 那只（眼被甲面飞白吸收）整齐。
+
+11) 【后处理】三张外围羽化修复（011 0.2984、012 0.0597、014 0.0072 → 全 0），
+    其余 7 张 ≤0.0008（最大 015）。
+    bg0 最高 68.0（011），【未到亮底分支阈值 80】，三转亮底分支仍为 0 次
+    （全套累计仍为二转的 021 / 045 / 073 共 3 次）。
+    去角标 10 张全清；背景区间 13.3–21.7；主体最大改动 0.250 灰阶（017 熔岩亮缝），
+    判定零改动。300px 十张全过；64px 里最弱的是 015 暗圆盘，
+    但橙红月牙弧仍可读；最锐的是 020 裂石橙纹与 017 火山锥。
+
+================================================================================
+【源状态与节奏 · 沿用上一轮，未变】
+ /data/inputs 目前只有三转第 01–09 组共 9 份（90 条，001–090 连续）。
+ 9 份头部均标注「共 16 组」→ 全套应为 16 组 / 160 只（001–160）。
+ 第 10–16 组（091–160）尚未提供，本轮不臆造、不补齐、不按 160 只打包。
+ 本轮第 02 组（011–020），累计 20 / 160；已提供部分 20 / 90。
+
+【上一轮遗留的待定夺项 · 本轮默认保持】
+ 第01组 009 驰马骏力蛊 四足雾状奔马，用户回「继续」未指定 A/B/C，
+ 按 C「保持现状、收齐再统一」处理，未回写、未重出。
+ 第06组 060 蓝鸟冰棺蛊、第08组 072/077 狼皮蛊（fur and hide，与 092 同源）、
+ 074 玄龟背甲蛊、081 鹰翼蛊 仍会踩同一口径，建议跑到第 06 / 08 组前定下来。
+ 本组 012 醉俑蛊 虽带「俑」但 shape 写死 beetle，不是兽形，不受该口径影响。
+
+【最终交付状态】三转第 02 组 10 张 1:1，无水印 + 背景统一 +
+ 三张外围羽化修复 + 双模式文字扫描（0 命中）+ 零视觉例外。
+ 一转 48 只、二转 104 只及其合集、三转第01组包 原样保留，序号各自独立不混编。
+ 下一步第 03 组（021–030）。
+================================================================================

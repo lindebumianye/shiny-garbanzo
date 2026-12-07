@@ -1,0 +1,106 @@
+name: 青茅山 · 安卓联机版 APK
+
+# 把 android/ 目录作为仓库根推送即可；本工作流每次 push 自动出可直接安装的 APK。
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: '写死的服务器地址；留空则用 gradle.properties 里的 QM_SERVER_URL'
+        required: false
+        default: ''
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HAS_SIGNING: ${{ secrets.QM_KEYSTORE_BASE64 != '' }}
+
+    steps:
+      - name: 检出工程
+        uses: actions/checkout@v4
+
+      - name: JDK 17（AGP 8.x 要求）
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # 【修复】GitHub 托管 runner 已预装 Android SDK（/usr/local/lib/android/sdk）。
+      # 不再用 android-actions/setup-android@v3：该 action 会执行 `sdkmanager tools`
+      # 安装早已废弃的 legacy SDK Tools 包，在 cmdline-tools 16.0 上必然报
+      # 「警告: 找不到"工具"包」并以退出码 1 失败，导致后续步骤全部跳过。
+      - name: 安装 platform / build-tools（使用 runner 预装 SDK）
+        run: |
+          SDK="$(command -v sdkmanager || true)"
+          if [ -z "$SDK" ]; then
+            for root in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" /usr/local/lib/android/sdk /opt/android-sdk; do
+              [ -n "$root" ] || continue
+              SDK="$(find "$root" -path '*/cmdline-tools/*/bin/sdkmanager' -type f 2>/dev/null | head -n 1 || true)"
+              [ -n "$SDK" ] && break
+            done
+          fi
+          if [ -z "$SDK" ]; then echo "::error::找不到 sdkmanager"; exit 1; fi
+          echo "sdkmanager: $SDK"
+          yes | "$SDK" --licenses >/dev/null 2>&1 || true
+          "$SDK" --install "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+
+      - name: Gradle Wrapper 缓存
+        uses: gradle/actions/setup-gradle@v4
+
+      # 只在「手动填了地址」或「配了仓库变量」时才写 env 覆盖；
+      # 否则不设 QM_SERVER_URL，让 app/build.gradle 读 gradle.properties 里那一行。
+      # 若这里无条件 fallback 到占位符，env 会永远非空并盖掉文件里改好的地址。
+      - name: 解析服务器地址（手动输入 > 仓库变量 > gradle.properties）
+        env:
+          INPUT_URL: ${{ inputs.server_url }}
+          VAR_URL: ${{ vars.QM_SERVER_URL }}
+        run: |
+          URL="${INPUT_URL:-${VAR_URL:-}}"
+          if [ -n "$URL" ]; then
+            echo "QM_SERVER_URL=$URL" >> "$GITHUB_ENV"
+            echo "本次写死地址（覆盖 gradle.properties）：$URL"
+          else
+            echo "未指定覆盖值，使用 gradle.properties 里的 QM_SERVER_URL"
+          fi
+
+      - name: 构建 debug APK（自带 debug 签名，可直接安装）
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: 上传 debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: 青茅山-联机版-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      # ↓↓↓ 可选：配置 4 个 Secrets 后额外产出正式签名的 release APK ↓↓↓
+      - name: 解码签名密钥
+        if: ${{ env.HAS_SIGNING == 'true' }}
+        run: echo "${{ secrets.QM_KEYSTORE_BASE64 }}" | base64 -d > app/qm-release.keystore
+
+      - name: 构建签名 release APK
+        if: ${{ env.HAS_SIGNING == 'true' }}
+        env:
+          QM_KEYSTORE_FILE: qm-release.keystore
+          QM_KEYSTORE_PASSWORD: ${{ secrets.QM_KEYSTORE_PASSWORD }}
+          QM_KEY_ALIAS: ${{ secrets.QM_KEY_ALIAS }}
+          QM_KEY_PASSWORD: ${{ secrets.QM_KEY_PASSWORD }}
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: 上传 release APK
+        if: ${{ env.HAS_SIGNING == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: 青茅山-联机版-release
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+
+      - name: 提示
+        if: ${{ env.HAS_SIGNING != 'true' }}
+        run: echo "::notice::未配置签名 Secrets，本次只产出 debug APK（同样可直接安装）。正式上架请按 README 配置 QM_KEYSTORE_* 。"

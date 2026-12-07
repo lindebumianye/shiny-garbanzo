@@ -1,0 +1,127 @@
+《蛊真人》AI 生图提示词 · 三转 · 源校验与已提供条目总览
+====================================================================================================
+【文件状态】/data/inputs 已落盘三转源 9 份：第01组～第09组，共 90 条，序号 001–090 连续无缺。
+            9 份文档头部均标注「共 16 组」→ 全套应为 16 组 / 160 只（001–160）。
+            第 10–16 组（091–160）尚未提供，本轮不臆造、不补齐。
+【逐字校验】9 份全部含 v3 结构：人型规则 / 文字规则 / 单条禁人形禁字后缀 / 模板2 抽象道痕句。
+            常量 A 头尾、三套模板固定句、L1 眼部原文、负面段（B 原文 + 14 项后缀，457 字符）
+            逐字通过；9 组组内负面段各自一致；90 条无硬约束问题。
+【模板分布】按已提供 90 条统计，见各组对照表。
+【同配方簇】按变量正文逐字聚类：10 簇 / 35 只（已提供范围内）。
+  最大簇：056/057/058/059/061/062/063/064 共 8 条完全相同（crystalline shard + frost ice）；
+  次大簇：025/026/028/030/033/034/035 共 7 条完全相同（carved bone shard + matte bone）；
+  本组簇：001/002/004/007 共 4 条完全相同（drifting contained mist cluster）。
+  其余：036/046/049 ×3、075/076/078 ×3、016/018 ×2、042/048 ×2、065/066 ×2、072/077 ×2、087/089 ×2。
+【口径沿用二转全套】seed 7 / 1:1 / 纯文生图不挂参考图 / 交付即去角标 + 背景统一 + 外围羽化 + 文字扫描；
+  300px 与 64px 双验收、L1 眼部抽检、逐条提示词对照表、按组独立打包、互不覆盖。
+  一转 48 只、二转 104 只及其合集原样保留。
+====================================================================================================
+
+
+【第 01 组】001–010（10 只）
+  001 一钧之力蛊        力道         模板3 无眼  drifting contained mist cluster / irregular soft outline
+  002 大力屙屎蛊        力道         模板3 无眼  drifting contained mist cluster / irregular soft outline
+  003 熊豪蛊          力道         模板1 L1  heavy beast form / broad rounded outline
+  004 白象元力蛊        力道         模板3 无眼  drifting contained mist cluster / irregular soft outline
+  005 石龟负力蛊        力道         模板3 无眼  cracked stone slab / jagged angular outline
+  006 自力更生蛊        力道         模板1 L1  segmented compact gu insect / compact multi-legged outline
+  007 蓄力蛊          力道         模板3 无眼  drifting contained mist cluster / irregular soft outline
+  008 钧岳蛊          力道／土道      模板2 无眼  carved compact vessel-like solid / angular compact outline
+  009 驰马骏力蛊        力道         模板3 无眼  slender beast form / streamlined quadruped outline
+  010 黑蟒缠力蛊        力道         模板3 无眼  coiled serpent / thick coiled outline
+
+【第 02 组】011–020（10 只）
+  011 七香酒虫         食道         模板1 L1  segmented coiled insect / compact coiled outline
+  012 醉俑蛊          食道／木道      模板1 L1  small glazed ceramic beetle / compact domed outline
+  013 风酒吼蛊         食道／音道      模板3 无眼  vortex coil / spiral outline
+  014 三窍火屋蛊        火道         模板1 L1  living flame / flickering tapered outline
+  015 火光烛天蛊        火道         模板3 无眼  floating light orb / soft round halo outline
+  016 火眼蛊          火道         模板3 无眼  living flame / flickering tapered outline
+  017 炎心蛊          火道         模板1 L1  miniature volcano cone / low conical outline
+  018 炎胄蛊          火道         模板3 无眼  living flame / flickering tapered outline
+  019 焚身蛊          火道         模板3 无眼  drifting contained mist cluster / irregular soft outline
+  020 熔岩炸裂蛊        火道         模板2 无眼  cracked stone slab / jagged angular outline
+
+【第 03 组】021–030（10 只）
+  021 燎萤蛊          火道         模板1 L1  tiny glowing beetle / compact oval outline
+  022 爆炉蛊          火道         模板2 无眼  vented furnace / compact pot with vent outline
+  023 爆燃蛊          火道         模板1 L1  segmented compact gu insect / compact multi-legged outline
+  024 积灰蛊          火道         模板1 L1  fine ash cone / low conical outline
+  025 亲如骨肉蛊        骨道         模板2 无眼  carved bone shard / jagged angular outline
+  026 情同骨肉蛊        骨道         模板2 无眼  carved bone shard / jagged angular outline
+  027 玉骨蛊          骨道         模板2 无眼  polished jade plate / smooth rounded outline
+  028 肋骨盾蛊         骨道         模板2 无眼  carved bone shard / jagged angular outline
+  029 臂骨翼蛊         骨道         模板1 L1  paired wing membrane / spread-wing outline
+  030 飞骨盾蛊         骨道         模板2 无眼  carved bone shard / jagged angular outline
+
+【第 04 组】031–040（10 只）
+  031 骨刺蛊          骨道         模板2 无眼  jagged bone spikes / spiky radial outline
+  032 骨肉团圆蛊        骨道         模板3 无眼  carved bone shard / jagged angular outline
+  033 骨肉相残蛊        骨道         模板2 无眼  carved bone shard / jagged angular outline
+  034 骨肉相连蛊        骨道         模板2 无眼  carved bone shard / jagged angular outline
+  035 骨肉至亲蛊        骨道         模板2 无眼  carved bone shard / jagged angular outline
+  036 借蛊           待考         模板3 无眼  drifting contained mist cluster / irregular soft outline
+  037 僵心蛊          待考         模板2 无眼  rounded organ lump / lobed rounded outline
+  038 元老蛊          待考         模板2 无眼  crystal orb / clean round outline
+  039 寿蛊           待考         模板1 L1  time-ripple ring / concentric ripple outline
+  040 巨灵心蛊         待考         模板3 无眼  spectral wisp / fading core outline
+
+【第 05 组】041–050（10 只）
+  041 归空蝉          待考         模板3 无眼  hollow ring of light / open circular outline
+  042 手刃蛊          待考         模板2 无眼  carved compact vessel-like solid / angular compact outline
+  043 游龙蝶蛊         待考         模板1 L1  broad-winged butterfly / spread-wing outline
+  044 狗胆包山蛊        待考         模板2 无眼  small rounded sac / smooth oval outline
+  045 生生不息蛊        待考         模板1 L1  segmented compact gu insect / compact multi-legged outline
+  046 缓步蛊          待考         模板3 无眼  drifting contained mist cluster / irregular soft outline
+  047 蓝田蛞蝓蛊        待考         模板2 无眼  granular crystal cluster / clustered grainy outline
+  048 蜥屋蛊          待考         模板2 无眼  carved compact vessel-like solid / angular compact outline
+  049 豪夺蛊          待考         模板3 无眼  drifting contained mist cluster / irregular soft outline
+  050 迅影蛊          待考         模板2 无眼  tailed streaming form / streaming tail outline
+
+【第 06 组】051–060（10 只）
+  051 追烟蛊          待考         模板3 无眼  thin smoke wisp / narrow curling outline
+  052 钢皮蛊          —          模板2 无眼  layered hide plate / domed plated outline
+  053 冰刃蛊          冰道         模板2 无眼  crystalline shard / sharp faceted outline
+  054 冰晶蛊          冰道         模板2 无眼  faceted crystal shard / angular faceted outline
+  055 冰炭栅蛊         冰道／火道      模板2 无眼  slatted lattice / bar-grid outline
+  056 冰爆蛊          冰道         模板3 无眼  crystalline shard / sharp faceted outline
+  057 冰肌蛊          冰道         模板3 无眼  crystalline shard / sharp faceted outline
+  058 冰血蛊          冰道／血道      模板3 无眼  crystalline shard / sharp faceted outline
+  059 冰锥蛊          冰道         模板3 无眼  crystalline shard / sharp faceted outline
+  060 蓝鸟冰棺蛊        冰道         模板1 L1  winged bird form / folded-wing outline
+
+【第 07 组】061–070（10 只）
+  061 雪女蛊          冰道         模板3 无眼  crystalline shard / sharp faceted outline
+  062 雪球蛊          冰道         模板3 无眼  crystalline shard / sharp faceted outline
+  063 霜妖蛊          冰道         模板3 无眼  crystalline shard / sharp faceted outline
+  064 霜息蛊          冰道         模板3 无眼  crystalline shard / sharp faceted outline
+  065 刀光蛊          刀道         模板2 无眼  short blade / sharp angular outline
+  066 刀气蛊          刀道         模板2 无眼  short blade / sharp angular outline
+  067 刀翅血蝠蛊        血道         模板3 无眼  floating light motes / scattered point outline
+  068 血月凝蛊         血道／月道      模板3 无眼  crescent / thin curved outline
+  069 血走蛊          血道         模板1 L1  tangled crimson threads / thin spiky thread outline
+  070 剑影蛊          剑道         模板2 无眼  slender sword / tapered blade outline
+
+【第 08 组】071–080（10 只）
+  071 古铜皮蛊         变化道        模板1 L1  layered hide plate / domed plated outline
+  072 天青狼皮蛊        变化道        模板1 L1  compact beast form / quadruped crouching outline
+  073 毛僵蛊          变化道        模板1 L1  pale rigid-shelled beetle / compact stiff dome outline
+  074 玄龟背甲蛊        变化道／土道     模板1 L1  domed turtle / domed shell outline
+  075 红颜蛊          变化道        模板1 L1  segmented compact gu insect / compact multi-legged outline
+  076 蓝颜蛊          变化道        模板1 L1  segmented compact gu insect / compact multi-legged outline
+  077 金背狼皮蛊        变化道        模板1 L1  compact beast form / quadruped crouching outline
+  078 钢鬃蛊          变化道        模板1 L1  segmented compact gu insect / compact multi-legged outline
+  079 铁手蛊          变化道        模板2 无眼  carved compact vessel-like solid / angular compact outline
+  080 铁骨蛊          变化道        模板2 无眼  carved bone shard / jagged angular outline
+
+【第 09 组】081–090（10 只）
+  081 鹰翼蛊          变化道        模板1 L1  raptor form / spread-wing outline
+  082 土墙蛊          土道         模板2 无眼  upright earthen wall slab / broad rectangular outline
+  083 璞玉蛊          土道         模板2 无眼  polished jade plate / smooth rounded outline
+  084 石窍蛊          土道         模板2 无眼  dice-like cube / compact cubic outline
+  085 领土蛊          土道         模板3 无眼  drifting contained mist cluster / irregular soft outline
+  086 天蓬蛊          水道         模板2 无眼  carved compact vessel-like solid / angular compact outline
+  087 水源蛊          水道         模板3 无眼  liquid ribbon / flowing curved outline
+  088 水牢蛊          水道         模板2 无眼  liquid ribbon / flowing curved outline
+  089 水罩蛊          水道         模板3 无眼  liquid ribbon / flowing curved outline
+  090 水蛛蛊          水道         模板1 L1  eight-legged spider / radial leg outline
