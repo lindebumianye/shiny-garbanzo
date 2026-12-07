@@ -1,0 +1,147 @@
+--- a/server/client.html
++++ b/server/client.html
+@@ -3558,4 +3558,19 @@
+ .jd-result .big{font-size:14px;color:var(--gold);font-weight:600;letter-spacing:1px}
+ .jd-result .kv{color:var(--dim);font-size:9px}
++/* ===== 合炼三修：投料可减可取消 / 开始即锁定+进度条 / 结果收下不复弹 ===== */
++.jd-rings{z-index:3 !important}
++.jd-putlist{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px;padding:5px 6px;
++  border:1px dashed #6a5a35;border-radius:6px;background:#0d1514;max-height:74px;overflow:auto}
++.jd-put{display:inline-flex;align-items:center;gap:3px;font-size:9px;color:#e8d9a8;
++  border:1px solid var(--line);border-radius:5px;padding:2px 4px 2px 6px}
++.jd-put .mini{font-size:9px !important;padding:1px 5px !important;line-height:1.2}
++#craftBar{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:13201;
++  width:min(360px,88vw);border:1px solid var(--gold);border-radius:8px;background:#12171b;
++  padding:9px 12px;box-shadow:0 6px 24px rgba(0,0,0,.75)}
++#craftBar .rb-t{color:var(--gold);font-size:12px;letter-spacing:2px;margin-bottom:6px}
++#craftBar .rb-track{height:12px;background:#0b1013;border:1px solid var(--line);border-radius:6px;overflow:hidden}
++#craftBar .rb-track i{display:block;height:100%;background:linear-gradient(90deg,#8a6f3a,#e8c46a);transition:width .3s}
++#craftBar .rb-foot{margin-top:6px;color:var(--dim);font-size:10px;line-height:1.5}
++body.qm-craft-busy:after{content:'';position:fixed;inset:0;z-index:13200;background:rgba(0,0,0,.18)}
+ body.qm-mobile .qm-jade .mbox{width:98vw !important;max-height:96vh !important}
+ body.qm-mobile .jd-main{grid-template-columns:170px minmax(0,1fr);gap:7px}
+@@ -7178,4 +7193,5 @@
+ var G=window.GuCreate;
+ var JD={mode:'create',src:'材料',items:{},recipeId:'',lastResultId:'',note:''};
++try{JD.lastResultId=localStorage.getItem('qm3j_last_craft_result_id')||'';}catch(e){}
+ var FIXED={random:function(){return 0.5;}};
+ 
+@@ -7278,5 +7294,10 @@
+   JD.items[n]=cur+1;render();
+ }
+-function del(n){delete JD.items[n];render();}
++function del(n){
++  var cur=Number(JD.items[n]||0);
++  if(cur<=1)delete JD.items[n];else JD.items[n]=cur-1;
++  render();
++}
++function delAll(n){delete JD.items[n];render();}
+ 
+ /* ---- D. 玉盘渲染 ---- */
+@@ -7299,5 +7320,5 @@
+     var it=its[i];
+     h+='<div class="jd-slot'+(it?'':' empty')+'" style="left:'+x.toFixed(1)+'%;top:'+y.toFixed(1)+'%"'+
+-       (it?' data-jddel="'+esc(it.名称)+'" title="点击移除 '+esc(it.名称)+'"':'')+'>'+
++       (it?' data-jddel="'+esc(it.名称)+'" title="点击 −1 '+esc(it.名称)+'（整项移除用下方清单）"':'')+'>'+
+        (it?'<b>'+esc(String(it.名称).slice(0,4))+'</b><i>×'+it.数量+'</i>':'＋')+'</div>';
+   }
+@@ -7478,4 +7499,12 @@
+     });
+   }
++  var _put=items();
++  if(_put.length){
++    h+='<div class="jd-putlist">'+_put.map(function(x){
++      return '<span class="jd-put">'+esc(x.名称)+' ×'+x.数量+
++        '<button class="mini" type="button" data-jddel="'+esc(x.名称)+'">−1</button>'+
++        '<button class="mini" type="button" data-jdall="'+esc(x.名称)+'">移除</button></span>';
++    }).join('')+'</div>';
++  }
+   h+='</div></div><div class="jd-foot">'+
+      '<button class="mini" id="jdClear">清 空 玉 盘</button>'+
+@@ -7492,4 +7521,5 @@
+   body.querySelectorAll('[data-jdadd]').forEach(function(b){b.onclick=function(){add(b.getAttribute('data-jdadd'));};});
+   body.querySelectorAll('[data-jddel]').forEach(function(b){b.onclick=function(){del(b.getAttribute('data-jddel'));};});
++  body.querySelectorAll('[data-jdall]').forEach(function(b){b.onclick=function(){delAll(b.getAttribute('data-jdall'));};});
+   var pk=$('#jdPickRecipe');if(pk)pk.onclick=openRecipePicker;
+   var cl=$('#jdClear');if(cl)cl.onclick=function(){JD.items={};render();};
+@@ -7515,7 +7545,16 @@
+     go.onclick=function(){
+       if(!JD.items||!Object.keys(JD.items).length){toast('玉盘是空的',true);return;}
++      var names=items().map(function(x){return x.名称+'×'+x.数量;}).join('、');
+       send({type:'gu_craft',mode:JD.mode,items:items(),recipe_id:JD.recipeId||null});
+-      toast('已投入玉盘 · 按游戏日到期结算');
+-      JD.items={};render();
++      JD.items={};
++      closeModal();
++      toast('合炼已开始 · '+names+' · 按游戏日到期结算');
++      renderCraftBar(true);
++      modal('玉 盘 · 已 开 始 合 炼',
++        '<div class="jd-result"><div class="big">合 炼 已 开 始</div>'+
++        '<div class="kv">投入：'+esc(names)+'</div>'+
++        '<div class="kv">按游戏日推进，画面上方会显示进度条；炼制期间<b>不能进行任何操作</b>，到期自动结算并弹出结果。</div>'+
++        '<button class="mini" id="craftStartOk" style="margin-top:8px">知 道 了</button></div>');
++      var so=$('#craftStartOk');if(so)so.onclick=function(){closeModal();};
+     };
+   }
+@@ -7526,9 +7565,48 @@
+   var t=title();
+   if(t.indexOf('玉 盘')>=0&&t.indexOf('结 果')<0)render();  /* 结果弹窗不被重绘 */
++  renderCraftBar(false);
+ };
+ 
+ /* ---- E. 结果弹窗 / 进行中刷新 ---- */
++/* ===== 合炼进度条 + 过程中锁定（与炼化 renderRefineBar 同口径） ===== */
++var CRAFT_ACK_KEY='qm3j_last_craft_result_id';
++function renderCraftBar(optimistic){
++  var m=me(),jobs=m.craftJobs||[],el=document.getElementById('craftBar');
++  var busy=jobs.length>0;
++  if(busy){
++    document.body.classList.add('qm-craft-busy');
++    if(!el){el=document.createElement('div');el.id='craftBar';document.body.appendChild(el);}
++    var now=(window.world&&window.world.days)||0,parts=[];
++    jobs.forEach(function(j){
++      var from=j.fromDays||0,until=j.untilDays||(from+1),total=Math.max(0.001,until-from);
++      var pct=Math.max(0,Math.min(100,(now-from)/total*100));
++      parts.push('<div class="rb-t">合 炼 中 · '+esc(j.名称||'')+'</div>'+
++        '<div class="rb-track"><i style="width:'+pct.toFixed(1)+'%"></i></div>'+
++        '<div class="rb-foot">进度 '+pct.toFixed(1)+'% · 剩余 '+Math.max(0,until-now).toFixed(1)+' 游戏天<br>'+
++        '合炼期间<b>不能进行任何操作</b>；完成后自动结算并弹出结果。</div>');
++    });
++    el.innerHTML=parts.join('<div style="height:6px"></div>');
++  }else{
++    document.body.classList.remove('qm-craft-busy');
++    if(el&&el.parentNode)el.parentNode.removeChild(el);
++    if(optimistic){
++      if(!el){el=document.createElement('div');el.id='craftBar';document.body.appendChild(el);}
++      el.innerHTML='<div class="rb-t">合 炼 已 提 交</div>'+
++        '<div class="rb-track"><i style="width:2%"></i></div>'+
++        '<div class="rb-foot">等待服务端确认炼制任务…</div>';
++    }
++  }
++}
++document.addEventListener('click',function(e){
++  if(!document.body.classList.contains('qm-craft-busy'))return;
++  if(e.target&&e.target.closest&&e.target.closest('#craftBar'))return;
++  if(e.target&&e.target.closest&&e.target.closest('#modal'))return;
++  e.stopPropagation();e.preventDefault();
++},true);
++setInterval(function(){renderCraftBar(false);},600);
+ function showResult(r){
+   if(!r||!r.id||r.id===JD.lastResultId)return;
++  try{if(localStorage.getItem(CRAFT_ACK_KEY)===String(r.id)){JD.lastResultId=r.id;return;}}catch(e){}
++  document.body.classList.remove('qm-craft-busy');
+   JD.lastResultId=r.id;
+   var h='<div class="jd-result"><div class="big">'+esc(r.结果||'—')+'</div>';
+@@ -7545,5 +7623,11 @@
+   modal('玉 盘 · 炼 制 结 果',h);
+   var mo=document.getElementById('modal');if(mo)mo.classList.add('qm-jade');
+-  var b=$('#jdResOk');if(b)b.onclick=function(){closeModal();};
++  var b=$('#jdResOk');
++  if(b)b.onclick=function(){
++    try{localStorage.setItem(CRAFT_ACK_KEY,String(r.id));}catch(e){}
++    JD.lastResultId=r.id;
++    document.body.classList.remove('qm-craft-busy');
++    closeModal();
++  };
+ }
+ window.qm3jCraftShowResult=showResult;
